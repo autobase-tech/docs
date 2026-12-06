@@ -129,6 +129,7 @@ const ExtensionsTable = () => {
         <label style={{ marginLeft: '10px' }}>
           Postgres Version:{' '}
           <select value={versionFilter} onChange={handleVersionChange}>
+            <option value="19">19</option>
             <option value="18">18</option>
             <option value="17">17</option>
             <option value="16">16</option>
