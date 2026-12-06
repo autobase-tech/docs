@@ -42,7 +42,7 @@ const plans = [
     billing: 'per month',
     features: [
       'Up to 5 clusters',
-      'Up to 1 DBA hour per month',
+      'Up to 1 DBA hour/month included',
       'Support SLA: up to 24 hours (5×8)',
     ],
     cta: 'Start now',
@@ -56,7 +56,7 @@ const plans = [
     billing: 'per month',
     features: [
       'Up to 20 clusters',
-      'Up to 5 DBA hours per month',
+      'Up to 5 DBA hours/month included',
       'Support SLA: up to 8 hours (5×8)',
     ],
     cta: 'Launch production',
@@ -71,8 +71,9 @@ const plans = [
     premium: true,
     features: [
       'Unlimited clusters',
-      'Up to 15 DBA hours per month',
+      'Up to 15 DBA hours/month included',
       'Support SLA: up to 1 hour (7×24)',
+      'Fully Managed Database Administration (add-on)',
     ],
     cta: 'Scale with Autobase',
     href: '/docs#getting-started',
@@ -264,7 +265,10 @@ export default function PricingSection() {
       <div className={styles.notes}>
         <div className={styles.noteItem}>
           <span className={styles.notePrompt} aria-hidden="true">i</span>
-          <span>additional DBA hours: $300/hour</span>
+          <span>
+            DBA hours are free within your plan’s monthly allowance.
+            You can buy additional hours at <strong>$300/hour</strong>.
+          </span>
         </div>
         <div className={styles.noteItem}>
           <img src="/img/pricing/stripe-logo.png" alt="Stripe" className={styles.stripeLogo} />
