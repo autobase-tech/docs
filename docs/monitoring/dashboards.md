@@ -104,11 +104,3 @@ http://NODE:19999
 Replace `NODE` with the hostname or IP address of a database node reachable from your browser. Each agent provides the metrics collected on that node. Direct access requires connectivity to port `19999` and permission under the agent's access configuration. In cloud deployments, public access is disabled by default.
 
 See [Netdata dashboards and charts](https://learn.netdata.cloud/docs/dashboards-and-charts) for more information about accessing the agent's dashboards.
-
-## Netdata collection limits
-
-Netdata's PostgreSQL collector defaults to **50 tables** and **250 indexes** per database. Exceeding either limit can cause Netdata to skip detailed table and index metrics for that database, leaving the **Tables** and **Indexes** dashboards without data. Database-level metrics remain available. You can adjust `max_db_tables` and `max_db_indexes` in the [collector configuration](https://learn.netdata.cloud/docs/collecting-metrics/collectors/databases/postgresql); set a limit to `0` to remove it.
-
-:::info
-We submitted [Netdata PR #24234](https://github.com/netdata/netdata/pull/24234) to select the most active tables and indexes within these limits instead of skipping collection. The proposal is under review and may be included in a future Netdata release.
-:::
