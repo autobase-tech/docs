@@ -1,19 +1,23 @@
-# PostgreSQL TCO calculator
+# PostgreSQL cost calculator
 
-The demo will compare a customer's current PostgreSQL operating costs with the cost of running the same workload with Autobase. Both scenarios will use the same availability, backup retention, and recovery targets.
+The calculator at /pricing#infrastructure-heading compares the current setup, an optimized version of that setup, and an Autobase deployment. Keep the workload, availability, backup retention and recovery targets comparable across scenarios.
 
-## Inputs
+Enter total monthly fleet bills in USD or select one of the site's published three-node infrastructure examples. Enter DBA hours directly or estimate them from operation frequency and hands-on time. Apply quoted changes to infrastructure, software, support or staffing to model an efficiency improvement.
 
-| Area | Inputs |
-| --- | --- |
-| Current deployment | Self-managed PostgreSQL or a managed service, billing region, currency, and current monthly bill or an itemized estimate. |
-| Cluster topology | Cluster count by environment, primary and replicas, compute, storage, backups, and network traffic. |
-| Reliability | Availability target, recovery point objective, recovery time objective, and support coverage. |
-| DBA and SRE work | Staff or contractor cost per hour, operation frequency, and team time spent on maintenance, upgrades, restore drills, scaling, and incidents. |
-| Autobase scenario | Applicable plan and limits, infrastructure, support, recurring work handled by the team, and one-time migration costs. |
+The result includes monthly and first-year costs, cash spending, DBA time and transition payback. The Autobase estimate uses the lowest-cost eligible plan for the cluster count, required support response and supplied DBA hours. First-year cost includes one-time work such as migration and parallel operation.
 
-## Results
+## Local review
 
-- Show monthly and annual costs for both scenarios, with a breakdown by infrastructure, software, support, and labor.
-- Report changes in cash spending and team hours. Include a payback period when recurring cash savings can cover one-time transition costs.
-- Make market estimates editable and show their source, region, currency, and effective date. Customers can use their own bills and team rates.
+Run the site with Node.js 24 and open http://localhost:3000/pricing#infrastructure-heading.
+
+~~~sh
+corepack yarn install --frozen-lockfile
+corepack yarn start
+~~~
+
+Check the calculation model and the production build.
+
+~~~sh
+node --test src/components/PostgresCostCalculator/costModel.test.mjs
+corepack yarn build
+~~~
