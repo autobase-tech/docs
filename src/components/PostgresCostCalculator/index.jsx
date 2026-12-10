@@ -10,8 +10,9 @@ import Assumptions, {
   US_DBA_RATE,
   WAGE_SOURCE,
 } from './Assumptions';
-import { estimatePlan, estimateScenario, hoursFromOperations, LIMITS, readNumber } from './costModel.mjs';
+import { compareScaling, estimatePlan, estimateScenario, hoursFromOperations, LIMITS, readNumber } from './costModel.mjs';
 import Results, { usd } from './Results';
+import ScalingCheckpoint from './ScalingCheckpoint';
 import styles from './styles.module.css';
 
 const EXAMPLES = Object.entries(INFRASTRUCTURE_COSTS).flatMap(([size, profile]) =>
@@ -44,6 +45,32 @@ const initialValues = {
 };
 
 const emptyTasks = OPERATION_NAMES.map(() => ({ count: '', current: '', optimized: '', autobase: '' }));
+const emptyScaling = {
+  currentCpu: '',
+  currentRam: '',
+  plannedCpu: '',
+  plannedRam: '',
+  optimizedCpu: '',
+  optimizedRam: '',
+  plannedBill: '',
+  performanceMultiplier: '',
+};
+
+function scalingComparison(values, estimates, optimizedBill) {
+  const resource = (key) => readNumber(values[key], LIMITS.resources, { min: 0.01 });
+  return compareScaling({
+    currentCpu: resource('currentCpu'),
+    currentRam: resource('currentRam'),
+    plannedCpu: resource('plannedCpu'),
+    plannedRam: resource('plannedRam'),
+    optimizedCpu: resource('optimizedCpu'),
+    optimizedRam: resource('optimizedRam'),
+    currentInfrastructure: estimates.current?.infrastructure ?? null,
+    plannedInfrastructure: readNumber(values.plannedBill, LIMITS.spend),
+    optimizedInfrastructure: readNumber(optimizedBill, LIMITS.spend),
+    performanceMultiplier: readNumber(values.performanceMultiplier, LIMITS.performanceMultiplier, { min: 0.01 }),
+  });
+}
 
 function valueEstimates(values, example, tasks) {
   const clusters = readNumber(values.clusters, LIMITS.clusters, { min: 1, integer: true });
@@ -126,10 +153,13 @@ export default function PostgresCostCalculator() {
   const [exampleId, setExampleId] = useState(DEFAULT_EXAMPLE);
   const [values, setValues] = useState(initialValues);
   const [tasks, setTasks] = useState(emptyTasks);
+  const [scaling, setScaling] = useState(emptyScaling);
+  const [scalingEnabled, setScalingEnabled] = useState(false);
   const [taskMode, setTaskMode] = useState(false);
   const [firstYear, setFirstYear] = useState(false);
   const example = EXAMPLES.find(({ id }) => id === exampleId);
   const estimates = valueEstimates(values, example, taskMode ? tasks : null);
+  const scaleUp = scalingEnabled ? scalingComparison(scaling, estimates, values.optimizedBill) : null;
 
   const update = (key, value) => setValues((previous) => ({ ...previous, [key]: value }));
   const updateScenario = (group, id, value) => setValues((previous) => ({
@@ -139,10 +169,13 @@ export default function PostgresCostCalculator() {
   const updateTask = (index, key, value) => setTasks((previous) =>
     previous.map((task, row) => row === index ? { ...task, [key]: value } : task),
   );
+  const updateScaling = (key, value) => setScaling((previous) => ({ ...previous, [key]: value }));
   const reset = () => {
     setExampleId(DEFAULT_EXAMPLE);
     setValues(initialValues);
     setTasks(emptyTasks);
+    setScaling(emptyScaling);
+    setScalingEnabled(false);
     setTaskMode(false);
     setFirstYear(false);
   };
@@ -218,6 +251,15 @@ export default function PostgresCostCalculator() {
             </>
           )}
 
+          <ScalingCheckpoint
+            enabled={scalingEnabled}
+            setEnabled={setScalingEnabled}
+            values={scaling}
+            update={updateScaling}
+            optimizedBill={values.optimizedBill}
+            updateOptimizedBill={(value) => update('optimizedBill', value)}
+          />
+
           <div className={styles.twoFields}>
             <NumberField label="DBA cost (USD/hr)" value={values.rate} max={LIMITS.hourlyRate} onChange={(value) => update('rate', value)} />
             <label className={styles.field}>
@@ -242,10 +284,10 @@ export default function PostgresCostCalculator() {
               <p className={styles.help}>Include hands-on work across the fleet. Blank alternatives use the same hours as today.</p>
             </>
           )}
-          <Assumptions values={values} update={update} updateScenario={updateScenario} />
+          <Assumptions values={values} update={update} updateScenario={updateScenario} showOptimizedBill={!scalingEnabled} />
           <OperationInputs taskMode={taskMode} setTaskMode={setTaskMode} tasks={tasks} updateTask={updateTask} />
         </section>
-        <Results estimates={estimates} firstYear={firstYear} setFirstYear={setFirstYear} hourlyBilling={values.labor === 'hourly'} />
+        <Results estimates={estimates} scaleUp={scaleUp} firstYear={firstYear} setFirstYear={setFirstYear} hourlyBilling={values.labor === 'hourly'} />
       </div>
 
       <details className={styles.method}>
@@ -253,10 +295,13 @@ export default function PostgresCostCalculator() {
         <div className={styles.disclosureBody}>
           <p>Published cloud examples cover one primary and two replicas and scale with the number of identical clusters. Use bills or quotes for current regional, instance and contract prices. All estimates use USD.</p>
           <p>Total monthly cost includes infrastructure, other bills, DBA time, and applicable platform and support fees. Year one adds transition costs once. Cash payback uses recurring reductions in bills and hourly fees. The calculator selects the lowest-cost Autobase plan that meets the cluster count, support response and entered DBA hours.</p>
+          <p>The scaling checkpoint does not convert vCPU, RAM or a speed multiplier into dollar savings. Resource ratios are diagnostic context. The TCO changes only when you enter an actual monthly bill or a like-for-like quote after testing the same workload and resilience targets.</p>
           <p>The Autobase example uses $8,500 per 160 engineering hours. The U.S. wage reference divides the May 2025 BLS median DBA wage of $104,620 by 2,080 hours. Both rates are editable. Use your fully loaded company cost or contractor rate for your estimate.</p>
           <ul className={styles.sourceLinks}>
             <li><a href={economics}>Autobase economics report</a></li>
             <li><a href={WAGE_SOURCE}>U.S. Bureau of Labor Statistics</a></li>
+            <li><a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL query-plan guide</a></li>
+            <li><a href="https://www.postgresql.org/docs/current/pgstatstatements.html">PostgreSQL workload statistics</a></li>
             <li><a href={support}>Autobase support terms</a></li>
           </ul>
         </div>

@@ -110,19 +110,23 @@ export function OperationInputs({ taskMode, setTaskMode, tasks, updateTask }) {
   );
 }
 
-export default function Assumptions({ values, update, updateScenario }) {
+export default function Assumptions({ values, update, updateScenario, showOptimizedBill = true }) {
   return (
     <details className={styles.disclosure}>
       <summary>Adjust savings, support and migration</summary>
       <div className={styles.disclosureBody}>
-        <NumberField
-          label="Optimized infrastructure bill (USD/mo)"
-          value={values.optimizedBill}
-          onChange={(value) => update('optimizedBill', value)}
-          placeholder="Same as current"
-          max={LIMITS.spend}
-        />
-        <p className={styles.help}>Use a quote for right-sized compute, a better rate or lower storage costs at the same availability and recovery targets.</p>
+        {showOptimizedBill && (
+          <>
+            <NumberField
+              label="Optimized infrastructure bill (USD/mo)"
+              value={values.optimizedBill}
+              onChange={(value) => update('optimizedBill', value)}
+              placeholder="Same as current"
+              max={LIMITS.spend}
+            />
+            <p className={styles.help}>Use a quote for right-sized compute, a better rate or lower storage costs at the same availability and recovery targets.</p>
+          </>
+        )}
         <ScenarioFields
           title="Other monthly software and support bills (USD)"
           suffix="other bills"

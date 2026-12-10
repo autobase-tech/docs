@@ -7,6 +7,8 @@ export const LIMITS = {
   hourlyRate: 100_000,
   occurrences: 100_000,
   minutes: 10_000,
+  resources: 1_000_000,
+  performanceMultiplier: 100_000,
 };
 
 const money = (amount) => Math.round(amount * 100) / 100;
@@ -92,4 +94,46 @@ export function compareToCurrent(current, option) {
     hoursFreed: current.hours - option.hours,
     paybackMonths: monthlySavings > 0 ? option.transitionSpend / monthlySavings : null,
   };
+}
+
+export function compareScaling({
+  currentCpu,
+  currentRam,
+  plannedCpu,
+  plannedRam,
+  optimizedCpu,
+  optimizedRam,
+  currentInfrastructure,
+  plannedInfrastructure,
+  optimizedInfrastructure,
+  performanceMultiplier,
+}) {
+  const resourceValues = [currentCpu, currentRam, plannedCpu, plannedRam, optimizedCpu, optimizedRam];
+  const resources = resourceValues.every((value) => Number.isFinite(value) && value > 0)
+    ? {
+      plannedCpuVsCurrent: plannedCpu / currentCpu,
+      plannedRamVsCurrent: plannedRam / currentRam,
+      optimizedCpuVsCurrent: optimizedCpu / currentCpu,
+      optimizedRamVsCurrent: optimizedRam / currentRam,
+      optimizedCpuVsPlanned: optimizedCpu / plannedCpu,
+      optimizedRamVsPlanned: optimizedRam / plannedRam,
+    }
+    : null;
+  const scaleQuotes = [plannedInfrastructure, optimizedInfrastructure];
+  const costs = scaleQuotes.every((value) => Number.isFinite(value) && value >= 0)
+    ? {
+      plannedInfrastructure,
+      optimizedInfrastructure,
+      avoidedVsPlanned: money(plannedInfrastructure - optimizedInfrastructure),
+      optimizedVsCurrent: Number.isFinite(currentInfrastructure) && currentInfrastructure >= 0
+        ? money(currentInfrastructure - optimizedInfrastructure)
+        : null,
+    }
+    : null;
+  const measuredPerformance = Number.isFinite(performanceMultiplier) && performanceMultiplier > 0
+    ? performanceMultiplier
+    : null;
+
+  if (!resources && !costs && measuredPerformance === null) return null;
+  return { resources, costs, performanceMultiplier: measuredPerformance };
 }

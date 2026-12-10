@@ -11,6 +11,7 @@ export const usd = new Intl.NumberFormat('en-US', {
 });
 
 const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
 
 function Change({ comparison, firstYear }) {
   if (!comparison) return null;
@@ -71,7 +72,44 @@ function Breakdown({ estimates }) {
   );
 }
 
-export default function Results({ estimates, firstYear, setFirstYear, hourlyBilling }) {
+function ScalingResult({ estimate }) {
+  if (!estimate) return null;
+  const { resources, costs, performanceMultiplier } = estimate;
+
+  return (
+    <div className={styles.scalingResult} aria-live="polite">
+      <strong>Scale-up checkpoint</strong>
+      {resources && (
+        <>
+          <span>Planned capacity vs. current: {decimal.format(resources.plannedCpuVsCurrent)}× CPU · {decimal.format(resources.plannedRamVsCurrent)}× RAM</span>
+          <span>Right-sized target uses {percent.format(resources.optimizedCpuVsPlanned)} of planned CPU and {percent.format(resources.optimizedRamVsPlanned)} of planned RAM.</span>
+          <span>Right-sized target vs. current: {percent.format(resources.optimizedCpuVsCurrent)} CPU · {percent.format(resources.optimizedRamVsCurrent)} RAM</span>
+        </>
+      )}
+      {performanceMultiplier !== null && <span>Measured workload speed change: {decimal.format(performanceMultiplier)}×</span>}
+      {costs && (
+        <>
+          <span className={costs.avoidedVsPlanned < 0 ? styles.increase : undefined}>
+            {costs.avoidedVsPlanned === 0
+              ? 'Right-sized and scale-up quotes are equal.'
+              : usd.format(Math.abs(costs.avoidedVsPlanned)) + '/mo ' + (costs.avoidedVsPlanned > 0 ? 'below' : 'above') + ' the planned scale-up quote.'}
+          </span>
+          {costs.optimizedVsCurrent !== null && (
+            <span className={costs.optimizedVsCurrent < 0 ? styles.increase : undefined}>
+              {costs.optimizedVsCurrent === 0
+                ? 'Right-sized infrastructure quote equals the current infrastructure bill.'
+                : usd.format(Math.abs(costs.optimizedVsCurrent)) + '/mo ' + (costs.optimizedVsCurrent > 0 ? 'below' : 'above') + ' the current infrastructure bill.'}
+            </span>
+          )}
+        </>
+      )}
+      {!resources && <span>Complete all six resource fields to compare capacity.</span>}
+      {!costs && <span>Add both scale-up and right-sized quotes to calculate avoided infrastructure spend.</span>}
+    </div>
+  );
+}
+
+export default function Results({ estimates, scaleUp, firstYear, setFirstYear, hourlyBilling }) {
   const basis = firstYear ? 'firstYearTotal' : 'monthlyTotal';
   const scale = Math.max(1, ...Object.values(estimates).map((estimate) => estimate?.[basis] ?? 0));
   const plan = estimates.autobase?.plan;
@@ -122,6 +160,7 @@ export default function Results({ estimates, firstYear, setFirstYear, hourlyBill
       {(!estimates.current || !estimates.autobase) && (
         <p className={styles.help} role="status">Enter valid infrastructure bills and hours to complete the comparison.</p>
       )}
+      <ScalingResult estimate={scaleUp} />
       {plan && (
         <div className={styles.plan}>
           <strong>{plan.name} · {usd.format(plan.price)}/mo</strong>

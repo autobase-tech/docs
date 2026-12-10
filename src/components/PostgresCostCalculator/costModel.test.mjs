@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compareToCurrent, estimatePlan, estimateScenario, hoursFromOperations, readNumber } from './costModel.mjs';
+import { compareScaling, compareToCurrent, estimatePlan, estimateScenario, hoursFromOperations, readNumber } from './costModel.mjs';
 
 function scenario(overrides) {
   return estimateScenario({
@@ -99,4 +99,86 @@ test('missing quotes, zero and invalid amounts remain distinct', () => {
   assert.equal(readNumber('1.5', 100, { min: 1, integer: true }), null);
   assert.equal(scenario({ infrastructure: null }), null);
   assert.equal(compareToCurrent(null, scenario({})), null);
+});
+
+test('scale-up resources stay separate from bill-based savings', () => {
+  const comparison = compareScaling({
+    currentCpu: 8,
+    currentRam: 8,
+    plannedCpu: 32,
+    plannedRam: 16,
+    optimizedCpu: 4,
+    optimizedRam: 4,
+    currentInfrastructure: 1000,
+    plannedInfrastructure: 3000,
+    optimizedInfrastructure: 750,
+    performanceMultiplier: 10,
+  });
+
+  assert.deepEqual(comparison.resources, {
+    plannedCpuVsCurrent: 4,
+    plannedRamVsCurrent: 2,
+    optimizedCpuVsCurrent: 0.5,
+    optimizedRamVsCurrent: 0.5,
+    optimizedCpuVsPlanned: 0.125,
+    optimizedRamVsPlanned: 0.25,
+  });
+  assert.deepEqual(comparison.costs, {
+    plannedInfrastructure: 3000,
+    optimizedInfrastructure: 750,
+    avoidedVsPlanned: 2250,
+    optimizedVsCurrent: 250,
+  });
+  assert.equal(comparison.performanceMultiplier, 10);
+});
+
+test('resource ratios alone never invent financial savings', () => {
+  const comparison = compareScaling({
+    currentCpu: 8,
+    currentRam: 8,
+    plannedCpu: 32,
+    plannedRam: 16,
+    optimizedCpu: 4,
+    optimizedRam: 4,
+    currentInfrastructure: null,
+    plannedInfrastructure: null,
+    optimizedInfrastructure: null,
+    performanceMultiplier: null,
+  });
+  assert.ok(comparison.resources);
+  assert.equal(comparison.costs, null);
+});
+
+test('scale-up and right-sized quotes can be compared before a current bill is entered', () => {
+  const comparison = compareScaling({
+    currentCpu: null,
+    currentRam: null,
+    plannedCpu: null,
+    plannedRam: null,
+    optimizedCpu: null,
+    optimizedRam: null,
+    currentInfrastructure: null,
+    plannedInfrastructure: 3000,
+    optimizedInfrastructure: 1250,
+    performanceMultiplier: null,
+  });
+  assert.equal(comparison.costs.avoidedVsPlanned, 1750);
+  assert.equal(comparison.costs.optimizedVsCurrent, null);
+});
+
+test('a right-sized quote above the scale-up quote remains a cost increase', () => {
+  const comparison = compareScaling({
+    currentCpu: null,
+    currentRam: null,
+    plannedCpu: null,
+    plannedRam: null,
+    optimizedCpu: null,
+    optimizedRam: null,
+    currentInfrastructure: 900,
+    plannedInfrastructure: 1000,
+    optimizedInfrastructure: 1200,
+    performanceMultiplier: null,
+  });
+  assert.equal(comparison.costs.avoidedVsPlanned, -200);
+  assert.equal(comparison.costs.optimizedVsCurrent, -300);
 });
