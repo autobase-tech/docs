@@ -108,6 +108,7 @@
 .twoFields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
   gap: 10px;
 }
 
@@ -142,7 +143,14 @@
   text-align: left;
 }
 
-.billTable tr {
+.billTable td,
+.billTable thead th:not(:first-child) {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+.billTable tr,
+.billTable tbody tr:nth-child(n) {
   border: 0;
   background: transparent;
 }
@@ -151,9 +159,26 @@
   font-weight: 400;
 }
 
-.billTable tbody tr:last-child > * {
-  border-top: 1px solid var(--color-border);
+.billTable tr.group > th {
+  padding-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.billTable .grouped tr:not(.group) > th:first-child {
+  padding-left: 12px;
+}
+
+.billTable tr.subtotal > *,
+.billTable tr.total > * {
+  font-weight: 700;
+}
+
+.billTable tr.total > * {
+  border-top: 1px solid var(--color-border);
 }
 
 .impact {
@@ -189,7 +214,7 @@
 }
 
 .sources {
-  margin-top: 18px;
+  margin-top: 6px;
 }
 
 .section a {
@@ -200,9 +225,14 @@
 
 @media (max-width: 900px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
+  /* Show the result right after the inputs; notes and sources follow it. */
+  .workspace > div:first-child { display: contents; }
+  .formNotes { order: 1; margin-top: 0; }
 }
 
 @media (max-width: 560px) {
   .section { margin-top: 36px; padding-top: 28px; }
   .twoFields { grid-template-columns: minmax(0, 1fr); }
+  .billTable { font-size: 0.8rem; }
+  .billTable :is(th, td) { padding-left: 6px; }
 }
