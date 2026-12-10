@@ -53,7 +53,7 @@
 
 .heading {
   margin: 0;
-  font-size: clamp(1.5rem, 8.6cqw, 3.75rem);
+  font-size: clamp(1.5rem, 7.8cqw, 3.375rem);
   line-height: 1.04;
   letter-spacing: -0.045em;
   color: var(--color-text);
