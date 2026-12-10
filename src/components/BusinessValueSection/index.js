@@ -38,7 +38,7 @@ export default function BusinessValueSection() {
               <dd>{savingsPercent}%</dd>
             </div>
             <div>
-              <dt>Estimated annual infrastructure savings</dt>
+              <dt>Estimated annual savings</dt>
               <dd>{formatCurrency.format(annualSavings)}</dd>
             </div>
           </dl>

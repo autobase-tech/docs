@@ -1,5 +1,6 @@
 .section { max-width: var(--landing-content-width); margin: 0 auto; padding: var(--section-pt) var(--landing-gutter) 0; }
-.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: clamp(24px, 5vw, 70px); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.copy { padding-right: 32px; }
 .copy .label { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .label span { margin-right: 5px; color: var(--color-primary); }
 .copy h2 { margin: 0 0 16px; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
@@ -35,5 +36,6 @@
 .savings dd { grid-row: 1; font-size: clamp(24px, 3.1vw, 40px); line-height: 1.1; }
 .savings div:first-child dd { color: var(--color-primary); }
 @media (max-width: 760px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; gap: 24px; }
+  .copy { padding-right: 0; }
 }
