@@ -17,7 +17,7 @@ function planFeatures(plan) {
     'Up to ' + plan.includedHours + ' DBA ' + hoursLabel + '/month included',
     'Support SLA: up to ' + plan.support,
   ];
-  if (plan.id === 'premium') features.push('Fully Managed Database Administration (add-on)');
+  if (plan.id === 'premium') features.push('Fully Managed Database Administration (on request)');
   return features;
 }
 
@@ -42,17 +42,6 @@ export default function PricingSection() {
         <Link className={styles.calculatorShortcut} to="#infrastructure-heading">
           Calculate your PostgreSQL costs <span aria-hidden="true">↓</span>
         </Link>
-      </div>
-
-      <div className={styles.valueStrip} aria-label="Autobase value highlights">
-        <div className={styles.valueItem}>
-          <span className={styles.valueNumber}>90%+</span>
-          <span className={styles.valueLabel}>less manual work to deploy and manage a production PostgreSQL cluster</span>
-        </div>
-        <div className={styles.valueItem}>
-          <span className={styles.valueNumber}>40-60%</span>
-          <span className={styles.valueLabel}>lower infrastructure cost vs. managed PostgreSQL</span>
-        </div>
       </div>
 
       {/* ── Billing switcher ── */}

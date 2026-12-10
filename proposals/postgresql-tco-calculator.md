@@ -1,12 +1,11 @@
 # PostgreSQL cost calculator
 
-The calculator at /pricing#infrastructure-heading compares the current setup, an optimized version of that setup, and an Autobase deployment. Keep the workload, availability, backup retention and recovery targets comparable across scenarios.
+The calculator at /pricing#infrastructure-heading has two scenarios based on how the visitor runs PostgreSQL today.
 
-Enter total monthly fleet bills in USD or select one of the site's published three-node infrastructure examples. Enter DBA hours directly or estimate them from operation frequency and hands-on time. Apply quoted changes to infrastructure, software, support or staffing to model an efficiency improvement.
+- **Managed** compares the current managed bill with self-hosted infrastructure plus the lowest-priced paid Autobase plan for the entered cluster count. Visitors can use their own fleet bills or the published examples for identical three-node clusters. Use comparable workloads, availability, backup retention and recovery targets.
+- **Self-managed** uses the number of engineers, average monthly hours per engineer before and after the switch, and an editable monthly cost per engineer. The calculation uses 160 working hours per month to value each hour and deducts the selected Autobase subscription from the annual value of freed time. The starting example uses Premium and one engineer at $8,500 per month, with 160 hours today and 15 hours with Autobase.
 
-The optional scale-up checkpoint compares current resources, a planned CPU/RAM upgrade and a measured right-sized result after query, index and configuration work. It shows resource ratios and an optional measured speed change, but it never converts those ratios into financial savings. Only the entered monthly scale-up and right-sized bills affect the cost comparison. The included 8→32→4 vCPU Airflow case is explicitly labeled as one illustrative case rather than a market benchmark.
-
-The result includes monthly and first-year costs, cash spending, DBA time and transition payback. The Autobase estimate uses the lowest-cost eligible plan for the cluster count, required support response and supplied DBA hours. First-year cost includes one-time work such as migration and parallel operation.
+Both scenarios show monthly and annual results, including increases when the expected bill or team hours are higher. Annual estimates use 12 months. All prices are in USD.
 
 ## Local review
 
