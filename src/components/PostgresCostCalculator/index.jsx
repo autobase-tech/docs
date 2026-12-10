@@ -1,0 +1,241 @@
+import React, { useState } from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import { AUTOBASE_PLANS } from '../../autobasePlans.mjs';
+import { INFRASTRUCTURE_COSTS } from '../../infrastructureCosts';
+import { compareDiyTime, compareManagedBills, estimatePlan, LIMITS, MONTHS_PER_YEAR, readNumber, WORK_HOURS_PER_MONTH } from './costModel.mjs';
+import styles from './styles.module.css';
+
+const EXAMPLES = Object.entries(INFRASTRUCTURE_COSTS).flatMap(([size, profile]) =>
+  profile.providers.map((provider) => ({
+    ...provider,
+    id: provider.name.toLowerCase() + '-' + size,
+    label: profile.label,
+  })),
+).sort((first, second) => first.name.localeCompare(second.name, 'en'));
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+  minimumFractionDigits: 0,
+});
+const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
+const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+
+function NumberField({ label, value, onChange, max, min = 0, integer = false }) {
+  const invalid = value !== '' && readNumber(value, max, { min, integer }) === null;
+  return (
+    <label className={styles.field}>
+      <span>{label}</span>
+      <input
+        type="number"
+        min={min}
+        max={max}
+        step={integer ? 1 : 'any'}
+        value={value}
+        aria-invalid={invalid || undefined}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      {invalid && <small>Enter {integer ? 'a whole number' : 'a number'} from {min} to {max.toLocaleString('en-US')}.</small>}
+    </label>
+  );
+}
+
+function EstimateTable({ label, rows }) {
+  return (
+    <table className={styles.billTable}>
+      <thead><tr><th scope="col">{label}</th><th scope="col">Monthly</th><th scope="col">Annual</th></tr></thead>
+      <tbody>
+        {rows.map(([name, monthly, annual]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            <td>{usd.format(monthly)}</td>
+            <td>{usd.format(annual)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function ManagedResult({ currentBill, infrastructure, plan }) {
+  const estimate = compareManagedBills({ currentBill, infrastructure, plan });
+  if (!estimate) {
+    return <p className={styles.help}>Enter valid monthly bills and a cluster count to compare costs.</p>;
+  }
+
+  const { autobaseBill, monthlySavings, savingsShare } = estimate;
+  const direction = monthlySavings > 0 ? 'less' : 'more';
+  const bills = [
+    ['Managed PostgreSQL', currentBill],
+    ['Self-hosted infrastructure', infrastructure],
+    ['Autobase ' + plan.name + ' plan', plan.price],
+    ['Total with Autobase', autobaseBill],
+  ].map(([label, amount]) => [label, amount, amount * MONTHS_PER_YEAR]);
+  return (
+    <>
+      <p className={styles.impact}>
+        {monthlySavings === 0 ? 'Same annual cost' : usd.format(Math.abs(monthlySavings) * MONTHS_PER_YEAR) + ' ' + direction + ' per year'}
+        {monthlySavings !== 0 && savingsShare !== null && (
+          <span>{percent.format(Math.abs(savingsShare))} {monthlySavings > 0 ? 'lower' : 'higher'}</span>
+        )}
+      </p>
+      {monthlySavings !== 0 && (
+        <p className={styles.detail}>{usd.format(Math.abs(monthlySavings))} {direction} per month</p>
+      )}
+      <EstimateTable label="Cost" rows={bills} />
+    </>
+  );
+}
+
+function ManagedCalculator() {
+  const [exampleId, setExampleId] = useState('aws-small');
+  const [clusterCount, setClusterCount] = useState('1');
+  const [current, setCurrent] = useState('');
+  const [selfHosted, setSelfHosted] = useState('');
+  const example = EXAMPLES.find(({ id }) => id === exampleId);
+  const clusters = readNumber(clusterCount, LIMITS.clusters, { min: 1, integer: true });
+  const plan = estimatePlan(clusters);
+  const currentBill = example ? (clusters === null ? null : example.managed * clusters) : readNumber(current, LIMITS.spend);
+  const infrastructure = example ? (clusters === null ? null : example.autobase * clusters) : readNumber(selfHosted, LIMITS.spend);
+
+  return (
+    <div className={styles.workspace}>
+      <div>
+        <section className={styles.inputs} aria-labelledby="managed-cost-inputs">
+          <h3 id="managed-cost-inputs">Your managed setup</h3>
+          <label className={styles.field}>
+            <span>Cost basis</span>
+            <select value={exampleId} onChange={(event) => setExampleId(event.target.value)}>
+              <option value="custom">My bills or quotes</option>
+              <optgroup label="Published infrastructure examples">
+                {EXAMPLES.map(({ id, name, label }) => (
+                  <option key={id} value={id}>{name} · {label}</option>
+                ))}
+              </optgroup>
+            </select>
+          </label>
+          {example ? (
+            <p className={styles.help}>One primary and two replicas per cluster.</p>
+          ) : (
+            <>
+              <div className={styles.twoFields}>
+                <NumberField label="Managed bill (USD/mo)" value={current} onChange={setCurrent} max={LIMITS.spend} />
+                <NumberField label="Self-hosted infrastructure (USD/mo)" value={selfHosted} onChange={setSelfHosted} max={LIMITS.spend} />
+              </div>
+              <p className={styles.help}>Use totals for all clusters at comparable availability and recovery targets.</p>
+            </>
+          )}
+          <NumberField label="Number of clusters" value={clusterCount} onChange={setClusterCount} max={LIMITS.clusters} min={1} integer />
+        </section>
+        <div className={styles.formNotes}>
+          <p className={styles.help}>With Autobase, you run PostgreSQL on your own infrastructure, avoiding the premium charged by managed cloud services. The calculator includes both infrastructure costs and your Autobase subscription.</p>
+        </div>
+      </div>
+      <section className={styles.results} aria-labelledby="managed-cost-results">
+        <h3 id="managed-cost-results">Estimated bills</h3>
+        <div className={styles.estimate} aria-live="polite">
+          <ManagedResult currentBill={currentBill} infrastructure={infrastructure} plan={plan} />
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function SelfManagedCalculator() {
+  const [engineerCount, setEngineerCount] = useState('1');
+  const [before, setBefore] = useState('160');
+  const [after, setAfter] = useState('15');
+  const [monthlyEngineerCost, setMonthlyEngineerCost] = useState('8500');
+  const [planId, setPlanId] = useState('premium');
+  const plan = AUTOBASE_PLANS.find(({ id }) => id === planId);
+  const annualPlanCost = plan.price * MONTHS_PER_YEAR;
+  const estimate = compareDiyTime({
+    engineers: readNumber(engineerCount, LIMITS.engineers, { min: 1, integer: true }),
+    currentHours: readNumber(before, LIMITS.hours),
+    autobaseHours: readNumber(after, LIMITS.hours),
+    monthlyEngineerCost: readNumber(monthlyEngineerCost, LIMITS.spend),
+  });
+  const annualNetValue = estimate && estimate.annualTimeValue - annualPlanCost;
+
+  return (
+    <div className={styles.workspace}>
+      <div>
+        <section className={styles.inputs} aria-labelledby="self-managed-cost-inputs">
+          <h3 id="self-managed-cost-inputs">Your team's time</h3>
+          <div className={styles.twoFields}>
+            <NumberField label="Engineers responsible" value={engineerCount} onChange={setEngineerCount} max={LIMITS.engineers} min={1} integer />
+            <NumberField label="Cost per engineer (USD/mo)" value={monthlyEngineerCost} onChange={setMonthlyEngineerCost} max={LIMITS.spend} />
+          </div>
+          <div className={styles.twoFields}>
+            <NumberField label="Hours today (h/mo per engineer)" value={before} onChange={setBefore} max={LIMITS.hours} />
+            <NumberField label="Hours with Autobase (h/mo per engineer)" value={after} onChange={setAfter} max={LIMITS.hours} />
+          </div>
+          <label className={styles.field}>
+            <span>Autobase plan</span>
+            <select value={planId} onChange={(event) => setPlanId(event.target.value)}>
+              {AUTOBASE_PLANS.map(({ id, name, price }) => (
+                <option key={id} value={id}>{name} · {usd.format(price)}/mo</option>
+              ))}
+            </select>
+          </label>
+        </section>
+        <div className={styles.formNotes}>
+          <p className={styles.help}>Autobase automates routine PostgreSQL operations, freeing up your engineers for work that requires their expertise.</p>
+          <p className={styles.help}>
+            “Hours with Autobase” is an estimate. Premium includes Fully Managed Database Administration on request, which can reduce your team’s operational workload to zero.
+          </p>
+        </div>
+      </div>
+      <section className={styles.results} aria-labelledby="self-managed-cost-results">
+        <h3 id="self-managed-cost-results">Net value of time saved</h3>
+        <div className={styles.estimate} aria-live="polite">
+          {estimate ? (
+            <>
+              <p className={styles.impact}>{usd.format(annualNetValue)} per year</p>
+              <p className={styles.detail}>
+                {estimate.hoursFreed === 0
+                  ? 'Same team hours'
+                  : decimal.format(Math.abs(estimate.annualHoursFreed)) + (estimate.hoursFreed > 0 ? ' h freed per year' : ' h more per year')}
+                {estimate.hoursFreed !== 0 && (
+                  <> · {decimal.format(Math.abs(estimate.hoursFreed))} h/mo</>
+                )}
+              </p>
+              <EstimateTable label="Estimate" rows={[
+                [estimate.hoursFreed < 0 ? 'Cost of extra time' : 'Value of freed time', estimate.timeValue, estimate.annualTimeValue],
+                ['Autobase ' + plan.name + ' subscription', 0 - plan.price, 0 - annualPlanCost],
+                ['Value after subscription', estimate.timeValue - plan.price, annualNetValue],
+              ]} />
+            </>
+          ) : (
+            <p className={styles.help}>Enter a team size, hours for both setups and a monthly cost per engineer.</p>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default function PostgresCostCalculator() {
+  const economics = useBaseUrl('/Autobase_PostgreSQL_Stack_and_Economics.pdf');
+  const [mode, setMode] = useState('managed');
+
+  return (
+    <section className={styles.section} aria-labelledby="infrastructure-heading">
+      <h2 id="infrastructure-heading">Cost calculator</h2>
+      <div className={styles.header}>
+        <span id="calculator-mode-label">How do you run PostgreSQL today?</span>
+        <div className={styles.mode} role="group" aria-labelledby="calculator-mode-label">
+          <button type="button" aria-pressed={mode === 'managed'} aria-controls="calculator-managed" onClick={() => setMode('managed')}>
+            Managed
+          </button>
+          <button type="button" aria-pressed={mode === 'self-managed'} aria-controls="calculator-self-managed" onClick={() => setMode('self-managed')}>
+            Self-managed
+          </button>
+        </div>
+      </div>
+      <div id="calculator-managed" hidden={mode !== 'managed'}><ManagedCalculator /></div>
+      <div id="calculator-self-managed" hidden={mode !== 'self-managed'}><SelfManagedCalculator /></div>
+      <p className={styles.sources}><a href={economics}>Infrastructure and engineering assumptions (PDF)</a></p>
+    </section>
+  );
+}

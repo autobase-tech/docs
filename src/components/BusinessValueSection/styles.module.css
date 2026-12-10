@@ -5,16 +5,16 @@
 .copy h2 { margin: 0 0 16px; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
 .copy p, .example p { color: var(--color-text-muted); }
 .copy a { color: var(--color-text); text-decoration: underline; text-underline-offset: 4px; }
-.example { padding: clamp(18px, 3vw, 32px); border: 1px solid var(--color-border); border-top: 3px solid var(--color-primary); }
+.example { padding: clamp(18px, 3vw, 24px); border: 1px solid var(--color-border); border-top: 3px solid var(--color-primary); }
 .example h3 { font-size: 22px; margin: 0 0 4px; }
 .example p { margin: 0; font-size: 14px; line-height: 1.5; }
-.comparison { display: grid; gap: 16px; margin: 18px 0; }
-.costRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 12px; }
+.comparison { display: grid; gap: 10px; margin: 12px 0; }
+.costRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; }
 .costRow::after {
   content: '';
   grid-column: 1 / -1;
   width: var(--bar-width, 100%);
-  height: 12px;
+  height: 8px;
   background: var(--color-text-muted);
 }
 .autobaseCost::after { background: var(--color-primary); }
@@ -26,13 +26,13 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin: 0 0 16px;
+  margin: 0;
   border-top: 1px solid var(--color-border);
-  padding-top: 16px;
+  padding-top: 12px;
 }
 .savings div { display: grid; align-content: start; gap: 4px; }
 .savings dt { color: var(--color-text-muted); font-size: 14px; }
-.savings dd { grid-row: 1; font-size: clamp(24px, 3.4vw, 44px); line-height: 1.1; }
+.savings dd { grid-row: 1; font-size: clamp(24px, 3.1vw, 40px); line-height: 1.1; }
 .savings div:first-child dd { color: var(--color-primary); }
 @media (max-width: 760px) {
   .grid { grid-template-columns: 1fr; }
