@@ -2,7 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import BlackFridayOffer from './BlackFridayOffer';
 import TrustedByLogos from '@site/src/components/TrustedByLogos';
-import { requestDemoUrl } from '@site/src/demoLinks';
+import { talkToUsUrl } from '@site/src/contactLinks';
 import styles from './styles.module.css';
 
 export default function HeroSection() {
@@ -24,8 +24,8 @@ export default function HeroSection() {
               <Link className={`${styles.button} ${styles.primaryButton}`} to="/docs">
                 Start for Free <span aria-hidden="true">→</span>
               </Link>
-              <a className={`${styles.button} ${styles.secondaryButton}`} href={requestDemoUrl}>
-                Request a Demo
+              <a className={`${styles.button} ${styles.secondaryButton}`} href={talkToUsUrl}>
+                Talk to us
               </a>
             </div>
           </div>
