@@ -9,13 +9,13 @@ const integrations = [
 
 export default function ValuePropsSection() {
   return (
-    <section className={styles.section} aria-labelledby="data-sovereignty-title">
+    <section id="where-it-runs" className={styles.section} aria-labelledby="data-sovereignty-title">
       <div className={styles.inner}>
         <p className={styles.label}><span aria-hidden="true">//</span> Data sovereignty</p>
         <h2 id="data-sovereignty-title" className={styles.heading}>Choose where your data lives.</h2>
         <p className={styles.intro}>
-          Your team decides where databases and backups are stored, who has access, and how they are configured.
-          Autobase automates Postgres deployment and day-to-day operations on the infrastructure you choose.
+          Keep databases and backups in your own cloud account or data center.
+          No vendor lock-in, and Autobase still handles day-to-day operations.
         </p>
         <div className={styles.grid}>
           <div className={styles.card}>

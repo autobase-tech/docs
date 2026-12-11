@@ -63,6 +63,7 @@ export default function PlatformOverviewSection() {
   const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
   const sectionRef = useRef(null);
   const tabRefs = useRef([]);
+  const tabListRef = useRef(null);
   const videoRef = useRef(null);
   const prefetchedVideosRef = useRef(new Set());
   const { colorMode } = useColorMode();
@@ -163,6 +164,19 @@ export default function PlatformOverviewSection() {
     return () => window.clearTimeout(timeoutId);
   }, [activeIndex, colorMode, hasStartedPlaying, isInView, mediaRoot, prefersReducedMotion]);
 
+  // On narrow screens the tabs scroll sideways: keep the active one visible
+  // without moving the page.
+  useEffect(() => {
+    const tabList = tabListRef.current;
+    const tab = tabRefs.current[activeIndex];
+    if (!tabList || !tab || tabList.scrollWidth <= tabList.clientWidth) return;
+
+    tabList.scrollTo({
+      left: tab.offsetLeft - (tabList.clientWidth - tab.offsetWidth) / 2,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, [activeIndex, prefersReducedMotion]);
+
   function selectTab(index) {
     setActiveIndex(index);
   }
@@ -205,11 +219,11 @@ export default function PlatformOverviewSection() {
         <p className={styles.sectionLabel}><span aria-hidden="true">//</span> Platform overview</p>
         <h2 id="platform-overview-title" className={styles.subtitle}>One control plane for your entire database fleet.</h2>
         <p className={styles.intro}>
-          Follow a workflow below, or{' '}
-          <a href="https://demo.autobase.tech" target="_blank" rel="noopener noreferrer">explore the live demo</a> yourself.
+          See how clusters are created, configured and upgraded, or{' '}
+          <a href="https://demo.autobase.tech" target="_blank" rel="noopener noreferrer">try the live demo</a> yourself.
         </p>
 
-        <div className={styles.tabs} role="tablist" aria-label="Platform demonstrations">
+        <div ref={tabListRef} className={styles.tabs} role="tablist" aria-label="Platform demonstrations">
           {demos.map((demo, index) => (
             <button
               key={demo.id}
@@ -308,6 +322,15 @@ export default function PlatformOverviewSection() {
             )}
           </div>
         </div>
+
+        <a
+          className={styles.demoLink}
+          href="https://demo.autobase.tech"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open live demo <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );
