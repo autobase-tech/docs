@@ -5,6 +5,16 @@ import { useColorMode } from '@docusaurus/theme-common';
 import OriginalFooter from '@theme-original/Footer';
 import styles from './styles.module.css';
 
+const socialLinks = [
+  { label: 'GitHub', href: 'https://github.com/autobase-tech/' },
+  { label: 'X', href: 'https://x.com/autobase_tech' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/autobasetech/' },
+  { label: 'YouTube', href: 'https://youtube.com/@autobasetech' },
+  { label: 'Telegram', href: 'https://t.me/pavel_kovcheg' },
+  { label: 'Email', href: 'mailto:info@autobase.tech' },
+  { label: 'Support', href: '/docs/support' },
+];
+
 function normalizePath(pathname) {
   if (!pathname || pathname === '/') {
     return '/';
@@ -56,6 +66,20 @@ export default function Footer(props) {
             <span>{colorModeLabel}</span>
           </button>
         </div>
+
+        <nav className={styles.socialLinks} aria-label="Contact links">
+          {socialLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className={styles.socialLink}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
         <p className={styles.copyright}>
           Copyright © 2019 - 2026. All rights reserved.

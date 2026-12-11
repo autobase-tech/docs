@@ -286,6 +286,11 @@ html[data-theme='dark']:has(.landingPage) .footer {
   font-family: var(--font-base);
 }
 
+/* In-page links from the audience section land a little above the section. */
+.landingPage section[id] {
+  scroll-margin-top: 24px;
+}
+
 .landing-sr-only {
   position: absolute !important;
   width: 1px !important;

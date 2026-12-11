@@ -223,7 +223,8 @@
     grid-column: -2 / -1;
   }
 
-  .logoLink:nth-of-type(n + 12) {
+  /* Phones: 8 logos plus the Add logo tile, a 3×3 grid. */
+  .logoLink:nth-of-type(n + 9) {
     display: none;
   }
 

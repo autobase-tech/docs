@@ -122,3 +122,24 @@
 @media (max-width: 480px) {
   .inner { padding: 28px var(--landing-gutter, 80px) 36px; }
 }
+
+/* ─── Social links ────────────────────────────────────────────────── */
+.socialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.socialLink {
+  color: var(--color-text-muted);
+  font-family: var(--font-base);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

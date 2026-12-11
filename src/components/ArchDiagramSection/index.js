@@ -148,7 +148,9 @@ function useFleetSequence() {
     if (!hasStarted || reduceMotion || isSettled) return undefined;
 
     const timers = new Set();
-    let visibleCount = 1;
+    // Phones show only the first 8 clusters: start with a full row so the
+    // diagram is not an empty frame while the fleet grows.
+    let visibleCount = window.matchMedia('(max-width: 480px)').matches ? 4 : 1;
     let onlineCountValue = clusterCount;
     let growthActivityIndex = 0;
     let counterActivityIndex = 0;
@@ -226,6 +228,15 @@ function useFleetSequence() {
         schedule(growCounter, 1500, 2200);
       }
     };
+
+    if (visibleCount > 1) {
+      setStage({
+        visibleCount,
+        onlineCount: formatOnlineCount(visibleCount),
+        message: `PROVISION CLUSTERS_001-${String(visibleCount).padStart(3, '0')}`,
+        service: null,
+      });
+    }
 
     schedule(growVisibleFleet, 900, 1400);
 
@@ -491,8 +502,8 @@ function FeatureGlyph({ children }) {
 
 const features = [
   {
-    label: 'HA',
-    description: 'High Availability & Self-Healing',
+    label: 'Automatic failover',
+    description: 'A replica takes over automatically if the primary fails.',
     icon: (
       <FeatureGlyph>
         <path d="M24 13l10 4v7c0 6-4 10-10 12-6-2-10-6-10-12v-7l10-4z" />
@@ -502,7 +513,7 @@ const features = [
   },
   {
     label: 'Backups',
-    description: 'Continuous Backups',
+    description: 'Continuous backups to storage you control.',
     icon: (
       <FeatureGlyph>
         <path d="M14 24h20v11H14zM14 28h20" />
@@ -511,8 +522,8 @@ const features = [
     ),
   },
   {
-    label: 'PITR',
-    description: 'Point-in-Time Recovery',
+    label: 'Point-in-time recovery',
+    description: 'Restore your database to any moment in time.',
     icon: (
       <FeatureGlyph>
         <path d="M19 14h10l5 5v10l-5 5H19l-5-5V19l5-5z" />
@@ -522,7 +533,7 @@ const features = [
   },
   {
     label: 'Upgrades',
-    description: 'Minor and major version upgrades',
+    description: 'Minor and major upgrades with minimal downtime.',
     icon: (
       <FeatureGlyph>
         <path d="M24 34V15M17 22l7-7 7 7M15 34h18" />
@@ -531,7 +542,7 @@ const features = [
   },
   {
     label: 'Scaling',
-    description: 'Cluster Scaling with read replicas',
+    description: 'Start with one node and add replicas as load grows.',
     icon: (
       <FeatureGlyph>
         <path d="M13 20h8v8h-8zM28 13h8v8h-8zM28 28h8v8h-8z" />
@@ -541,7 +552,7 @@ const features = [
   },
   {
     label: 'Monitoring',
-    description: 'Built-in Dashboards',
+    description: 'Cluster health plus system and Postgres dashboards.',
     icon: (
       <FeatureGlyph>
         <path d="M14 34V15M14 34h21" />
@@ -601,7 +612,7 @@ export function ArchitectureDiagram() {
 
 export default function ArchDiagramSection() {
   return (
-    <section className={styles.section} aria-labelledby="day-2-operations-title">
+    <section id="automation" className={styles.section} aria-labelledby="day-2-operations-title">
       <div className={styles.inner}>
         <p className={styles.sectionLabel}><span aria-hidden="true">//</span> Automated day-2 operations</p>
         <h2 id="day-2-operations-title" className={styles.subtitle}>Less routine. More engineering.</h2>

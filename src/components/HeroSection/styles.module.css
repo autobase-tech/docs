@@ -95,6 +95,14 @@
 .secondaryButton:hover { border-color: var(--color-text); color: var(--color-text); }
 .button:hover { text-decoration: none; }
 
+.copy .ctaNote {
+  margin: -8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.ctaNote a { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+.ctaNote a:hover { color: var(--color-primary); }
+
 .reference {
   display: flex;
   align-items: baseline;

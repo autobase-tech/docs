@@ -11,12 +11,12 @@ const annualSavings = monthlySavings * 12;
 
 export default function BusinessValueSection() {
   return (
-    <section className={styles.section} aria-labelledby="business-value-title">
+    <section id="economics" className={styles.section} aria-labelledby="business-value-title">
       <div className={styles.grid}>
         <div className={styles.copy}>
           <p className={styles.label}><span aria-hidden="true">//</span> The economics</p>
           <h2 id="business-value-title">What could you save?</h2>
-          <p>Choose infrastructure that fits your workload and use Autobase to run your databases without building an internal platform.</p>
+          <p>Managed Postgres charges a premium on top of the same cloud servers. Run on plain VMs with Autobase and keep the managed experience without the markup.</p>
           <Link to="/pricing#infrastructure-heading">Compare costs for your setup <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.example}>

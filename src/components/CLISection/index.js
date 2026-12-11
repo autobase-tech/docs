@@ -16,7 +16,7 @@ export default function CLISection() {
           >
             <span className={styles.ctaArrow} aria-hidden="true">&gt;</span>
             <div>
-              <div className={styles.ctaTitle}>Download Platform</div>
+              <div className={styles.ctaTitle}>Get Platform</div>
               <div className={styles.ctaSubtitle}>Start free · Upgrade as you grow</div>
             </div>
           </Link>
