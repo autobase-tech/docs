@@ -12,6 +12,12 @@ import {
 } from './costModel.mjs';
 import styles from './styles.module.css';
 
+const MANAGED_SERVICE_NAMES = {
+  AWS: 'Amazon RDS for PostgreSQL',
+  GCP: 'Google Cloud SQL for PostgreSQL',
+  Azure: 'Azure Database for PostgreSQL',
+};
+
 const EXAMPLES = Object.entries(INFRASTRUCTURE_COSTS).flatMap(([size, profile]) =>
   profile.providers.map((provider) => ({
     ...provider,
@@ -132,7 +138,11 @@ function ManagedCalculator({ sources }) {
             </select>
           </label>
           {example ? (
-            <p className={styles.help}>One primary and two replicas per cluster.</p>
+            <p className={styles.help}>
+              {MANAGED_SERVICE_NAMES[example.name]} vs Autobase for PostgreSQL.
+              <br />
+              Example compute and storage costs. One primary and two replicas per cluster.
+            </p>
           ) : (
             <>
               <div className={styles.twoFields}>
