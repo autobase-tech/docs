@@ -296,7 +296,7 @@
 .fleetCount > span {
   display: inline-block;
   min-width: 5ch;
-  color: var(--color-primary);
+  color: var(--color-accent-text);
   font-size: 16px;
   letter-spacing: 0;
   text-align: right;
@@ -433,7 +433,7 @@
   height: 29px;
   padding: 0 10px;
   border-bottom: 1px dashed color-mix(in srgb, var(--diagram-border) 75%, transparent);
-  color: var(--color-primary);
+  color: var(--color-accent-text);
   font-size: 9px;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -476,7 +476,7 @@
   position: absolute;
   top: 4px;
   left: calc(50% + 14px);
-  color: var(--color-primary);
+  color: var(--color-accent-text);
   font-size: 9px;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -558,7 +558,7 @@
   color: var(--color-primary);
 }
 
-.fleetCluster:hover .clusterNumber { color: var(--color-primary); }
+.fleetCluster:hover .clusterNumber { color: var(--color-accent-text); }
 
 .fleetClusterOnline:focus-visible {
   z-index: 31;
@@ -719,7 +719,7 @@
 .featureCard:last-child { border-right: none; }
 .featureCard:hover .featureIcon,
 .featureCard:hover .featureLabel {
-  color: var(--color-primary);
+  color: var(--color-accent-text);
 }
 
 .featureIcon {

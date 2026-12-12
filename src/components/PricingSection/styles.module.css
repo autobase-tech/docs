@@ -35,7 +35,7 @@
   margin: 0;
 }
 
-.orange { color: var(--color-primary); }
+.orange { color: var(--color-accent-text); }
 
 /* ─── Value highlights ──────────────────────────────────────────── */
 .valueStrip {
@@ -186,7 +186,7 @@
   font-family: var(--font-base);
   font-size: 12px;
   font-weight: var(--fw-bold);
-  color: var(--color-primary);
+  color: var(--color-accent-text);
   text-transform: uppercase;
   white-space: nowrap;
 }

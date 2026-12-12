@@ -6,7 +6,7 @@
   --color-bg: #F9FAFB;
   --color-text: #111111;
   --color-text-muted: #555555;
-  --color-border: #e0e0e0;
+  --color-border: #cfd3d8;
   --color-primary: var(--landing-accent);
   background: var(--color-bg);
 }

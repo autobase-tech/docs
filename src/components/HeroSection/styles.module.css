@@ -101,7 +101,7 @@
   font-size: 14px;
 }
 .ctaNote a { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
-.ctaNote a:hover { color: var(--color-primary); }
+.ctaNote a:hover { color: var(--color-accent-text); }
 
 .reference {
   display: flex;
@@ -114,8 +114,7 @@
   color: var(--color-text-muted);
   font-size: 14px;
 }
-.referenceAccent { color: #bd3b12; }
-:global([data-theme='dark']) .referenceAccent { color: var(--color-primary); }
+.referenceAccent { color: var(--color-accent-text); }
 .referenceLink { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
 .reference:hover { color: var(--color-text); text-decoration: none; }
 
