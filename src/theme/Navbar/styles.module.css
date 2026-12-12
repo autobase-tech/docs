@@ -25,10 +25,10 @@
 
 :global(html[data-theme='dark']) .navbar {
   --color-bg: #0D1114;
-  --color-surface: #0D1114;
+  --color-surface: #14191E;
   --color-text: #f9fafb;
   --color-text-muted: #9ca3af;
-  --color-border: #252a31;
+  --color-border: #323941;
 }
 
 /* ─── Inner container — matches hero padding ──────────────────────── */

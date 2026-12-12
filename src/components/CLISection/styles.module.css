@@ -33,6 +33,12 @@
   transition: none;
 }
 
+/* Raised above the page background in the dark theme. */
+:global([data-theme='dark']) .ctaPrimary,
+:global([data-theme='dark']) .ctaSecondary {
+  background: var(--color-surface);
+}
+
 .ctaPrimary:hover,
 .ctaSecondary:hover {
   text-decoration: none;

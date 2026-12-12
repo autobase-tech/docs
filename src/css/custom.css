@@ -243,10 +243,10 @@ html:has(.landingPage) .main-wrapper {
 
   --color-bg: #0D1114;
   --color-bg-alt: #0D1114;
-  --color-surface: #0D1114;
+  --color-surface: #14191E;
   --color-text: #f9fafb;
   --color-text-muted: #9ca3af;
-  --color-border: #252a31;
+  --color-border: #323941;
   --color-black: #f9fafb;
   --color-muted: #6b7280;
   --color-diagram-line: #6f7782;
@@ -268,7 +268,7 @@ html[data-theme='dark']:has(.landingPage) .main-wrapper {
 html[data-theme='dark']:has(.landingPage) .navbar,
 html[data-theme='dark']:has(.landingPage) .footer {
   --color-bg: #0D1114;
-  --color-surface: #0D1114;
+  --color-surface: #14191E;
   background-color: #0D1114;
 }
 
