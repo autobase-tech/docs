@@ -50,7 +50,7 @@
 .addLogo:hover,
 .addLogo:focus-visible {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-accent-text);
 }
 
 .addLogo:focus-visible,
@@ -102,7 +102,7 @@
 }
 
 .dialogContent p a {
-  color: var(--color-primary);
+  color: var(--color-accent-text);
 }
 
 .closeDialog {
@@ -124,7 +124,7 @@
   margin-top: 8px;
   padding: 10px 16px;
   border: 1px solid var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-accent-text);
   font: 700 14px var(--font-base);
   text-decoration: none;
 }

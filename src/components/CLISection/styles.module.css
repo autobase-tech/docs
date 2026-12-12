@@ -28,7 +28,7 @@
   border-radius: 0;
   outline: 1px solid transparent;
   outline-offset: 0px;
-  background: transparent;
+  background: var(--color-surface);
   text-decoration: none;
   transition: none;
 }
