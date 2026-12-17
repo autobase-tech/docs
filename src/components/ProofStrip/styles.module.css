@@ -1,7 +1,5 @@
 .strip {
   width: 100%;
-  /* Same 24px rhythm as above the strip, before the hero's bottom rule. */
-  margin-bottom: 16px;
 }
 
 .list {

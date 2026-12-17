@@ -118,6 +118,40 @@
 .referenceLink { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
 .reference:hover { color: var(--color-text); text-decoration: none; }
 
+.testimonial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 16px 32px;
+  margin: 0 0 16px;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.testimonialQuote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.testimonialQuote p { margin: 0; }
+
+.testimonialAttribution {
+  display: grid;
+  gap: 2px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.testimonialAttribution strong { color: var(--color-text); }
+
 @media (max-width: 1000px) {
   .heroGrid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -126,6 +160,7 @@
   .inner { padding-top: 32px; }
   .copy { gap: 20px; }
   .button { padding-inline: 16px; }
+  .testimonial { grid-template-columns: minmax(0, 1fr); }
 }
 
 .offerCard {

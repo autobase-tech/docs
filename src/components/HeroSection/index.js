@@ -48,6 +48,19 @@ export default function HeroSection() {
           <span className={styles.referenceLink}>Read the architecture <span aria-hidden="true">↗</span></span>
         </a>
         <ProofStrip />
+        <figure className={styles.testimonial}>
+          <blockquote className={styles.testimonialQuote}>
+            <p>
+              “At edclub, we've been thrilled with the Autobase project. Vitaliy's dedication to
+              delivering a robust, scalable solution has been instrumental to our infrastructure, and we're
+              proud to support the continued development of this valuable open-source initiative.”
+            </p>
+          </blockquote>
+          <figcaption className={styles.testimonialAttribution}>
+            <strong>Ramtin Kiany</strong>
+            <span>edclub</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
