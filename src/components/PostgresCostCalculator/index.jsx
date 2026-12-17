@@ -137,7 +137,17 @@ function ManagedCalculator({ sources }) {
               </optgroup>
             </select>
           </label>
-          {example ? (
+          {!example && (
+            <>
+              <div className={styles.twoFields}>
+                <NumberField label="Managed bill (USD/mo)" value={current} onChange={setCurrent} max={LIMITS.spend} />
+                <NumberField label="Self-hosted infrastructure (USD/mo)" value={selfHosted} onChange={setSelfHosted} max={LIMITS.spend} />
+              </div>
+              <p className={styles.help}>Use totals for all clusters at comparable availability and recovery targets.</p>
+            </>
+          )}
+          <NumberField label="Number of clusters" value={clusterCount} onChange={setClusterCount} max={LIMITS.clusters} min={1} integer />
+          {example && (
             <p className={styles.help}>
               {MANAGED_SERVICE_NAMES[example.name]} vs Autobase for PostgreSQL.
               <br />
@@ -149,16 +159,7 @@ function ManagedCalculator({ sources }) {
                 </>
               )}
             </p>
-          ) : (
-            <>
-              <div className={styles.twoFields}>
-                <NumberField label="Managed bill (USD/mo)" value={current} onChange={setCurrent} max={LIMITS.spend} />
-                <NumberField label="Self-hosted infrastructure (USD/mo)" value={selfHosted} onChange={setSelfHosted} max={LIMITS.spend} />
-              </div>
-              <p className={styles.help}>Use totals for all clusters at comparable availability and recovery targets.</p>
-            </>
           )}
-          <NumberField label="Number of clusters" value={clusterCount} onChange={setClusterCount} max={LIMITS.clusters} min={1} integer />
         </section>
         <div className={styles.formNotes}>
           <p className={styles.help}>
