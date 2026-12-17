@@ -37,6 +37,18 @@ test('Azure examples bill Premium SSD and Standard SSD LRS capacity tiers for th
   }
 });
 
+test('Google Cloud examples price high availability with two readable replicas', () => {
+  const expected = {
+    small: { managed: 1958.85, autobase: 1138.04, vmInstance: 'c3-standard-8' },
+    medium: { managed: 9599.98, autobase: 5378.98, vmInstance: 'c3-standard-44' },
+    large: { managed: 24770.53, autobase: 14935.87, vmInstance: 'c3-standard-88' },
+  };
+  for (const [size, profile] of Object.entries(INFRASTRUCTURE_COSTS)) {
+    const { managed, autobase, vmInstance } = profile.providers.find(({ name }) => name === 'GCP');
+    assert.deepEqual({ managed, autobase, vmInstance }, expected[size], size);
+  }
+});
+
 test('the smallest paid plan covers the number of clusters', () => {
   const expected = [[1, 'standard'], [2, 'standard'], [5, 'standard'], [6, 'professional'], [20, 'professional'], [21, 'premium']];
   for (const [clusters, plan] of expected) {

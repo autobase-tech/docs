@@ -44,6 +44,29 @@ function azureExample({ label, vmInstance, flexibleHourly, vmHourly, diskSizeGiB
   };
 }
 
+// On-demand USD rates in Iowa (us-central1), with C3 types from the Platform catalog.
+// https://cloud.google.com/sql/pricing
+// https://cloud.google.com/products/compute/pricing/general-purpose
+// https://cloud.google.com/compute/disks-image-pricing
+function gcpExample({ vcpus, memoryGiB, storageGiB, vmInstance, vmHourly }) {
+  const monthlyHours = 730;
+  const monthlyStorage = storageGiB * 0.17;
+  const cloudSqlHourly = vcpus * 0.0413 + memoryGiB * 0.007;
+  const cloudSqlNodes = 4; // Primary, HA standby, and two readable replicas.
+  const autobaseNodes = 3; // Primary and two readable replicas eligible for failover.
+  const managed = cloudSqlNodes * (cloudSqlHourly * monthlyHours + monthlyStorage);
+  const autobase = autobaseNodes * (vmHourly * monthlyHours + monthlyStorage);
+  const storage = storageGiB < 1024 ? `${storageGiB} GiB` : `${storageGiB / 1024} TiB`;
+
+  return {
+    name: 'GCP',
+    label: `${vcpus} vCPU, ${memoryGiB} GiB RAM, ${storage} storage`,
+    managed: Math.round(managed * 100) / 100,
+    autobase: Math.round(autobase * 100) / 100,
+    vmInstance,
+  };
+}
+
 export const INFRASTRUCTURE_COSTS = {
   small: {
     label: '8 vCPU, 32 GB RAM, 500 GB storage',
@@ -56,7 +79,13 @@ export const INFRASTRUCTURE_COSTS = {
         ec2Instance: 'm7i.2xlarge',
         ec2Hourly: 0.4032,
       }),
-      { name: 'GCP', managed: 1956, autobase: 1105 },
+      gcpExample({
+        vcpus: 8,
+        memoryGiB: 32,
+        storageGiB: 500,
+        vmInstance: 'c3-standard-8',
+        vmHourly: 0.403216,
+      }),
       azureExample({
         label: '8 vCPU, 32 GiB RAM, 500 GiB storage',
         vmInstance: 'D8s_v6',
@@ -79,7 +108,13 @@ export const INFRASTRUCTURE_COSTS = {
         ec2Instance: 'm7i.8xlarge',
         ec2Hourly: 1.6128,
       }),
-      { name: 'GCP', managed: 7154, autobase: 3913 },
+      gcpExample({
+        vcpus: 44,
+        memoryGiB: 176,
+        storageGiB: 1024,
+        vmInstance: 'c3-standard-44',
+        vmHourly: 2.217688,
+      }),
       azureExample({
         label: '32 vCPU, 128 GiB RAM, 1 TiB storage',
         vmInstance: 'D32s_v6',
@@ -102,7 +137,13 @@ export const INFRASTRUCTURE_COSTS = {
         ec2Instance: 'r7i.24xlarge',
         ec2Hourly: 6.3504,
       }),
-      { name: 'GCP', managed: 31127, autobase: 18872 },
+      gcpExample({
+        vcpus: 88,
+        memoryGiB: 352,
+        storageGiB: 10240,
+        vmInstance: 'c3-standard-88',
+        vmHourly: 4.435376,
+      }),
       azureExample({
         label: '96 vCPU, 768 GiB RAM, 10 TiB storage',
         vmInstance: 'E96s_v6',
