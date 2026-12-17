@@ -1,14 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { INFRASTRUCTURE_COSTS } from '../../infrastructureCosts.mjs';
 import { compareDiyTime, compareManagedBills, estimatePlan, readNumber } from './costModel.mjs';
+
+test('AWS examples use the published On-Demand rates for three nodes', () => {
+  const expected = {
+    small: { managed: 2136.20, autobase: 1183.01 },
+    medium: { managed: 8208.81, autobase: 3957.79 },
+    large: { managed: 34881.19, autobase: 16544.98 },
+  };
+  for (const [size, profile] of Object.entries(INFRASTRUCTURE_COSTS)) {
+    const { managed, autobase } = profile.providers.find(({ name }) => name === 'AWS');
+    assert.deepEqual({ managed, autobase }, expected[size], size);
+  }
+});
 
 test('the published AWS 32 vCPU example includes the Standard subscription once for the fleet', () => {
   const plan = estimatePlan(2);
-  const result = compareManagedBills({ currentBill: 8095 * 2, infrastructure: 3557 * 2, plan });
+  const aws = INFRASTRUCTURE_COSTS.medium.providers.find(({ name }) => name === 'AWS');
+  const result = compareManagedBills({ currentBill: aws.managed * 2, infrastructure: aws.autobase * 2, plan });
 
-  assert.equal(result.autobaseBill, 7370);
-  assert.equal(result.monthlySavings, 8820);
-  assert.equal(result.savingsShare, 8820 / 16190);
+  assert.equal(result.autobaseBill, 8171.58);
+  assert.equal(result.monthlySavings, 8246.04);
+  assert.equal(result.savingsShare, 8246.04 / 16417.62);
 });
 
 test('the smallest paid plan covers the number of clusters', () => {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { AUTOBASE_PLANS } from '../../autobasePlans.mjs';
-import { INFRASTRUCTURE_COSTS } from '../../infrastructureCosts';
+import { INFRASTRUCTURE_COSTS } from '../../infrastructureCosts.mjs';
 import {
   compareDiyTime,
   compareManagedBills,
@@ -22,7 +22,7 @@ const EXAMPLES = Object.entries(INFRASTRUCTURE_COSTS).flatMap(([size, profile]) 
   profile.providers.map((provider) => ({
     ...provider,
     id: provider.name.toLowerCase() + '-' + size,
-    label: profile.label,
+    label: provider.label ?? profile.label,
   })),
 ).sort((first, second) => first.name.localeCompare(second.name, 'en'));
 const usd = new Intl.NumberFormat('en-US', {
@@ -142,6 +142,12 @@ function ManagedCalculator({ sources }) {
               {MANAGED_SERVICE_NAMES[example.name]} vs Autobase for PostgreSQL.
               <br />
               Example compute and storage costs. One primary and two replicas per cluster.
+              {example.name === 'AWS' && (
+                <>
+                  <br />
+                  On-Demand in us-east-1 (730 hours/month). RDS Multi-AZ {example.rdsInstance} vs. EC2 {example.ec2Instance}. Specs are per node, with gp3 at 12,000 IOPS and 500 MiB/s. Backup and network charges are excluded.
+                </>
+              )}
             </p>
           ) : (
             <>
