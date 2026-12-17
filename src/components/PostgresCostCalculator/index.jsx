@@ -153,10 +153,17 @@ function ManagedCalculator({ sources }) {
               <br />
               Example compute and storage costs. One primary and two replicas per cluster.
               {example.name === 'AWS' && (
-                <>
-                  <br />
+                <span className={styles.exampleDetails}>
                   On-Demand in us-east-1 (730 hours/month). RDS Multi-AZ {example.rdsInstance} vs. EC2 {example.ec2Instance}. Specs are per node, with gp3 at 12,000 IOPS and 500 MiB/s. Backup and network charges are excluded.
-                </>
+                </span>
+              )}
+              {example.name === 'Azure' && (
+                <span className={styles.exampleDetails}>
+                  Pay-as-you-go in East US (730 hours/month) with {example.vmInstance} on both sides.
+                  Flexible Server uses a primary, an HA standby and one read replica with Premium SSD.
+                  Autobase uses Standard SSD LRS ({example.diskTier}). Each node is billed for {example.diskSize} of storage.
+                  Disk transactions, backup and network charges are excluded.
+                </span>
               )}
             </p>
           )}

@@ -23,6 +23,27 @@ function awsExample({ label, storageGiB, rdsInstance, rdsHourly, ec2Instance, ec
   };
 }
 
+// Azure Retail Prices API (East US, 2026-12-17), using VM types from the Platform catalog.
+// Flexible Server bills provisioned Premium SSD capacity. Standard SSD LRS uses disk tiers.
+// https://prices.azure.com/api/retail/prices
+function azureExample({ label, vmInstance, flexibleHourly, vmHourly, diskSizeGiB, diskTier, diskMonthly }) {
+  const monthlyHours = 730;
+  const nodes = 3; // Flexible Server primary, HA standby, and one read replica.
+  const flexibleStorageMonthly = diskSizeGiB * 0.115;
+  const managed = nodes * (flexibleHourly * monthlyHours + flexibleStorageMonthly);
+  const autobase = nodes * (vmHourly * monthlyHours + diskMonthly);
+
+  return {
+    name: 'Azure',
+    label,
+    managed: Math.round(managed * 100) / 100,
+    autobase: Math.round(autobase * 100) / 100,
+    vmInstance,
+    diskSize: diskSizeGiB < 1024 ? `${diskSizeGiB} GiB` : `${diskSizeGiB / 1024} TiB`,
+    diskTier,
+  };
+}
+
 export const INFRASTRUCTURE_COSTS = {
   small: {
     label: '8 vCPU, 32 GB RAM, 500 GB storage',
@@ -36,7 +57,15 @@ export const INFRASTRUCTURE_COSTS = {
         ec2Hourly: 0.4032,
       }),
       { name: 'GCP', managed: 1956, autobase: 1105 },
-      { name: 'Azure', managed: 1610, autobase: 953 },
+      azureExample({
+        label: '8 vCPU, 32 GiB RAM, 500 GiB storage',
+        vmInstance: 'D8s_v6',
+        flexibleHourly: 0.712,
+        vmHourly: 0.403,
+        diskSizeGiB: 512,
+        diskTier: 'E20',
+        diskMonthly: 38.40,
+      }),
     ],
   },
   medium: {
@@ -51,7 +80,15 @@ export const INFRASTRUCTURE_COSTS = {
         ec2Hourly: 1.6128,
       }),
       { name: 'GCP', managed: 7154, autobase: 3913 },
-      { name: 'Azure', managed: 6217, autobase: 3588 },
+      azureExample({
+        label: '32 vCPU, 128 GiB RAM, 1 TiB storage',
+        vmInstance: 'D32s_v6',
+        flexibleHourly: 2.848,
+        vmHourly: 1.613,
+        diskSizeGiB: 1024,
+        diskTier: 'E30',
+        diskMonthly: 76.80,
+      }),
     ],
   },
   large: {
@@ -66,7 +103,15 @@ export const INFRASTRUCTURE_COSTS = {
         ec2Hourly: 6.3504,
       }),
       { name: 'GCP', managed: 31127, autobase: 18872 },
-      { name: 'Azure', managed: 28530, autobase: 15495 },
+      azureExample({
+        label: '96 vCPU, 768 GiB RAM, 10 TiB storage',
+        vmInstance: 'E96s_v6',
+        flexibleHourly: 12,
+        vmHourly: 6.35,
+        diskSizeGiB: 16384,
+        diskTier: 'E70',
+        diskMonthly: 1228.80,
+      }),
     ],
   },
 };

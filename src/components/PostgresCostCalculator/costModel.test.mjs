@@ -25,6 +25,18 @@ test('the published AWS 32 vCPU example includes the Standard subscription once 
   assert.equal(result.savingsShare, 8246.04 / 16417.62);
 });
 
+test('Azure examples bill Premium SSD and Standard SSD LRS capacity tiers for three nodes', () => {
+  const expected = {
+    small: { managed: 1735.92, autobase: 997.77, diskTier: 'E20' },
+    medium: { managed: 6590.40, autobase: 3762.87, diskTier: 'E30' },
+    large: { managed: 31932.48, autobase: 17592.90, diskTier: 'E70' },
+  };
+  for (const [size, profile] of Object.entries(INFRASTRUCTURE_COSTS)) {
+    const { managed, autobase, diskTier } = profile.providers.find(({ name }) => name === 'Azure');
+    assert.deepEqual({ managed, autobase, diskTier }, expected[size], size);
+  }
+});
+
 test('the smallest paid plan covers the number of clusters', () => {
   const expected = [[1, 'standard'], [2, 'standard'], [5, 'standard'], [6, 'professional'], [20, 'professional'], [21, 'premium']];
   for (const [clusters, plan] of expected) {

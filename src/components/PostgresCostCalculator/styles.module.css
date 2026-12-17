@@ -217,6 +217,11 @@
   margin-top: 6px;
 }
 
+.exampleDetails {
+  display: block;
+  margin-top: 8px;
+}
+
 .section a {
   color: var(--color-text);
   text-decoration: underline;
