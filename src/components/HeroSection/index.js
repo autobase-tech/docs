@@ -15,7 +15,7 @@ export default function HeroSection() {
       <div className={styles.inner}>
         <div className={styles.heroGrid}>
           <div className={styles.copy}>
-            <p className={styles.productLabel}><span aria-hidden="true">//</span> Self-hosted database platform for PostgreSQL</p>
+            <p className={styles.productLabel}><span aria-hidden="true">//</span> Self-hosted database platform</p>
             <h1 id="home-title" className={styles.heading}>
               <span className={styles.accent}>Your data.</span>{' '}
               Your rules.
