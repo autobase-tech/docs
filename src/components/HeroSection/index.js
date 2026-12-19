@@ -47,6 +47,12 @@ export default function HeroSection() {
           <span><span className={styles.referenceAccent}>Google Cloud</span> documentation identifies Autobase as the reference automation tool in its air-gapped PostgreSQL architecture.</span>
           <span className={styles.referenceLink}>Read the architecture <span aria-hidden="true">↗</span></span>
         </a>
+        <a className={styles.reference}
+          href="https://docs.codefloe.com/infrastructure/database/"
+          target="_blank" rel="noopener noreferrer">
+          <span><span className={styles.referenceAccent}>CodeFloe</span> chose self-hosted Postgres with Autobase over a managed service to keep costs under control.</span>
+          <span className={styles.referenceLink}>Read their story <span aria-hidden="true">↗</span></span>
+        </a>
         <ProofStrip />
         <figure className={styles.testimonial}>
           <blockquote className={styles.testimonialQuote}>

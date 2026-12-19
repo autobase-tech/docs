@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 64" width="325" height="64">
+<!-- Mark from docs.codefloe.com/logo.svg; wordmark in Figtree Bold (OFL), subset to its letters. -->
+<style>@font-face{font-family:Figtree;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAQ4AA8AAAAAB9gAAAPdAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgQocKAZgP1NUQVREAFwRCAqEEIM3CxIAATYCJAMgBCAFhCQHIBtqBsgEHuA7rTcoJ4WQAkihpDAzaxRfJyhnt97dr9MXOVdrq+BZp4tGYqU09t8XPP0fXr+hloiULFapnxCtDK0RCqURUmUZXnWYO1GLAOjgBZHRC0TC2nsW7AknBbG03NiM4/SAeRZH5Jrsj1ExNbI4i61CWU4ZEVspDXuMzpCWSLxRJCgrOQkZGrLgoA6QCLgWXRKRkLQ/kbU/sdb+nIUjkkijK9DsTKgoQIwRLVj1iMtiO1DjbRd6SRHi0PnbsXYufjhTqq2rLRMCg5mTntWsS9KXXOHEq4qDhF9FC6A0L1gZAXdHE17ePzZunprqhHlgWvBEwB25kSwKXphZIdDoDIF0Qqk7NAHPIlOJjrDq1gRTQjkjTDO3JjppGFbVvtVe0SzabdoN2nVkTK8WEDQNpwBti2D3BYUIt7CxzUYxeQb0LtNn8nvIcqi9m4u3nezs3GLjYD3oYKMbWN7cFE5ubSkrGxvJzY9+sWm/vL7OiY0NZWXry8SWx9fXFSsHdDigE1uafS9eUmT71ofXW1c+fSpIuPXJT+yXP3qcE098DFVEd8cG/uanfi0Pr693Kje+8qL98nsWxUqRa2ROrAPMCCfpf3Hogdf+fe317AvGC5xQRm/p7rhzcrLjzpu7RysPp3R3Lh9LkPdVBMbk9+alTZSXp0/25RXElgdPWB2LX+3uOZyK0fL60az75aOyL5pSNlyYqdY3ZJqHC8uSjdGqcsZyVCo7Z4pxOhASvOfh7rGbFBI++INerw3hq1QvGIpUk8mgmg1Gw2yp4UzfbHFNTpI+ZU+NrzLkdQXdW7qd4PG5pwdlZFvOWAhTjPsMBtVkKlZVg9GkGopVk6lYNRtqDkYsfa/X/386Ivz0/3r9/1cB8D8CIHJ62/bLrD6nvN9sJek7gEtr6eMAX/k75WomLVw2Ss9QWmvmctEXtkfu1Ez/28vGDqP6u7biWwyLG4SJMRjFJgLFGAL5nWyxjEC+v5z72dKCNaPYXCn6gso6rg1Ssh3J3c83ilfAkW149LHPsFcigTu9Mt4se63wZd5rjTftHkcyCBWFcWKeeMoZrk7wRIc9FrzYQ9DIHDMMMEsVZjZ0mgmGaGNEGWMcs9VuZp4lckhk2+eYZ4RZRqncLObGkFFfYoQE5lhkjPKur5hZZIQR4jEwxzTDtDLCIktMsFIwKVS4JJJIMQePVH5aLrXUUUsZudCsN6EKS2ZcOMjiimBUgKtOIZhmxkebOLpUzyKnTDLCUGNSjLoXsLr5SwQTvS9kjInKapVBEhjaV0xcbfUEUwwztUfa2d3DHCSRURb131lEWKTdTAo6AAAA) format("woff2")}.b{stroke:#ffffff}.a{stroke:#38bdf8}.t{fill:#ffffff;font:700 52.4px Figtree,sans-serif}</style>
+<defs>
+<clipPath id="tile"><rect x="4" y="4" width="56" height="56" rx="12"/></clipPath>
+<clipPath id="above"><path d="M-64,12 L128,54 L120 -120 L-120 -120Z"/></clipPath>
+<clipPath id="below"><path d="M-64,12 L128,54 L120 200 L-120 200Z"/></clipPath>
+<mask id="crack" maskUnits="userSpaceOnUse" x="-20" y="-20" width="104" height="104"><rect x="-20" y="-20" width="104" height="104" fill="#fff"/><path d="M-64,12 L128,54" stroke="#000" stroke-width="3.5"/></mask>
+<path id="bands" d="M-94 70L-24 -6M-79 70L-9 -6M-64 70L6 -6M-49 70L21 -6M-34 70L36 -6M-19 70L51 -6M-4 70L66 -6M11 70L81 -6M26 70L96 -6M41 70L111 -6M56 70L126 -6M71 70L141 -6M86 70L156 -6" fill="none" stroke-width="7.5" clip-path="url(#tile)"/>
+</defs>
+<g transform="translate(-2.93 -0.64)" mask="url(#crack)">
+<g clip-path="url(#above)"><use href="#bands" class="b"/></g>
+<g transform="translate(5.86 1.28)"><g clip-path="url(#below)"><use href="#bands" class="b"/><path d="M11 70L81 -6" class="a" stroke-width="7.5" clip-path="url(#tile)"/></g></g>
+</g>
+<text x="93" y="50.3" class="t">CodeFloe</text>
+</svg>
