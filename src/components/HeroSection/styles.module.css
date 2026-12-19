@@ -114,6 +114,8 @@
   color: var(--color-text-muted);
   font-size: 14px;
 }
+/* Cancels the column gap, so the references read as one ruled list. */
+.reference + .reference { margin-top: -24px; }
 .referenceAccent { color: var(--color-accent-text); }
 .referenceLink { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
 .reference:hover { color: var(--color-text); text-decoration: none; }
