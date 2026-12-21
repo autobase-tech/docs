@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './styles.module.css';
 
+const pinnedLogos = [
+  { name: 'Dexory', img: '/img/trusted/dexory.svg', darkImg: '/img/trusted/dexory.dark.svg', href: 'https://www.dexory.com' },
+];
+
 const trusted = [
   { name: 'Staffery', img: '/img/trusted/staffery.png', href: 'https://www.staffery.com' },
   { name: 'Fera', img: '/img/trusted/fera.png', darkImg: '/img/trusted/fera.dark.png', href: 'https://fera.ai' },
@@ -24,7 +28,7 @@ const logoLimit = 13;
 const logoOffsetKey = 'autobase-trusted-logo-offset';
 
 function getLogoBatch(offset) {
-  return uniqueLogos.slice(offset).concat(uniqueLogos.slice(0, offset)).slice(0, logoLimit);
+  return uniqueLogos.slice(offset).concat(uniqueLogos.slice(0, offset)).slice(0, logoLimit - pinnedLogos.length);
 }
 
 function LogoGrid({ children }) {
@@ -50,7 +54,8 @@ function LogoGrid({ children }) {
 
   return (
     <div className={styles.logoGrid}>
-      {logos.map((sponsor) => {
+      {/* Keep pinned logos ahead of the rotating entries so mobile also displays them. */}
+      {[...pinnedLogos, ...logos].map((sponsor) => {
         const imageClassName = sponsor.square
           ? `${styles.logoImg} ${styles.logoSquareAsset}`
           : styles.logoImg;
