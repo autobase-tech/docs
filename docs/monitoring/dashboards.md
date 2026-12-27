@@ -87,7 +87,7 @@ Expand the chart groups to inspect additional metrics. Row counts and bloat are 
 
 ## Indexes
 
-The **Indexes** dashboard uses the same node, database, schema, table, and period controls. Its default table selection is ranked by index scan activity. It provides index size and estimated bloat in bytes and percent.
+The **Indexes** dashboard uses the same node, database, schema, table, and period controls. Its default table selection is ranked by index scan activity. It provides index size and estimated bloat in bytes and percent. Autobase rebuilds bloated indexes automatically, see [Index Maintenance](../management/index-maintenance.md).
 
 The **Unused Indexes** table lists indexes marked unused in every available sample within the selected period. If any available sample marks an index as used, that index is excluded. The usage status reflects scans and row reads since index creation or the last statistics reset.
 

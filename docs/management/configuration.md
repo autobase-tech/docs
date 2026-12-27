@@ -17,7 +17,7 @@ This section guides you through changing your PostgreSQL cluster configuration.
 
     ### Cluster
 
-    View and modify general cluster settings such as synchronous replication, disk size, IOPS, throughput, networking options, and the index maintenance.
+    View and modify general cluster settings such as synchronous replication, disk size, IOPS, throughput, networking options, and [index maintenance](index-maintenance.md).
 
     <ThemedImage
       alt="cluster-parameters"
