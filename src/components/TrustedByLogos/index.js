@@ -6,7 +6,7 @@ const pinnedLogos = [
 ];
 
 const trusted = [
-  { name: 'Staffery', img: '/img/trusted/staffery.png', href: 'https://www.staffery.com' },
+  { name: 'Staffery', img: '/img/trusted/staffery.svg', darkImg: '/img/trusted/staffery.dark.svg', href: 'https://www.staffery.com' },
   { name: 'Fera', img: '/img/trusted/fera.png', darkImg: '/img/trusted/fera.dark.png', href: 'https://fera.ai' },
   { name: 'Axiom', img: '/img/trusted/axiom.png', darkImg: '/img/trusted/axiom.dark.png', href: 'https://axiom.trade' },
   { name: 'GS Labs', img: '/img/trusted/gs-labs.png', darkImg: '/img/trusted/gs-labs.dark.png', href: 'https://gs-labs.ru' },
