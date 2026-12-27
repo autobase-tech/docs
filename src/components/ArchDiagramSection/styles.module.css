@@ -701,7 +701,7 @@
 .featuresGrid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--color-border);
   border-radius: 0;
   overflow: hidden;
@@ -716,7 +716,8 @@
   transition: none;
 }
 
-.featureCard:last-child { border-right: none; }
+.featureCard:nth-child(4n) { border-right: none; }
+.featureCard:nth-child(n+5) { border-top: 1px solid var(--color-border); }
 .featureCard:hover .featureIcon,
 .featureCard:hover .featureLabel {
   color: var(--color-accent-text);
@@ -740,6 +741,7 @@
 
 .featureDesc {
   font-size: 16px;
+  text-wrap: balance;
   color: var(--color-text-muted);
   line-height: 1.5;
 }
@@ -748,9 +750,12 @@
 @media (max-width: 1100px) {
   .box, .controlBus, .fleet { width: 90%; }
   .fleetGrid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .featuresGrid { grid-template-columns: repeat(3, 1fr); }
-  .featureCard:nth-child(3) { border-right: none; }
-  .featureCard:nth-child(n+4) { border-top: 1px solid var(--color-border); }
+}
+
+@media (max-width: 900px) {
+  .featuresGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featureCard:nth-child(2n) { border-right: none; }
+  .featureCard:nth-child(n+3) { border-top: 1px solid var(--color-border); }
 }
 
 @media (max-width: 768px) {
@@ -784,26 +789,12 @@
   .fleetClusterOnline.fleetClusterPreviewOpen:nth-child(6n) .clusterPreview {
     transform: translate(0, -50%) scale(1);
   }
-  .featuresGrid { grid-template-columns: repeat(2, 1fr); }
-  .featureCard:nth-child(n) { border-right: 1px solid var(--color-border); border-top: none; }
-  .featureCard:nth-child(2n) { border-right: none; }
-  .featureCard:last-child { border-right: none; }
-  .featureCard:nth-child(n+3) { border-top: 1px solid var(--color-border); }
   .featureDesc { font-size: 13px; }
 }
 
 @media (max-width: 480px) {
   .inner { padding-top: 24px; }
-  .featuresGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .featureCard {
-    min-width: 0;
-    padding: 18px 14px;
-    border-right: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-  }
-  .featureCard:nth-child(n) { border-top: none; }
-  .featureCard:nth-child(2n) { border-right: none; }
-  .featureCard:nth-last-child(-n+2) { border-bottom: none; }
+  .featureCard { padding: 18px 14px; }
   .featureIcon svg { width: 36px; height: 36px; }
   .featureDesc { line-height: 1.35; }
   .platform { padding: 18px 10px; }

@@ -503,7 +503,7 @@ function FeatureGlyph({ children }) {
 const features = [
   {
     label: 'Automatic failover',
-    description: 'A replica takes over automatically if the primary fails.',
+    description: 'A replica takes over if the primary fails.',
     icon: (
       <FeatureGlyph>
         <path d="M24 13l10 4v7c0 6-4 10-10 12-6-2-10-6-10-12v-7l10-4z" />
@@ -547,6 +547,26 @@ const features = [
       <FeatureGlyph>
         <path d="M13 20h8v8h-8zM28 13h8v8h-8zM28 28h8v8h-8z" />
         <path d="M21 24h4v-7h3M25 24v8h3" />
+      </FeatureGlyph>
+    ),
+  },
+  {
+    label: 'Configuration',
+    description: 'Manage cluster settings from one place.',
+    icon: (
+      <FeatureGlyph>
+        <path d="M13 17h11M30 17h5M13 24h4M23 24h12M13 31h13M32 31h3" />
+        <path d="M24 14h6v6h-6zM17 21h6v6h-6zM26 28h6v6h-6z" />
+      </FeatureGlyph>
+    ),
+  },
+  {
+    label: 'Index maintenance',
+    description: 'Automatic index rebuilds keep queries fast.',
+    icon: (
+      <FeatureGlyph>
+        <path d="M14 14h14M14 20h9M14 26h6M14 32h6" />
+        <path d="M35 25a6 6 0 1 0 0 6M35 20v5h-5" />
       </FeatureGlyph>
     ),
   },
