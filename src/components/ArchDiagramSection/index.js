@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 const clusterCount = 21;
@@ -503,6 +504,7 @@ function FeatureGlyph({ children }) {
 const features = [
   {
     label: 'Automatic failover',
+    to: '/docs/overview/architecture#postgresql-cluster',
     description: 'A replica takes over if the primary fails.',
     icon: (
       <FeatureGlyph>
@@ -513,6 +515,7 @@ const features = [
   },
   {
     label: 'Backups',
+    to: '/docs/management/backup',
     description: 'Continuous backups to storage you control.',
     icon: (
       <FeatureGlyph>
@@ -523,6 +526,7 @@ const features = [
   },
   {
     label: 'Point-in-time recovery',
+    to: '/docs/management/restore#point-in-time',
     description: 'Restore your database to any moment in time.',
     icon: (
       <FeatureGlyph>
@@ -533,6 +537,7 @@ const features = [
   },
   {
     label: 'Upgrades',
+    to: '/docs/management/upgrades',
     description: 'Minor and major upgrades with minimal downtime.',
     icon: (
       <FeatureGlyph>
@@ -542,6 +547,7 @@ const features = [
   },
   {
     label: 'Scaling',
+    to: '/docs/management/cluster-scaling',
     description: 'Start with one node and add replicas as load grows.',
     icon: (
       <FeatureGlyph>
@@ -552,6 +558,7 @@ const features = [
   },
   {
     label: 'Configuration',
+    to: '/docs/management/configuration',
     description: 'Manage cluster settings from one place.',
     icon: (
       <FeatureGlyph>
@@ -562,6 +569,7 @@ const features = [
   },
   {
     label: 'Index maintenance',
+    to: '/docs/management/index-maintenance',
     description: 'Automatic index rebuilds keep queries fast.',
     icon: (
       <FeatureGlyph>
@@ -572,6 +580,7 @@ const features = [
   },
   {
     label: 'Monitoring',
+    to: '/docs/monitoring',
     description: 'Cluster health plus system and Postgres dashboards.',
     icon: (
       <FeatureGlyph>
@@ -641,11 +650,18 @@ export default function ArchDiagramSection() {
         </p>
         <div className={styles.featuresGrid} aria-label="Platform capabilities">
           {features.map((f) => (
-            <div key={f.label} className={styles.featureCard}>
+            <Link
+              key={f.label}
+              to={f.to}
+              // Section links need a full page load: with in-app navigation the
+              // page scrolls before its images load and misses the section.
+              target={f.to.includes('#') ? '_top' : undefined}
+              className={styles.featureCard}
+            >
               <div className={styles.featureIcon}>{f.icon}</div>
               <div className={styles.featureLabel}>{f.label}</div>
               <div className={styles.featureDesc}>{f.description}</div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

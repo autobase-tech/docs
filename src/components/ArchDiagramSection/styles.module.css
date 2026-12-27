@@ -707,6 +707,12 @@
   overflow: hidden;
 }
 
+.featureCard,
+.featureCard:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
 .featureCard {
   display: flex;
   flex-direction: column;
@@ -715,6 +721,9 @@
   border-right: 1px solid var(--color-border);
   transition: none;
 }
+
+/* The grid clips its overflow, so the focus ring goes inside the tile. */
+:global(html:has(.landingPage)) .featuresGrid .featureCard:focus-visible { outline-offset: -4px; }
 
 .featureCard:nth-child(4n) { border-right: none; }
 .featureCard:nth-child(n+5) { border-top: 1px solid var(--color-border); }
