@@ -66,6 +66,9 @@ const config = {
           onUntruncatedBlogPosts: 'warn',
         },
         */
+        sitemap: {
+          ignorePatterns: ['/search'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },

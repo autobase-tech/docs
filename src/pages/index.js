@@ -13,7 +13,7 @@ export default function Home() {
     <Layout
       wrapperClassName="landingPage"
       title="Autobase"
-      description="Get the simplicity of managed PostgreSQL on infrastructure you control. Run Autobase in your cloud account or on your own servers. Start free with up to two clusters.">
+      description="Automate self-hosted PostgreSQL failover, backups, and upgrades on Linux VMs and bare metal without Kubernetes. Start free with up to two clusters.">
       <main>
         <HeroSection />
         <AudienceSection />
