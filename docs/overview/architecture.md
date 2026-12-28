@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1
+description: Learn how the Autobase control plane operates PostgreSQL on Linux VMs and bare metal, and how Patroni coordinates automatic failover.
 ---
 
 import ThemedImage from '@theme/ThemedImage';
