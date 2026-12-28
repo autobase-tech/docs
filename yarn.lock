@@ -3973,9 +3973,9 @@ character-reference-invalid@^2.0.0:
   integrity sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw==
 
 chart.js@^4.5.1:
-  version "4.6.3"
-  resolved "https://registry.yarnpkg.com/chart.js/-/chart.js-4.6.3.tgz#50bcd26b173fc31dda6221ca6629af58c4e29e4a"
-  integrity sha512-KbF9XJ3USE/eqhh5yNJh5fNIu/yDtVabYaNk2SueG86wpmN4XPAp+EAiOsTMQWdvnhUEDfvqd3RJuM37cWEKXg==
+  version "4.6.4"
+  resolved "https://registry.yarnpkg.com/chart.js/-/chart.js-4.6.4.tgz#93ff37901c9bb94580dfbbc9d1b029146dd83099"
+  integrity sha512-gY/VvLgTTN1lLn3CPDjkaNp3SGj8rYbE0mQy3DAGJO4Gi8wyRz3045j8srUntjZpJCwErHBJ/bww1X9OGnZdAQ==
   dependencies:
     "@kurkle/color" "^0.6.6"
 
@@ -7370,9 +7370,9 @@ package-json@^8.1.0:
     semver "^7.3.7"
 
 papaparse@^5.5.3:
-  version "5.7.1"
-  resolved "https://registry.yarnpkg.com/papaparse/-/papaparse-5.7.1.tgz#8952b4d3efe36e9a7d1ced702792e746ca34558a"
-  integrity sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==
+  version "5.7.2"
+  resolved "https://registry.yarnpkg.com/papaparse/-/papaparse-5.7.2.tgz#fd7569ddc7245c1320c81d1b008c76ef9aa921bc"
+  integrity sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==
 
 param-case@^3.0.4:
   version "3.0.4"
