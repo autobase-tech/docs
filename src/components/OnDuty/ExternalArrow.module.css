@@ -1,0 +1,8 @@
+.arrow {
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}

@@ -1,0 +1,46 @@
+/* Text and controls that every board uses. Colors come from the page tokens. */
+.lead {
+  max-width: 54em;
+  margin: clamp(6px, 1.2svh, 12px) 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(15px, min(1.25vw, 2.2svh), 18px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.action {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--wall);
+  font: 600 15px/1 var(--font-human);
+  cursor: pointer;
+}
+/* On touch screens the hover style would stay on after a tap. */
+@media (hover: hover) {
+  .action:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+}
+.action[aria-disabled='true'] { border-color: var(--line-strong); background: none; color: var(--ink-soft); cursor: default; }
+
+/* Small print: assumptions, then links to the full story. */
+.note {
+  margin: clamp(8px, 1.7svh, 20px) 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.note a,
+.link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+.note a { margin-right: 16px; white-space: nowrap; }
+.note a:hover,
+.link:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+
+.nowrap { white-space: nowrap; }
