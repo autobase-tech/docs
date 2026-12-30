@@ -1,0 +1,8 @@
+/* The desk of the homepage, in the same size: its far edge, then the front with the drawers. */
+.footer {
+  --gutter: var(--desk-gutter);
+  box-sizing: content-box;
+  height: var(--drawers-h);
+  border-top: var(--desk-edge) solid var(--desk-top);
+  background: var(--desk-front);
+}

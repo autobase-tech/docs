@@ -1,0 +1,33 @@
+/* The two buttons and the text link of the site pages. */
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.2em;
+  padding: 0 1.5em;
+  border: 1px solid var(--ink);
+  font-size: calc(1.0625 * var(--text));
+  font-weight: 600;
+}
+.primary { background: var(--ink); color: var(--wall); }
+.primary:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.secondary { border-color: var(--line-strong); color: var(--ink); }
+.secondary:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
+
+.link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+.link:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+
+@media (max-width: 900px) {
+  .primary,
+  .secondary { min-height: 52px; padding: 0 20px; font-size: 16px; }
+}
+@media (max-width: 350px) {
+  .primary,
+  .secondary { padding: 0 14px; font-size: 14.5px; }
+}

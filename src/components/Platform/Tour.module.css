@@ -1,0 +1,155 @@
+.tour { padding: clamp(8px, 2svh, 28px) var(--gutter) 0; }
+
+.stage { margin-top: clamp(14px, 2.6svh, 28px); }
+
+/* ─── The tabs ────────────────────────────────────────────────────── */
+/* One row. Where it does not fit, it scrolls, up to the edges of the screen. The padding above
+   and below is the room for the focus ring, which would be cut off otherwise. */
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 22px;
+  margin: -6px calc(-1 * var(--gutter)) 13px;
+  padding: 6px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tabs button {
+  --shown: var(--progress, 1);
+  position: relative;
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink-soft);
+  font: 500 16px/1.2 var(--font-human);
+  letter-spacing: -0.01em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tabs button:hover,
+.tabs [aria-selected='true'] { color: var(--ink); }
+.tabs [aria-selected='true'] { border-bottom-color: var(--line-strong); }
+.tabs [aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(var(--shown));
+  transform-origin: 0 0;
+  transition: transform 260ms linear;
+}
+
+/* ─── The browser window ──────────────────────────────────────────── */
+.window { overflow: hidden; border: 1px solid var(--line); border-radius: 10px 10px 0 0; background: var(--sheet); }
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 40px;
+  padding: 0 10px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lights { display: flex; gap: 7px; margin-right: auto; }
+.lights span { width: 8px; height: 8px; border: 1px solid var(--line-strong); }
+.lights span:first-child { border-color: var(--accent); background: var(--accent); }
+
+.address {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(46%, 440px);
+  padding: 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink-soft);
+  font: 400 12px/24px var(--font-machine);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.bar button {
+  display: grid;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.bar button:hover { color: var(--accent-text); }
+.bar button:focus-visible { outline-offset: -2px; }
+.bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.25; }
+
+.screen { position: relative; aspect-ratio: 1920 / 1018; overflow: hidden; }
+.screen video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.screen video[data-ready] { opacity: 1; }
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 14px/1.4 var(--font-machine);
+  animation: appear 200ms 700ms both;
+}
+@keyframes appear { from { opacity: 0; } }
+
+/* ─── The caption ─────────────────────────────────────────────────── */
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  margin-top: 14px;
+  font-size: var(--text);
+  line-height: 1.5;
+}
+.caption[hidden] { display: none; }
+.caption h2 { display: none; margin: 0; font-size: 20px; }
+.caption p { margin: 0; text-wrap: pretty; }
+.caption a { flex: none; }
+
+@media (max-width: 900px) {
+  .tour { padding-top: 20px; }
+  .stage { margin-top: 20px; }
+  .caption { flex-direction: column; justify-content: flex-start; min-height: 6em; }
+}
+@media (max-width: 480px) {
+  .bar { height: 36px; padding: 0 4px 0 10px; }
+  .lights { gap: 5px; }
+  .lights span { width: 7px; height: 7px; }
+  .address { width: 54%; padding: 0 8px; font-size: 11px; line-height: 22px; }
+}
+
+/* The recordings need a script. Their descriptions do not. */
+@media (scripting: none) {
+  .tabs,
+  .window { display: none; }
+  .caption,
+  .caption[hidden] { display: block; min-height: 0; margin: 0; padding: 16px 0; border-top: 1px dashed var(--line); }
+  .caption h2 { display: block; }
+}
+
+@media (forced-colors: active) {
+  .tabs [aria-selected='true']::after { background: Highlight; }
+}

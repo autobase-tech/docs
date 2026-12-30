@@ -3,6 +3,8 @@
   --top: #55606c;
   --shade: #262d34;
   --glass: #0b0f13;
+  /* Thicker lines for the details, where the nodes are small. */
+  --detail: var(--node-detail, 1);
   display: block;
   width: var(--node-size);
   height: auto;
@@ -19,13 +21,13 @@
 .cap, .base { transition: transform 420ms cubic-bezier(0.3, 1.4, 0.5, 1); }
 .machine path, .machine ellipse { transition: fill 260ms, fill-opacity 200ms; }
 
-.machine[data-state='primary'] {
+.machine:is([data-state='primary'], [data-state='loading']) {
   --shell: var(--accent);
   --top: #ff8a5c;
   --shade: #c63f10;
   animation: promoted 460ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-@keyframes promoted { from { transform: translateY(-9px); } }
+@keyframes promoted { from { transform: translateY(-9%); } }
 
 .machine[data-state='waiting'] .eyes { fill-opacity: 0.45; }
 
@@ -46,3 +48,17 @@
 .machine[data-state='down'] .eyes { fill-opacity: 0; }
 .machine[data-state='down'] .cap { transform: translate(8px, 5px) rotate(3deg); }
 .machine[data-state='down'] .base { transform: translateX(-4px); }
+
+/* The cap is off while something new goes in. */
+.machine:is([data-state='upgrading'], [data-state='installed'], [data-state='copying']) .cap { transform: translateY(-11px); }
+.machine[data-state='upgrading'] .eyes { fill-opacity: 0.35; }
+
+/* A disk that is still missing is a dashed outline. */
+.missing { --shell: transparent; --top: transparent; --shade: transparent; --glass: transparent; }
+.missing.glass,
+.missing :is(.shell, .top) { stroke: var(--line-strong); stroke-width: calc(1.5px * var(--detail)); stroke-dasharray: calc(4px * var(--detail)); }
+
+/* Shown in place of the eyes while data goes in or out. */
+.progress path { fill: none; stroke: #55606c; stroke-width: calc(5px * var(--detail)); }
+.progress path + path { stroke: var(--accent); stroke-dasharray: 56; animation: fill var(--step) linear both; }
+@keyframes fill { from { stroke-dashoffset: 56; } }

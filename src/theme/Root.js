@@ -17,7 +17,7 @@ export default function Root({ children }) {
       const isLandingPage = Boolean(document.querySelector('.landingPage'));
 
       themeColor.content = isLandingPage
-        ? (isDark ? '#11161d' : '#F9FAFB')
+        ? (isDark ? '#0D1114' : '#F9FAFB')
         : (isDark ? '#090C10' : '#ffffff');
     };
 

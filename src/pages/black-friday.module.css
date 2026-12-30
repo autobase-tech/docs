@@ -1,104 +1,68 @@
-.page {
-  width: 100%;
-  max-width: var(--landing-content-width, 1200px);
-  margin: 0 auto;
-  padding: clamp(32px, 6vw, 80px) var(--landing-gutter, 80px);
-  color: var(--color-text);
-}
+.page { padding: clamp(12px, 3svh, 40px) var(--gutter) clamp(64px, 12svh, 140px); font-size: var(--text); line-height: 1.55; }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(28px, 5vw, 64px);
+  gap: 40px clamp(32px, 5vw, 72px);
 }
 
-.intro .eyebrow {
-  margin: 0 0 16px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+.intro .eyebrow { margin: 0 0 14px; color: var(--ink-soft); font: 400 calc(0.875 * var(--text))/1.4 var(--font-machine); }
 
 .intro h1 {
-  margin: 0 0 16px;
-  font-family: var(--font-base);
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
-  line-height: 1.06;
+  margin: 0 0 0 -0.04em;
+  font-size: clamp(36px, min(4.6vw, 8svh), 60px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
-
-.intro h1 span { color: var(--color-primary); }
+.intro h1 span { color: var(--accent); }
 
 .description {
-  max-width: 38ch;
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 1.125rem;
+  max-width: 34em;
+  margin: clamp(14px, 2.4svh, 26px) 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
+/* A sheet of paper, like the boards of the homepage. */
 .terms {
   display: grid;
-  gap: 16px;
-  padding: clamp(20px, 3vw, 32px);
-  border: 1px solid var(--color-diagram-border);
-  background: color-mix(in srgb, var(--color-primary) 3%, var(--color-bg));
+  gap: 18px;
+  padding: clamp(20px, 2.2vw, 32px) clamp(20px, 2.6vw, 36px);
+  border: 1px solid var(--line);
+  background: var(--sheet);
 }
+.terms h2 { margin: 0; color: var(--ink-soft); font: 400 calc(0.875 * var(--text))/1.4 var(--font-machine); }
 
-.page h2 {
-  margin: 0;
-  font-family: var(--font-base);
-  font-size: 1.5rem;
-}
-
-.terms dl { margin: 0; }
-
+.terms dl { margin: 0; border-bottom: 1px dashed var(--line); }
 .terms dl div {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--color-border);
+  padding: 12px 0;
+  border-top: 1px dashed var(--line);
 }
+.terms dt { color: var(--ink-soft); font-weight: 400; }
+.terms dd { margin: 0; font-weight: 600; }
+.deadline { margin: 0; color: var(--ink-soft); font-size: calc(0.875 * var(--text)); }
 
-.terms dd { margin: 0; font-weight: 700; }
+.steps { max-width: 860px; margin-top: clamp(56px, 10svh, 110px); }
+.steps h2 { margin: 0; font-size: clamp(26px, 2.5vw, 32px); line-height: 1.1; letter-spacing: -0.03em; }
+.steps ol { margin: 18px 0 0; padding-inline-start: 1.5rem; }
+.steps li + li { margin-top: 24px; }
+.supportCopy { margin: 14px 0 0; color: var(--ink-soft); text-wrap: pretty; }
+.supportCopy a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.25em; }
+.supportCopy a:hover { color: var(--accent-text); }
 
-.deadline {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-}
-
-.steps {
-  margin-top: clamp(32px, 5vw, 64px);
-  padding-top: 24px;
-  border-top: 1px solid var(--color-border);
-}
-
-.steps ol {
-  margin: 12px 0 0;
-  padding-inline-start: 1.5rem;
-}
-
-.steps li + li { margin-top: 20px; }
-
-.supportCopy { margin: 12px 0 0; }
-
-.guideScreenshot {
-  max-width: 720px;
-  margin: 12px 0 0;
-}
-
+.guideScreenshot { max-width: 720px; margin: 14px 0 0; }
 .guideScreenshot a { display: block; }
+.guideScreenshot img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); }
 
-.guideScreenshot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--color-diagram-border);
-}
-
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .page { padding-top: 20px; }
   .layout { grid-template-columns: minmax(0, 1fr); }
 }

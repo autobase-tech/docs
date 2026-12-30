@@ -1,11 +1,19 @@
 import React, { useState } from 'react';
-import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import { blackFridayOffer, useBlackFridayOfferActive } from '@site/src/blackFridayOffer';
 import { AUTOBASE_PLANS, EXTRA_DBA_HOUR_PRICE } from '../../autobasePlans.mjs';
-import PostgresCostCalculator from '../PostgresCostCalculator';
+import Choice from '../Site/Choice';
+import Title, { Lead } from '../Site/Title';
+import actions from '../Site/actions.module.css';
+import { START_PATH } from '../Site/links';
 import styles from './styles.module.css';
+
+const billingPeriods = [
+  { label: 'Paid yearly', value: 'year' },
+  { label: 'Paid monthly', value: 'month' },
+];
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
 function planFeatures(plan) {
   const clusters = Number.isFinite(plan.maxClusters) ? 'Up to ' + plan.maxClusters + ' clusters' : 'Unlimited clusters';
@@ -21,139 +29,69 @@ function planFeatures(plan) {
   return features;
 }
 
+function Price({ plan, period, hasOffer }) {
+  if (hasOffer) {
+    return (
+      <div className={styles.price}>
+        <p className={styles.amount}><s>{blackFridayOffer.renewalPrice}</s> {blackFridayOffer.firstYearPrice}</p>
+        <p>First year. Renews at {blackFridayOffer.renewalPrice}/year.</p>
+        <Link className={actions.link} to="/black-friday">Black Friday offer details</Link>
+      </div>
+    );
+  }
+  return (
+    <div className={styles.price}>
+      <p className={styles.amount}>{usd.format(period === 'month' ? plan.price : plan.price * 12)}</p>
+      <p>per {period}</p>
+    </div>
+  );
+}
+
 export default function PricingSection() {
   useBrokenLinks().collectAnchor('infrastructure-heading');
-  const [monthly, setMonthly] = useState(true);
+  const [period, setPeriod] = useState('month');
   const offerActive = useBlackFridayOfferActive();
-  const showAnnualOffer = offerActive && !monthly;
-  const getDisplayedPrice = (price) => (monthly ? price : price * 12);
-  const getBillingLabel = () => (monthly ? 'per month' : 'per year');
 
   return (
-    <section className={styles.section}>
+    <section className={styles.section} aria-labelledby="pricing-title">
+      <Title as="h1" id="pricing-title" first="Pricing" />
+      <Lead>You’re not buying a tool. <span>You’re buying a system.</span></Lead>
 
-      {/* ── Heading ── */}
-      <div className={styles.hero}>
-        <h1 className={styles.heading}>Pricing</h1>
-        <p className={styles.subtitle}>
-          You are not buying a tool. You are buying a{' '}
-          <span className={styles.orange}>system</span>.
-        </p>
-        <Link className={styles.calculatorShortcut} to="#infrastructure-heading">
-          Calculate your PostgreSQL costs <span aria-hidden="true">↓</span>
-        </Link>
+      <div className={styles.controls}>
+        <Choice label="Billing" options={billingPeriods} value={period} onChange={setPeriod} />
+        <Link className={actions.link} to="#infrastructure-heading">Calculate your PostgreSQL costs</Link>
       </div>
 
-      {/* ── Billing switcher ── */}
-      <div className={styles.switcherWrap}>
-        <p className={styles.billingLabel}>Billing period</p>
-        <div className={styles.switcher}>
-          <button
-            type="button"
-            className={clsx(styles.switchBtn, !monthly && styles.switchBtnActive)}
-            aria-pressed={!monthly}
-            onClick={() => setMonthly(false)}
-          >
-            Paid yearly
-          </button>
-          <button
-            type="button"
-            className={clsx(styles.switchBtn, monthly && styles.switchBtnActive)}
-            aria-pressed={monthly}
-            onClick={() => setMonthly(true)}
-          >
-            Paid monthly
-          </button>
-        </div>
-      </div>
-
-      {/* ── Cards ── */}
-      <div className={styles.cardsRow}>
+      <ul className={styles.plans}>
         {AUTOBASE_PLANS.map((plan) => (
-          <div
-            key={plan.id}
-            className={clsx(styles.card, plan.id === 'premium' && styles.cardPremium)}
-          >
-            <div className={styles.cardHeader}>
-              <span className={styles.planId}>/{plan.id}</span>
-            </div>
-
-            {/* Body */}
-            <div className={styles.cardBody}>
-              <p className={styles.planName}>{plan.name}</p>
-
-              <div className={styles.priceBlock}>
-                {plan.id === 'standard' && showAnnualOffer ? (
-                  <>
-                    <p className={styles.price}>
-                      <s>
-                        <span className={styles.currency}>$</span>
-                        {blackFridayOffer.renewalPrice.slice(1)}
-                      </s>
-                    </p>
-                    <p className={styles.price}>
-                      <span className={styles.currency}>$</span>
-                      {blackFridayOffer.firstYearPrice.slice(1)}
-                    </p>
-                    <p className={styles.billing}>
-                      First year. Renews at {blackFridayOffer.renewalPrice}/year.
-                    </p>
-                    <Link className={styles.offerLink} to="/black-friday">Black Friday offer details</Link>
-                  </>
-                ) : plan.price !== undefined ? (
-                  <>
-                    <p className={styles.price}>
-                      <span className={styles.currency}>$</span>
-                      {getDisplayedPrice(plan.price)}
-                    </p>
-                    <p className={styles.billing}>{getBillingLabel()}</p>
-                  </>
-                ) : null}
-              </div>
-
-              <ul className={styles.featureList}>
-                {planFeatures(plan).map((feature) => {
-                  const isSupported = typeof feature === 'string' || feature.supported !== false;
-                  const label = typeof feature === 'string' ? feature : feature.label;
-
-                  return (
-                    <li key={label} className={styles.featureItem}>
-                      <span className={styles.checkIcon} aria-hidden="true">
-                        {isSupported ? '✓' : '−'}
-                      </span>
-                      <span>{label}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className={styles.ctaWrap}>
-                <Link to="/docs#getting-started" className={styles.cta}>
-                  <span className={styles.ctaPrompt}>&gt;</span>
-                  <span className={styles.ctaText}>{plan.cta}</span>
-                </Link>
-              </div>
-            </div>
-          </div>
+          <li key={plan.id} className={styles.plan}>
+            <h2>{plan.name}</h2>
+            <Price
+              plan={plan}
+              period={period}
+              hasOffer={plan.id === 'standard' && offerActive && period === 'year'}
+            />
+            <ul className={styles.features}>
+              {planFeatures(plan).map((feature) => {
+                const { label, supported = true } = typeof feature === 'string' ? { label: feature } : feature;
+                return <li key={label} data-missing={!supported || undefined}>{label}</li>;
+              })}
+            </ul>
+            <Link to={START_PATH} className={plan.price === 0 ? actions.primary : actions.secondary}>{plan.cta}</Link>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      {/* ── Notes ── */}
       <div className={styles.notes}>
-        <div className={styles.noteItem}>
-          <span className={styles.notePrompt} aria-hidden="true">i</span>
-          <span>
-            DBA hours are free within your plan’s monthly allowance.
-            You can buy additional hours at <strong>{'$'}{EXTRA_DBA_HOUR_PRICE}/hour</strong>.
-          </span>
-        </div>
-        <div className={styles.noteItem}>
+        <p>
+          DBA hours are free within your plan’s monthly allowance.
+          You can buy additional hours at <strong>{'$'}{EXTRA_DBA_HOUR_PRICE}/hour</strong>.
+        </p>
+        <p className={styles.payment}>
           <img src="/img/pricing/stripe-logo.png" alt="Stripe" className={styles.stripeLogo} />
-          <span>All-in-one Payment management</span>
-        </div>
+          All-in-one payment management
+        </p>
       </div>
-
-      <PostgresCostCalculator />
     </section>
   );
 }

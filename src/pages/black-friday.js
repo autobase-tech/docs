@@ -5,7 +5,7 @@ import { blackFridayOffer, useBlackFridayOfferActive } from '@site/src/blackFrid
 import {
   BlackFridayDeadline,
   BlackFridayPromoCode,
-} from '@site/src/components/HeroSection/BlackFridayOffer';
+} from '@site/src/components/BlackFridayOffer';
 import styles from './black-friday.module.css';
 
 function GuideScreenshot({ path, screen, alt, width, height }) {
@@ -27,7 +27,7 @@ export default function BlackFridayPage() {
 
   return (
     <Layout
-      wrapperClassName="landingPage"
+      wrapperClassName="landingPage sitePage"
       title="Black Friday 2026"
       description="Pricing, terms, and redemption details for the Autobase Standard annual Black Friday offer.">
       <main className={styles.page}>

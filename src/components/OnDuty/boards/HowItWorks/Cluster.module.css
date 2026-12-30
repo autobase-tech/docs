@@ -1,0 +1,89 @@
+/* ─── Replication ─────────────────────────────────────────────────── */
+/* The label is between two nodes, right above the line that connects them. */
+.streams { position: relative; }
+.streamLabel {
+  position: absolute;
+  bottom: 5px;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.streamLabel[data-stopped] { visibility: hidden; }
+
+/* ─── Nodes ───────────────────────────────────────────────────────── */
+.nodes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  padding: 7px 0 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+}
+.node strong { margin-top: 4px; font-family: var(--font-machine); font-size: 15px; }
+.role { color: var(--ink-soft); }
+.node[data-role='primary'] .role { color: var(--ink); }
+.node[data-role='slot'] strong { color: var(--ink-soft); font-weight: 400; }
+
+.version {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.version[data-new] { border-color: var(--accent); color: var(--accent-text); }
+
+/* Arrowheads: requests arrive from above, replication from below. */
+.node[data-serving]::before,
+.node:is([data-role='replica'], [data-role='copying'])::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: var(--line-strong);
+}
+.node[data-serving]::before { top: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.node[data-serving='writes']::before { background: var(--accent); }
+.node:is([data-role='replica'], [data-role='copying'])::after { bottom: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+@media (min-width: 901px) {
+  @container (max-width: 540px) {
+    .node { font-size: 13px; }
+    .streamLabel { font-size: 12px; }
+    /* Four columns leave no room for both words. */
+    [data-nodes='4'] .streamLabel span { display: none; }
+  }
+}
+
+@media (max-width: 900px) {
+  .node { font-size: 13px; }
+  .role { max-width: 9em; min-height: 2.7em; text-wrap: balance; }
+  .streamLabel { position: static; margin-top: 5px; transform: none; text-align: center; }
+}
+@media (max-width: 480px) {
+  .role { max-width: 7.6em; }
+}
+
+@media (forced-colors: active) {
+  .node[data-serving]::before,
+  .node:is([data-role='replica'], [data-role='copying'])::after { background: CanvasText; }
+}

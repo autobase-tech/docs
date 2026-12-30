@@ -1,0 +1,116 @@
+/* ─── The frame: everything stands on the visitor's own machines ──── */
+.fleet {
+  /* More than above the other drawings, because the name of the frame sticks out. */
+  margin-top: clamp(10px, 4.2svh - 13px, 28px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px;
+}
+.fleet::before { content: ''; position: absolute; inset: 0; border: 1px dashed var(--line-strong); pointer-events: none; }
+
+.infrastructure {
+  position: absolute;
+  top: -0.75em;
+  left: 16px;
+  z-index: 1;
+  margin: 0;
+  padding: 0 8px;
+  background: var(--sheet);
+  font: 700 14px/1.5 var(--font-machine);
+}
+
+/* ─── The console ─────────────────────────────────────────────────── */
+.console { flex: none; margin-top: clamp(11px, 2svh, 20px); }
+.console strong { display: inline-flex; align-items: baseline; gap: 8px; }
+.console svg { align-self: center; width: 22px; height: auto; }
+.console > span { margin: 0 -4px; }
+.task { padding: 1px 4px 2px; white-space: nowrap; transition: color 200ms, background-color 200ms; }
+
+.console .task[data-on],
+.clusters [data-target] .name { background: var(--accent); color: var(--on-accent); }
+
+/* ─── The databases ───────────────────────────────────────────────── */
+.clusters {
+  --columns: 3;
+  --node-gap: 5px;
+  --node-detail: 1.5;
+  /* Four nodes fit in a column, and databases stand further apart than their nodes. */
+  --room: calc(100cqw / var(--columns) / 4 - 8px);
+  --node-size: min(var(--room), clamp(28px, 9svh - 22px, 72px));
+  position: relative;
+  display: flex;
+  flex: 1;
+  margin-bottom: clamp(6px, 2.6svh, 26px);
+}
+.clusters .detour { position: absolute; inset: 0; height: 100%; }
+
+.clusters ul {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  align-content: space-between;
+  row-gap: clamp(8px, 2svh, 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clusters li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 13px/1.3 var(--font-machine);
+}
+/* Places that are still free. */
+.clusters li[aria-hidden] { opacity: 0.75; }
+/* A database hides the line that goes behind it to a lower row. */
+.nodes { display: flex; align-items: flex-end; gap: var(--node-gap); padding-bottom: 3px; background: var(--sheet); }
+.name {
+  padding: 0 5px;
+  background: var(--sheet);
+  white-space: nowrap;
+  transition: color 200ms, background-color 200ms;
+}
+
+.narrow { display: none; }
+
+/* ─── What happens to them ────────────────────────────────────────── */
+/* The replicas of a new database are copies, so its primary is ready first. */
+.fleet[data-event='create'] [data-target] svg:first-child { --step: 1200ms; }
+
+/* Small databases are done sooner. */
+.fleet[data-event='backup'] { --longest: var(--step); }
+.fleet[data-event='backup'] li:nth-child(2) { --step: calc(var(--longest) * 0.55); }
+.fleet[data-event='backup'] li:nth-child(3) { --step: calc(var(--longest) * 0.75); }
+
+/* First the primary dies, then a replica takes over. */
+.fleet[data-event='heal'] [data-target] [data-state='primary'],
+.fleet[data-event='heal'] [data-target] [data-state='primary'] * { animation-delay: 700ms; transition-delay: 700ms; }
+
+/* The others move over for a new node. */
+.fleet[data-event='scale'] [data-target] svg:last-child { animation: join 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes join { from { width: 1px; margin-left: calc(-1 * var(--node-gap)); } }
+
+/* One node at a time steps out of the row, the primary last. */
+.fleet[data-event='upgrade'] [data-target] svg { --turn: calc(var(--step) / 4); animation: service var(--turn) ease-in-out calc(3 * var(--turn)); }
+.fleet[data-event='upgrade'] [data-target] svg:nth-child(2) { animation-delay: var(--turn); }
+.fleet[data-event='upgrade'] [data-target] svg:nth-child(3) { animation-delay: calc(2 * var(--turn)); }
+@keyframes service { 30%, 70% { transform: translateY(-32%); } }
+
+@media (max-width: 900px) {
+  .fleet { margin-top: 26px; }
+  .clusters { --node-size: min(var(--room), 48px); }
+}
+@container (max-width: 400px) {
+  .wide { display: none; }
+  .narrow { display: inline; }
+  .clusters { --columns: 2; }
+}
+
+@media (forced-colors: active) {
+  .console .task[data-on],
+  .clusters [data-target] .name { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
