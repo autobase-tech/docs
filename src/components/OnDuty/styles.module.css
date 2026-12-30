@@ -50,15 +50,13 @@
 }
 
 .headline {
-  /* Up to AB-1's left ear, so that a longer headline wraps in time. */
-  max-width: calc(100vw - 2 * var(--gutter) - 297 * var(--u) - 24px);
   margin: 0 0 0 -0.04em;
   color: var(--ink);
-  font-size: clamp(44px, min(7vw, 11svh), 160px);
+  /* The last limit is for low windows, where three lines would reach the header. */
+  font-size: clamp(44px, min(7vw, 11svh, 20svh - 56px - 0.3 * var(--bar)), 160px);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.045em;
-  text-wrap: balance;
 }
 .headline span { display: block; }
 .headline .reply { color: var(--accent); }
@@ -258,7 +256,7 @@
     padding: 2svh var(--gutter) 0;
   }
   .page:is([data-open], [data-menu]) .copy { visibility: inherit; opacity: 1; transform: none; }
-  .headline { max-width: none; font-size: var(--home-title); }
+  .headline { font-size: var(--home-title); }
   .description { margin-top: max(12px, 2svh); font-size: var(--home-lead); }
   .actions { gap: 10px; margin-top: max(16px, 2.6svh); }
   .freeNote { margin-top: 12px; font-size: min(15px, 4.2vw); }

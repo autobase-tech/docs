@@ -232,7 +232,7 @@ export default function OnDuty() {
       }}>
         <section className={styles.copy} aria-labelledby="on-duty-title">
           <h1 id="on-duty-title" className={styles.headline}>
-            <span>{HEADLINE.first}</span>{' '}
+            {HEADLINE.first.map((line) => <span key={line}>{line} </span>)}
             <span className={styles.reply}>{HEADLINE.second}</span>
           </h1>
           <p className={styles.description}>

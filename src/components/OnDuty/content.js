@@ -1,7 +1,7 @@
 import { AUTOBASE_PLANS } from '@site/src/autobasePlans.mjs';
 
-// `second` is spoken by AB-1, in the accent color.
-export const HEADLINE = { first: 'Don’t hire another\u00a0DBA.', second: 'Install one.' };
+// `first` is split into its lines. `second` is spoken by AB-1, in the accent color.
+export const HEADLINE = { first: ['Don’t hire', 'another\u00a0DBA.'], second: 'Install one.' };
 
 const freeClusters = AUTOBASE_PLANS.find((plan) => plan.price === 0).maxClusters;
 const NUMBER_WORDS = { 2: 'two', 3: 'three', 4: 'four', 5: 'five' };
