@@ -1,0 +1,48 @@
+.machine {
+  --shell: #3a444e;
+  --top: #55606c;
+  --shade: #262d34;
+  --glass: #0b0f13;
+  display: block;
+  width: var(--node-size);
+  height: auto;
+  overflow: visible;
+}
+/* :where() keeps this weaker than the colors of a state. */
+:global(html[data-theme='dark']) :where(.machine) { --shell: #5b6773; --top: #84909c; --shade: #434d57; }
+
+.shell { fill: var(--shell); }
+.shade { fill: var(--shade); }
+.top { fill: var(--top); }
+.glass { fill: var(--glass); }
+.eyes { fill: #fff3ec; }
+.cap, .base { transition: transform 420ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.machine path, .machine ellipse { transition: fill 260ms, fill-opacity 200ms; }
+
+.machine[data-state='primary'] {
+  --shell: var(--accent);
+  --top: #ff8a5c;
+  --shade: #c63f10;
+  animation: promoted 460ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes promoted { from { transform: translateY(-9px); } }
+
+.machine[data-state='waiting'] .eyes { fill-opacity: 0.45; }
+
+.machine[data-state='candidate'] .eyes { animation: race 360ms steps(1, end) infinite; }
+:nth-child(2) > .machine .eyes { animation-delay: -120ms; }
+:nth-child(3) > .machine .eyes { animation-delay: -240ms; }
+@keyframes race { 50% { fill-opacity: 0.15; } }
+
+/* A dead node: lights out, the stack has slipped. */
+.machine[data-state='down'] {
+  --shell: var(--sheet-soft);
+  --top: var(--sheet-soft);
+  --shade: var(--line);
+  --glass: var(--line);
+}
+.machine[data-state='down'] .shell,
+.machine[data-state='down'] .top { stroke: var(--line-strong); stroke-width: 1.5; }
+.machine[data-state='down'] .eyes { fill-opacity: 0; }
+.machine[data-state='down'] .cap { transform: translate(8px, 5px) rotate(3deg); }
+.machine[data-state='down'] .base { transform: translateX(-4px); }

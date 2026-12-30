@@ -1,0 +1,89 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  gap: 24px clamp(20px, 3vw, 44px);
+  margin-top: clamp(14px, 2.6svh, 26px);
+}
+
+/* ─── Destinations ────────────────────────────────────────────────── */
+.destinations { display: grid; align-content: start; }
+.destinations button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: clamp(34px, 5svh, 44px);
+  padding: 0 12px;
+  border: 0;
+  border-left: 3px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1.2 var(--font-human);
+  text-align: left;
+  cursor: pointer;
+}
+.destinations button:hover { border-color: var(--ink); }
+.destinations button[aria-pressed='true'] { border-color: var(--accent); background: var(--sheet-soft); }
+.destinations img { flex: none; width: 24px; height: 24px; object-fit: contain; }
+.destinations svg { flex: none; fill: none; stroke: var(--ink); stroke-width: 1.8; }
+
+/* ─── Perimeter: everything inside belongs to the visitor ─────────── */
+.perimeter {
+  position: relative;
+  display: grid;
+  align-items: center;
+  border: 2px dashed var(--accent);
+  container-type: inline-size;
+}
+
+.place {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  margin: 0;
+  padding: 0 10px;
+  transform: translateY(-55%);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.4;
+}
+:global(.landingPage) .place { font-family: var(--font-machine); }
+
+.perimeter dl { margin: 0; padding: clamp(14px, 2.4svh, 26px) clamp(16px, 2vw, 28px) clamp(8px, 1.4svh, 16px); }
+.perimeter dl > div { padding: clamp(8px, 1.6svh, 16px) 0; border-top: 1px dashed var(--line); }
+.perimeter dl > div:first-child { border-top: 0; }
+.perimeter dt { color: var(--ink-soft); font: 400 13px/1.4 var(--font-machine); }
+.perimeter dd { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.35; }
+.perimeter dd,
+.place span { animation: relabel 240ms ease-out; }
+@keyframes relabel { from { opacity: 0; transform: translateY(5px); } }
+
+.perimeter .machines { --node-size: 44px; display: flex; gap: 10px; margin-top: 8px; animation: none; }
+
+@container (min-width: 360px) {
+  /* The outer rows take up the slack, so the label stays close to its value. */
+  .cluster { display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 1fr) auto; column-gap: 16px; }
+  .cluster dt { grid-area: 2 / 1; }
+  .cluster dd { grid-area: 3 / 1; }
+  .perimeter .machines {
+    --node-size: clamp(44px, 4vw, 60px);
+    grid-area: 1 / 2 / span 4;
+    align-items: center;
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .destinations button { min-height: 46px; gap: 10px; padding: 0 8px 0 10px; font-size: 14px; }
+}
+
+@media (max-width: 350px) {
+  .destinations button { gap: 8px; padding-left: 8px; font-size: 13px; }
+}
+
+@media (forced-colors: active) {
+  .destinations button { border-color: GrayText; }
+  .destinations button[aria-pressed='true'] { border-color: Highlight; }
+}

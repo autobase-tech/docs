@@ -1,0 +1,79 @@
+.filters { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: clamp(12px, 2.2svh, 20px); }
+
+.result { margin: clamp(14px, 2.6svh, 32px) 0 0; font-size: clamp(15px, min(1.25vw, 2.2svh), 18px); line-height: 1.5; text-wrap: pretty; }
+.result strong {
+  display: block;
+  margin-left: -0.03em;
+  font-size: clamp(48px, min(5vw, 8.4svh), 80px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.result span { color: var(--ink-soft); }
+
+.receipt { --managed: #7a838d; --row: clamp(28px, 6svh - 11px, 46px); margin-top: clamp(12px, 2.6svh, 32px); }
+:global(html[data-theme='dark']) .receipt { --managed: #6f7a86; }
+.receipt dl { margin: 0; }
+.caption {
+  margin: 0;
+  padding-bottom: 6px;
+  color: var(--ink-soft);
+  font: 400 13px/1.4 var(--font-machine);
+  text-align: right;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 17em) minmax(38%, 1fr) 4.6em;
+  align-items: center;
+  gap: 0 16px;
+  min-height: var(--row);
+  border-top: 1px dashed var(--line);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.line:hover { background: var(--sheet-soft); }
+.line dt { font-weight: 500; }
+.line dd { margin: 0; }
+.amount { font: 400 16px/1 var(--font-machine); font-variant-numeric: tabular-nums; text-align: right; }
+
+.track { position: relative; align-self: stretch; }
+.track span {
+  position: absolute;
+  top: 50%;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--ink-soft);
+  transition: left 420ms cubic-bezier(0.3, 0.9, 0.3, 1), width 420ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+/* A hairline carries the end of a bar over to the start of the next one. */
+.track span::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 0;
+  height: calc(var(--row) - 15px);
+  border-right: 1px solid var(--line-strong);
+}
+.line[data-line='managed'] .track span { background: var(--managed); }
+.line[data-line='managed'] .track span::after { height: calc(3 * var(--row) - 13px); }
+.line[data-line='difference'] .track span { background: var(--accent); }
+.line[data-line='difference'] .track span::after { content: none; }
+.line[data-line='difference'] dt,
+.line[data-line='difference'] .amount { font-weight: 700; }
+
+@media (max-width: 600px) {
+  .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 10px 0 12px;
+  }
+  .track { grid-row: 2; grid-column: 1 / -1; align-self: auto; height: 14px; }
+  .track span { top: 0; height: 14px; margin: 0; }
+  .track span::after { content: none; }
+}
+
+@media (forced-colors: active) {
+  .line[data-line] .track span { background: CanvasText; }
+  .line[data-line='difference'] .track span { background: Highlight; }
+}

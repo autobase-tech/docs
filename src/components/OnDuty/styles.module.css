@@ -1,0 +1,590 @@
+/* The page is one room: a wall, a desk and AB-1 behind it. `--u` is the size of
+   one unit of the AB-1 drawing, so HTML can be lined up with the SVG. */
+
+/* ─── Tokens ──────────────────────────────────────────────────────── */
+.page {
+  --font-human: 'Zalando Sans SemiExpanded', sans-serif;
+  --font-machine: 'Quantico', sans-serif;
+  --font-base: var(--font-human);
+
+  --wall: #f9fafb;
+  --ink: #111111;
+  --ink-soft: #555b62;
+  --line: #cfd3d8;
+  --line-strong: #9aa2ab;
+  --accent: #e94e1b;
+  --accent-text: #bd3b12;
+  --on-accent: #111111;
+  --sheet: #ffffff;
+  --sheet-soft: #f3f5f7;
+
+  --desk-top: #2f3841;
+  --desk-front: #161b20;
+  --drawer: #20272e;
+  --drawer-hover: #2a323b;
+  --drawer-inside: #07090b;
+  --drawer-line: #313b45;
+  --drawer-ink: #f4f6f8;
+  --drawer-pull: #0b0f13;
+
+  --bar: 0px;
+  --header-h: clamp(68px, 9.6svh, 88px);
+  --drawers-h: clamp(92px, 14.5svh, 136px);
+  --gutter: max(24px, min(5.5vw, 112px), calc((100vw - 1960px) / 2));
+  --scene-h: min(100svh - var(--bar) - var(--header-h) - var(--drawers-h) - 8px, 43vw, 960px);
+  --u: calc(var(--scene-h) / 532);
+
+  /* With a board open AB-1 stands this far to the right, next to its laptop. The
+     limit keeps the board from covering the mug. */
+  --aside: min(min(var(--gutter), 160px) + 56 * var(--u) - 8px, 112 * var(--u));
+
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--header-h) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  height: calc(100svh - var(--bar));
+  min-height: 560px;
+  overflow: clip;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--font-human);
+}
+
+:global(html[data-theme='dark']) .page {
+  --wall: #0d1114;
+  --ink: #f9fafb;
+  --ink-soft: #a2abb5;
+  --line: #323941;
+  --line-strong: #5b6570;
+  --accent-text: #ff7a48;
+  --sheet: #14191e;
+  --sheet-soft: #1b2127;
+
+  --desk-top: #262e36;
+  --desk-front: #12171b;
+  --drawer: #1a2026;
+  --drawer-hover: #242c34;
+  --drawer-line: #2c353e;
+}
+
+:global(html:has(.theme-announcement-bar)) .page { --bar: 30px; }
+
+/* ─── Header ──────────────────────────────────────────────────────── */
+.header {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-inline: var(--gutter);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font: 400 25px/1 var(--font-machine);
+}
+.logo:hover { color: var(--ink); text-decoration: none; }
+.logo img { width: 44px; height: auto; }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 14px/1.3 var(--font-machine);
+  white-space: nowrap;
+}
+:global(.landingPage) .status { font-family: var(--font-machine); }
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  background: var(--line-strong);
+}
+.status[data-mood='alert'] .statusDot { background: var(--accent); animation: signal 700ms steps(1, end) infinite; }
+.status[data-mood='handled'] .statusDot { background: var(--accent); }
+
+@keyframes signal { 50% { opacity: 0.2; } }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(18px, 2.2vw, 34px);
+}
+
+.nav a,
+.nav > button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 16px/44px var(--font-human);
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* As wide as "Close", the longer of its two labels. */
+.nav > button { min-width: 2.9em; text-align: right; }
+.nav a:hover,
+.nav > button:hover { color: var(--accent-text); text-decoration: none; }
+
+.nav .navStart {
+  visibility: hidden;
+  padding-inline: 16px;
+  background: var(--ink);
+  color: var(--wall);
+  opacity: 0;
+  line-height: 40px;
+  min-height: 40px;
+  transition: opacity 200ms, visibility 0s 200ms;
+}
+.nav .navStart[data-visible] { visibility: visible; opacity: 1; transition: opacity 260ms 200ms; }
+.nav .navStart:hover { background: var(--accent); color: var(--on-accent); }
+
+/* ─── Menu ────────────────────────────────────────────────────────── */
+.menu {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 380px);
+  gap: 32px 64px;
+  padding: 20px var(--gutter) 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--wall);
+  animation: menuIn 220ms ease-out;
+}
+.menu[hidden] { display: none; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-10px); } }
+
+.menuGroups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.menuGroups h2 {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font: 400 14px/1.4 var(--font-machine);
+}
+.menuGroups ul { margin: 0; padding: 0; list-style: none; }
+.menuGroups a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.menuGroups a:hover { color: var(--accent-text); text-decoration: none; }
+
+.menuAside { display: grid; align-content: start; gap: 14px; }
+.menuAside p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+
+/* ─── Room ────────────────────────────────────────────────────────── */
+.room {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--drawers-h);
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* ─── Copy ────────────────────────────────────────────────────────── */
+.copy {
+  z-index: 3;
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: start;
+  padding: 0 0 calc(40 * var(--u)) var(--gutter);
+  transition: opacity 420ms 220ms, transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 220ms;
+}
+
+.page[data-open] .copy {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 180ms, transform 220ms ease-in, visibility 0s 220ms;
+}
+
+.headline {
+  /* Up to AB-1's left ear, so that a longer headline wraps in time. */
+  max-width: calc(100vw - 2 * var(--gutter) - 297 * var(--u) - 24px);
+  margin: 0 0 0 -0.04em;
+  color: var(--ink);
+  font-size: clamp(44px, min(6.1vw, 13svh), 150px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+:global(.landingPage) .headline { font-weight: 600; }
+.headline span { display: block; }
+.headline .reply { color: var(--accent); }
+
+.description {
+  margin: clamp(18px, 3svh, 30px) 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(18px, min(1.55vw, 2.7svh), 25px);
+  line-height: 1.45;
+}
+.description span { display: block; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(20px, 3.6svh, 36px);
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 1px solid var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+.primaryAction { background: var(--ink); color: var(--wall); }
+.primaryAction:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.secondaryAction { border-color: var(--line-strong); color: var(--ink); }
+.secondaryAction:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
+
+.freeNote { margin: 14px 0 0; color: var(--ink-soft); font-size: 15px; }
+.freeNote a {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+.freeNote a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+
+/* ─── Scene ───────────────────────────────────────────────────────── */
+.scene {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  width: calc(520 * var(--u));
+  height: var(--scene-h);
+  margin-right: var(--gutter);
+}
+
+/* The laptop stays where it is. The way back starts when AB-1 and the board are
+   nearly out of sight. */
+.behindDesk,
+.speech { transition: translate 640ms cubic-bezier(0.45, 0, 0.1, 1) 180ms; }
+.page[data-open] .behindDesk,
+.page[data-open] .speech { translate: var(--aside); transition-delay: 0s; }
+
+.behindDesk,
+.onDesk { position: absolute; inset: 0; pointer-events: none; }
+
+.deskTop {
+  position: absolute;
+  bottom: 0;
+  left: -200vw;
+  width: 400vw;
+  height: calc(32 * var(--u));
+  background: var(--desk-top);
+}
+
+.speech {
+  position: absolute;
+  bottom: calc(462 * var(--u));
+  left: calc(316 * var(--u));
+  width: max-content;
+  max-width: calc(280 * var(--u));
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-size: clamp(14px, calc(15 * var(--u)), 18px);
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+}
+:global(.landingPage) .speech { font-family: var(--font-machine); }
+.speech span { display: block; text-wrap: balance; animation: speak 260ms ease-out both; }
+.page[data-open] .speech span { animation-delay: 320ms; }
+@keyframes speak { from { opacity: 0; transform: translateY(6px); } }
+
+.robotButton {
+  position: absolute;
+  top: calc(84 * var(--u));
+  left: calc(214 * var(--u));
+  width: calc(204 * var(--u));
+  height: calc(262 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ─── Desk ────────────────────────────────────────────────────────── */
+.desk { z-index: 5; grid-area: 2 / 1; background: var(--desk-front); }
+
+.drawers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  height: 100%;
+  padding: 10px var(--gutter) 22px;
+}
+
+/* The button is the hole in the desk; the face slides out of it. */
+.drawer {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: var(--drawer-inside);
+  cursor: pointer;
+}
+
+.drawerFace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5svh, 14px);
+  height: 100%;
+  padding: 0 12px;
+  background: var(--drawer);
+  box-shadow: inset 0 0 0 1px var(--drawer-line);
+  color: var(--drawer-ink);
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 160ms;
+}
+/* Not on touch screens, where hover would stick to the last drawer tapped. */
+@media (hover: hover) {
+  .drawer:hover .drawerFace { background: var(--drawer-hover); transform: translateY(5px); }
+  .drawer:hover .drawerPull { background: var(--accent); }
+}
+.drawer[aria-expanded='true'] .drawerFace { background: var(--drawer-hover); transform: translateY(13px); }
+
+.drawerLabel {
+  font: 500 clamp(16px, 1.45vw, 22px)/1.25 var(--font-human);
+  letter-spacing: -0.01em;
+}
+
+.drawerPull {
+  order: -1;
+  width: 64px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--drawer-pull);
+  box-shadow: 0 1px 0 var(--drawer-line);
+  transition: background-color 160ms;
+}
+.drawer[aria-expanded='true'] .drawerPull { background: var(--accent); }
+
+:global(html:has(.landingPage)) .drawer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ─── Boards ──────────────────────────────────────────────────────── */
+.boards {
+  z-index: 4;
+  grid-area: 1 / 1;
+  position: relative;
+  margin-bottom: calc(14 * var(--u));
+  overflow: clip;
+  pointer-events: none;
+}
+
+.board {
+  position: absolute;
+  right: calc(var(--gutter) - var(--aside) + 522 * var(--u));
+  bottom: 0;
+  left: var(--gutter);
+  max-width: 1160px;
+  max-height: calc(100% - 4px);
+  overflow: auto;
+  padding: clamp(16px, 2.6svh, 28px) clamp(20px, 2vw, 32px);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  pointer-events: auto;
+  animation: boardRise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.board[hidden] { display: none; }
+.board[data-leaving] { animation: boardSink 260ms cubic-bezier(0.6, 0, 0.9, 0.5) both; }
+
+@keyframes boardRise { from { transform: translateY(102%); } }
+@keyframes boardSink { to { transform: translateY(102%); } }
+
+.boardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.boardHeader h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(26px, min(2.5vw, 4.4svh), 40px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+:global(.landingPage) .boardHeader h2 { font-weight: 600; }
+.boardHeader h2:focus { outline: none; }
+.boardHeader h2 span { color: var(--accent); white-space: nowrap; }
+
+.boardClose {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: -4px -8px 0 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 14px/1 var(--font-human);
+  cursor: pointer;
+}
+.boardClose:hover { color: var(--ink); }
+.boardClose kbd {
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: 400 12px/1.2 var(--font-machine);
+}
+
+/* ─── Narrow screens: one column that scrolls ─────────────────────── */
+@media (max-width: 900px) {
+  .page {
+    --header-h: 82px;
+    --drawers-h: clamp(100px, 12svh, 130px);
+    --gutter: clamp(20px, 5vw, 48px);
+    --scene-h: min(85vw, max(41svh, 260px), 560px);
+    --aside: min(50vw - 204 * var(--u) - 8px, 120 * var(--u));
+    grid-template-rows: var(--header-h) auto;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  .header { grid-template-rows: minmax(0, 1fr) 18px; grid-template-columns: auto 1fr; gap: 0 16px; }
+  .logo { font-size: 22px; }
+  .logo img { width: 38px; }
+  .status { grid-row: 2; grid-column: 1 / -1; font-size: 13px; }
+  .nav { gap: clamp(14px, 4vw, 28px); }
+  .nav a,
+  .nav > button { font-size: 15px; }
+  .nav .navStart { display: none; }
+
+  .menu { grid-template-columns: minmax(0, 1fr); }
+  .menuGroups { gap: 24px; }
+  .menuGroups a { padding: 8px 0; font-size: 17px; }
+
+  .room { display: flex; flex-direction: column; }
+
+  /* Fills the wall above AB-1, so the desk stays put when a board opens below. */
+  .copy {
+    align-self: stretch;
+    min-height: calc(100svh - var(--bar) - var(--header-h) - var(--scene-h) - var(--drawers-h));
+    padding: clamp(16px, 3svh, 48px) var(--gutter) 0;
+  }
+  .page[data-open] .copy { visibility: visible; opacity: 1; transform: none; }
+  .headline { max-width: none; font-size: min(9.6vw, 17svh, 76px); }
+  .description { font-size: clamp(17px, 2.4vw, 21px); }
+  .actions { gap: 10px; }
+  .primaryAction,
+  .secondaryAction { min-height: 52px; padding: 0 20px; font-size: 16px; }
+
+  .scene { align-self: center; margin: 0; }
+  .deskTop { left: -100vw; width: 300vw; }
+  .speech {
+    bottom: calc(362 * var(--u));
+    left: 0;
+    width: calc(212 * var(--u));
+    max-width: none;
+    transform: none;
+    font-size: clamp(13px, calc(22 * var(--u)), 17px);
+    text-align: left;
+  }
+
+  .desk { height: var(--drawers-h); }
+  .drawers { gap: 6px; padding: 8px max(calc(var(--gutter) - 8px), 12px) 16px; }
+  .drawerFace { gap: 10px; padding: 12px 4px; }
+  .drawerLabel { font-size: clamp(13px, 2.2vw, 17px); text-align: center; text-wrap: balance; }
+  .drawerPull { width: 32px; height: 5px; }
+
+  .boards { margin: 0; overflow: visible; }
+  .board {
+    position: static;
+    max-width: none;
+    max-height: none;
+    padding: 24px var(--gutter) 36px;
+    border: 0;
+    animation: boardAppear 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .board[data-leaving] { animation: boardVanish 200ms ease-in both; }
+  .boardHeader h2 { font-size: 30px; }
+  .boardClose kbd { display: none; }
+  @keyframes boardAppear { from { opacity: 0; transform: translateY(36px); } }
+  @keyframes boardVanish { to { opacity: 0; transform: translateY(36px); } }
+}
+
+@media (max-width: 600px) {
+  .menuGroups { grid-template-columns: repeat(2, 1fr); }
+  .menuGroups > :last-child { grid-area: 1 / 2 / span 2; }
+  /* Some labels need two lines here: keep the pulls level. */
+  .drawerFace { justify-content: flex-start; }
+}
+
+@media (max-width: 380px) {
+  .logo { gap: 8px; font-size: 19px; }
+  .logo img { width: 32px; }
+  .nav { gap: 13px; }
+  .nav a,
+  .nav > button { font-size: 14px; }
+}
+
+@media (max-width: 350px) {
+  .logo span { display: none; }
+}
+
+/* ─── No JavaScript: every board is an ordinary section below the desk ─ */
+@media (scripting: none) {
+  .page { height: auto; overflow: visible; overflow-x: clip; }
+  .room { grid-template-rows: minmax(480px, calc(100svh - var(--header-h) - var(--drawers-h))) var(--drawers-h) auto; }
+  .boards { grid-area: 3 / 1; margin: 0; overflow: visible; }
+  .board,
+  .board[hidden] { display: block; position: static; max-width: none; max-height: none; padding: 48px var(--gutter); border: 0; border-top: 1px solid var(--line); animation: none; }
+  .boardClose { display: none; }
+}
+
+/* ─── High contrast: fills are gone, so edges have to do the work ──── */
+@media (forced-colors: active) {
+  .drawerFace { border: 1px solid ButtonText; }
+  .drawerPull,
+  .statusDot { background: ButtonText; }
+  .drawer[aria-expanded='true'] .drawerPull { background: Highlight; }
+}
+
+/* ─── Reduced motion, by system setting ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
