@@ -17,6 +17,7 @@
   --on-accent: #111111;
   --sheet: #ffffff;
   --sheet-soft: #f3f5f7;
+  --edge-shade: rgb(17 24 32 / 0.16);
 
   --desk-top: #2f3841;
   --desk-front: #161b20;
@@ -26,6 +27,10 @@
   --drawer-line: #313b45;
   --drawer-ink: #f4f6f8;
   --drawer-pull: #0b0f13;
+
+  /* Interface text: links, buttons, small print. Everything else on the wall already
+     follows the size of the window. */
+  --text: clamp(16px, min(0.95vw, 1.6svh), 20px);
 
   --bar: 0px;
   --header-h: clamp(68px, 9.6svh, 88px);
@@ -37,6 +42,8 @@
   /* With a board open AB-1 stands this far to the right, next to its laptop. The
      limit keeps the board from covering the mug. */
   --aside: min(min(var(--gutter), 160px) + 56 * var(--u) - 8px, 112 * var(--u));
+  /* The wall next to AB-1 and its tray: for a board or the menu. */
+  --wall-end: calc(var(--gutter) - var(--aside) + 522 * var(--u));
 
   position: relative;
   display: grid;
@@ -59,6 +66,7 @@
   --accent-text: #ff7a48;
   --sheet: #14191e;
   --sheet-soft: #1b2127;
+  --edge-shade: rgb(0 0 0 / 0.6);
 
   --desk-top: #262e36;
   --desk-front: #12171b;
@@ -84,13 +92,13 @@
   display: inline-flex;
   align-items: center;
   justify-self: start;
-  gap: 10px;
+  gap: 0.4em;
   min-height: 44px;
   color: var(--ink);
-  font: 400 25px/1 var(--font-machine);
+  font: 400 calc(1.5625 * var(--text))/1 var(--font-machine);
 }
 .logo:hover { color: var(--ink); text-decoration: none; }
-.logo img { width: 44px; height: auto; }
+.logoMark { width: 1.76em; height: auto; }
 
 .status {
   display: flex;
@@ -98,14 +106,14 @@
   gap: 0.5em;
   margin: 0;
   color: var(--ink-soft);
-  font: 400 14px/1.3 var(--font-machine);
+  font: 400 calc(0.875 * var(--text))/1.3 var(--font-machine);
   white-space: nowrap;
 }
 :global(.landingPage) .status { font-family: var(--font-machine); }
 
 .statusDot {
-  width: 8px;
-  height: 8px;
+  width: 0.57em;
+  height: 0.57em;
   background: var(--line-strong);
 }
 .status[data-mood='alert'] .statusDot { background: var(--accent); animation: signal 700ms steps(1, end) infinite; }
@@ -127,7 +135,7 @@
   border: 0;
   background: none;
   color: var(--ink);
-  font: 500 16px/44px var(--font-human);
+  font: 500 var(--text)/44px var(--font-human);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -138,7 +146,7 @@
 
 .nav .navStart {
   visibility: hidden;
-  padding-inline: 16px;
+  padding-inline: 1em;
   background: var(--ink);
   color: var(--wall);
   opacity: 0;
@@ -150,43 +158,62 @@
 .nav .navStart:hover { background: var(--accent); color: var(--on-accent); }
 
 /* ─── Menu ────────────────────────────────────────────────────────── */
+/* Takes the place of the copy or the board on the wall, down to the desk, so AB-1
+   and the drawers stay in sight. */
 .menu {
   position: absolute;
-  inset: 100% 0 auto;
+  top: 100%;
+  right: var(--wall-end);
+  left: 0;
   display: grid;
-  grid-template-columns: 1fr minmax(280px, 380px);
-  gap: 32px 64px;
-  padding: 20px var(--gutter) 40px;
-  border-bottom: 1px solid var(--line);
+  align-content: center;
+  gap: clamp(20px, 4.4svh, 52px);
+  height: calc(100svh - var(--bar) - var(--header-h) - var(--drawers-h) - 32 * var(--u));
+  padding-left: var(--gutter);
   background: var(--wall);
-  animation: menuIn 220ms ease-out;
+  container-type: inline-size;
+  animation: menuIn 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
 }
 .menu[hidden] { display: none; }
-@keyframes menuIn { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-14px); } }
 
 .menuGroups {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 32px clamp(32px, 5.6vw, 120px);
 }
 .menuGroups h2 {
-  margin: 0 0 10px;
+  margin: 0 0 0.7em;
   color: var(--ink-soft);
-  font: 400 14px/1.4 var(--font-machine);
+  font: 400 calc(0.875 * var(--text))/1.4 var(--font-machine);
 }
 .menuGroups ul { margin: 0; padding: 0; list-style: none; }
 .menuGroups a {
   display: inline-block;
-  padding: 5px 0;
+  padding: 0.24em 0;
   color: var(--ink);
-  font-size: 18px;
+  font-size: clamp(18px, min(1.6vw, 2.7svh), 28px);
+  font-weight: 500;
   line-height: 1.4;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 .menuGroups a:hover { color: var(--accent-text); text-decoration: none; }
 
-.menuAside { display: grid; align-content: start; gap: 14px; }
-.menuAside p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+.menuAside {
+  display: grid;
+  grid-template-columns: auto minmax(0, 50em);
+  align-items: start;
+  gap: 4px clamp(24px, 3.4vw, 64px);
+  font-size: calc(0.8125 * var(--text));
+}
+.menuAside > :first-child { grid-row: span 2; }
+.menuAside p { margin: 0; color: var(--ink-soft); line-height: 1.55; text-wrap: pretty; }
+@container (max-width: 720px) {
+  .menuAside { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .menuAside > :first-child { grid-row: auto; margin-bottom: 4px; }
+}
 
 /* ─── Room ────────────────────────────────────────────────────────── */
 .room {
@@ -207,7 +234,8 @@
   transition: opacity 420ms 220ms, transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 220ms;
 }
 
-.page[data-open] .copy {
+.page[data-menu] .boards { visibility: hidden; }
+.page:is([data-open], [data-menu]) .copy {
   visibility: hidden;
   opacity: 0;
   transform: translateY(-14px);
@@ -219,7 +247,7 @@
   max-width: calc(100vw - 2 * var(--gutter) - 297 * var(--u) - 24px);
   margin: 0 0 0 -0.04em;
   color: var(--ink);
-  font-size: clamp(44px, min(6.1vw, 13svh), 150px);
+  font-size: clamp(44px, min(7vw, 11svh), 160px);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -232,7 +260,7 @@
 .description {
   margin: clamp(18px, 3svh, 30px) 0 0;
   color: var(--ink-soft);
-  font-size: clamp(18px, min(1.55vw, 2.7svh), 25px);
+  font-size: clamp(18px, min(1.5vw, 2.5svh), 32px);
   line-height: 1.45;
 }
 .description span { display: block; }
@@ -248,10 +276,10 @@
 .secondaryAction {
   display: inline-flex;
   align-items: center;
-  min-height: 54px;
-  padding: 0 26px;
+  min-height: 3.2em;
+  padding: 0 1.5em;
   border: 1px solid var(--ink);
-  font-size: 17px;
+  font-size: calc(1.0625 * var(--text));
   font-weight: 600;
 }
 .primaryAction { background: var(--ink); color: var(--wall); }
@@ -259,7 +287,7 @@
 .secondaryAction { border-color: var(--line-strong); color: var(--ink); }
 .secondaryAction:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
 
-.freeNote { margin: 14px 0 0; color: var(--ink-soft); font-size: 15px; }
+.freeNote { margin: 1em 0 0; color: var(--ink-soft); font-size: calc(0.9375 * var(--text)); }
 .freeNote a {
   color: var(--ink);
   font-weight: 500;
@@ -302,14 +330,14 @@
 
 .speech {
   position: absolute;
-  bottom: calc(462 * var(--u));
+  bottom: calc(470 * var(--u));
   left: calc(316 * var(--u));
   width: max-content;
   max-width: calc(280 * var(--u));
   margin: 0;
   transform: translateX(-50%);
   color: var(--ink);
-  font-size: clamp(14px, calc(15 * var(--u)), 18px);
+  font-size: clamp(14px, calc(15 * var(--u)), 24px);
   line-height: 1.4;
   text-align: center;
   pointer-events: none;
@@ -401,16 +429,24 @@
 
 .board {
   position: absolute;
-  right: calc(var(--gutter) - var(--aside) + 522 * var(--u));
+  right: var(--wall-end);
   bottom: 0;
   left: var(--gutter);
-  max-width: 1160px;
+  max-width: 1240px;
   max-height: calc(100% - 4px);
   overflow: auto;
-  padding: clamp(16px, 2.6svh, 28px) clamp(20px, 2vw, 32px);
+  padding: clamp(14px, 4.7svh - 14px, 28px) clamp(20px, 2vw, 32px);
   border: 1px solid var(--line);
   border-bottom: 0;
-  background: var(--sheet);
+  /* If something does not fit, a shade at that edge says so. It stays with the frame,
+     and the two plain strips that cover it scroll with the text. */
+  background:
+    linear-gradient(var(--sheet) 40%, transparent) top / 100% 40px local,
+    linear-gradient(transparent, var(--sheet) 60%) bottom / 100% 40px local,
+    linear-gradient(var(--edge-shade), transparent) top / 100% 16px,
+    linear-gradient(transparent, var(--edge-shade)) bottom / 100% 16px,
+    var(--sheet);
+  background-repeat: no-repeat;
   color: var(--ink);
   pointer-events: auto;
   animation: boardRise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -462,13 +498,25 @@
   font: 400 12px/1.2 var(--font-machine);
 }
 
+/* On a large screen everything else in the room grows, so the boards do too. */
+@media (min-width: 1700px) and (min-height: 940px) { .board > * { zoom: 1.12; } }
+@media (min-width: 2200px) and (min-height: 1160px) { .board > * { zoom: 1.3; } }
+
 /* ─── Narrow screens: one column that scrolls ─────────────────────── */
 @media (max-width: 900px) {
   .page {
-    --header-h: 82px;
+    --text: 16px;
+    --title: min(13vw, max(38px, 6.6svh), 76px);
+    --lead: clamp(15px, 4.35vw, 21px);
+
+    --header-h: 74px;
     --drawers-h: clamp(100px, 12svh, 130px);
     --gutter: clamp(20px, 5vw, 48px);
-    --scene-h: min(85vw, max(41svh, 260px), 560px);
+    /* AB-1 gets what the copy leaves of the screen. The first 50 units of the
+       drawing are empty and overlap the copy. */
+    --copy-gaps: 6.6svh;
+    --copy-h: calc(3.06 * var(--title) + 2.9 * var(--lead) + var(--copy-gaps) + 88px);
+    --scene-h: clamp(236px, (100svh - var(--bar) - var(--header-h) - var(--drawers-h) - var(--copy-h)) * 1.1, min(85vw, 560px));
     --aside: min(50vw - 204 * var(--u) - 8px, 120 * var(--u));
     grid-template-rows: var(--header-h) auto;
     height: auto;
@@ -479,43 +527,47 @@
 
   .header { grid-template-rows: minmax(0, 1fr) 18px; grid-template-columns: auto 1fr; gap: 0 16px; }
   .logo { font-size: 22px; }
-  .logo img { width: 38px; }
   .status { grid-row: 2; grid-column: 1 / -1; font-size: 13px; }
   .nav { gap: clamp(14px, 4vw, 28px); }
   .nav a,
   .nav > button { font-size: 15px; }
   .nav .navStart { display: none; }
 
-  .menu { grid-template-columns: minmax(0, 1fr); }
-  .menuGroups { gap: 24px; }
-  .menuGroups a { padding: 8px 0; font-size: 17px; }
+  /* A whole screen here. What does not fit scrolls with the page. */
+  .menu { right: 0; align-content: start; height: auto; gap: 32px; padding: 24px var(--gutter) 40px; }
+  .page[data-menu] .room { visibility: hidden; }
+  .menuGroups { grid-template-columns: repeat(3, 1fr); justify-content: stretch; gap: 24px; }
+  .menuGroups a { padding: 8px 0; font-size: 18px; }
 
   .room { display: flex; flex-direction: column; }
 
   /* Fills the wall above AB-1, so the desk stays put when a board opens below. */
   .copy {
     align-self: stretch;
-    min-height: calc(100svh - var(--bar) - var(--header-h) - var(--scene-h) - var(--drawers-h));
-    padding: clamp(16px, 3svh, 48px) var(--gutter) 0;
+    min-height: calc(100svh - var(--bar) - var(--header-h) - 482 * var(--u) - var(--drawers-h));
+    padding: 2svh var(--gutter) 0;
   }
-  .page[data-open] .copy { visibility: visible; opacity: 1; transform: none; }
-  .headline { max-width: none; font-size: min(9.6vw, 17svh, 76px); }
-  .description { font-size: clamp(17px, 2.4vw, 21px); }
-  .actions { gap: 10px; }
+  .page:is([data-open], [data-menu]) .copy { visibility: inherit; opacity: 1; transform: none; }
+  .headline { max-width: none; font-size: var(--title); }
+  .description { margin-top: max(12px, 2svh); font-size: var(--lead); }
+  .actions { gap: 10px; margin-top: max(16px, 2.6svh); }
   .primaryAction,
   .secondaryAction { min-height: 52px; padding: 0 20px; font-size: 16px; }
+  .freeNote { margin-top: 12px; font-size: min(15px, 4.2vw); }
 
-  .scene { align-self: center; margin: 0; }
+  .scene { align-self: center; margin: calc(-50 * var(--u)) 0 0; }
   .deskTop { left: -100vw; width: 300vw; }
+  /* Next to the head, on the side of the tray. */
   .speech {
+    right: calc(311 * var(--u));
     bottom: calc(362 * var(--u));
-    left: 0;
-    width: calc(212 * var(--u));
-    max-width: none;
+    left: auto;
+    max-width: calc(50vw - 37 * var(--u) - var(--gutter) - 14px);
     transform: none;
-    font-size: clamp(13px, calc(22 * var(--u)), 17px);
-    text-align: left;
+    font-size: clamp(14px, calc(22 * var(--u)), 18px);
+    text-align: right;
   }
+  .page[data-open] .speech { max-width: calc(50vw - 37 * var(--u) - var(--gutter) - 14px + var(--aside)); }
 
   .desk { height: var(--drawers-h); }
   .drawers { gap: 6px; padding: 8px max(calc(var(--gutter) - 8px), 12px) 16px; }
@@ -542,13 +594,14 @@
 @media (max-width: 600px) {
   .menuGroups { grid-template-columns: repeat(2, 1fr); }
   .menuGroups > :last-child { grid-area: 1 / 2 / span 2; }
-  /* Some labels need two lines here: keep the pulls level. */
-  .drawerFace { justify-content: flex-start; }
 }
 
+/* Two lines in every drawer, not just in those with a longer label, so that the pulls
+   stay level. */
+@media (max-width: 440px) { .drawerLabel { max-width: 5.5em; } }
+
 @media (max-width: 380px) {
-  .logo { gap: 8px; font-size: 19px; }
-  .logo img { width: 32px; }
+  .logo { font-size: 19px; }
   .nav { gap: 13px; }
   .nav a,
   .nav > button { font-size: 14px; }
@@ -556,6 +609,10 @@
 
 @media (max-width: 350px) {
   .logo span { display: none; }
+  .logo { font-size: 22px; }
+  .actions { gap: 8px; }
+  .primaryAction,
+  .secondaryAction { padding: 0 14px; font-size: 14.5px; }
 }
 
 /* ─── No JavaScript: every board is an ordinary section below the desk ─ */

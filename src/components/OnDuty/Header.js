@@ -1,5 +1,6 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import Link from '@docusaurus/Link';
+import { Logo } from './Logo';
 import Menu from './Menu';
 import { START_PATH } from './content';
 import styles from './styles.module.css';
@@ -10,8 +11,7 @@ function statusText({ count, mood }) {
   return `${count} incident${count === 1 ? '' : 's'} handled. 0 needed you.`;
 }
 
-export default function Header({ incident, isBoardOpen }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export default function Header({ incident, isBoardOpen, isMenuOpen, onMenuChange, onHome }) {
   const menuId = useId();
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
@@ -20,13 +20,13 @@ export default function Header({ incident, isBoardOpen }) {
     if (!isMenuOpen) return undefined;
 
     const onPointerDown = (event) => {
-      if (!rootRef.current?.contains(event.target)) setIsMenuOpen(false);
+      if (!rootRef.current?.contains(event.target)) onMenuChange(false);
     };
     // Capture phase, so Escape closes the menu before it reaches an open board.
     const onKeyDown = (event) => {
       if (event.key !== 'Escape') return;
       event.stopPropagation();
-      setIsMenuOpen(false);
+      onMenuChange(false);
       buttonRef.current?.focus();
     };
 
@@ -36,17 +36,17 @@ export default function Header({ incident, isBoardOpen }) {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown, true);
     };
-  }, [isMenuOpen]);
+  }, [isMenuOpen, onMenuChange]);
 
   // Tabbing out would move the focus to something the menu covers.
   const closeOnLeave = ({ relatedTarget }) => {
-    if (relatedTarget && !rootRef.current.contains(relatedTarget)) setIsMenuOpen(false);
+    if (relatedTarget && !rootRef.current.contains(relatedTarget)) onMenuChange(false);
   };
 
   return (
     <header ref={rootRef} className={styles.header} onBlur={closeOnLeave}>
-      <Link to="/" className={styles.logo} aria-label="Autobase home">
-        <img src="/img/navbar/logo-icon.svg" alt="" width={40} height={35} />
+      <Link to="/" className={styles.logo} aria-label="Autobase home" onClick={onHome}>
+        <Logo className={styles.logoMark} />
         <span>Autobase</span>
       </Link>
 
@@ -64,13 +64,13 @@ export default function Header({ incident, isBoardOpen }) {
           type="button"
           aria-expanded={isMenuOpen}
           aria-controls={menuId}
-          onClick={() => setIsMenuOpen((value) => !value)}
+          onClick={() => onMenuChange(!isMenuOpen)}
         >
           {isMenuOpen ? 'Close' : 'Menu'}
         </button>
       </nav>
 
-      <Menu id={menuId} isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      <Menu id={menuId} isOpen={isMenuOpen} onClose={() => onMenuChange(false)} />
     </header>
   );
 }

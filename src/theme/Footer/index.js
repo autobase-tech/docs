@@ -26,12 +26,12 @@ function normalizePath(pathname) {
 export default function Footer(props) {
   const { pathname } = useLocation();
   const { colorModeChoice, setColorMode } = useColorMode();
-  const homePath = useBaseUrl('/');
+  const platformPath = useBaseUrl('/platform');
   const pricingPath = useBaseUrl('/pricing');
   const blackFridayPath = useBaseUrl('/black-friday');
   const normalizedPath = normalizePath(pathname);
   const isLandingFooter =
-    normalizedPath === normalizePath(homePath) ||
+    normalizedPath === normalizePath(platformPath) ||
     normalizedPath === normalizePath(pricingPath) ||
     normalizedPath === normalizePath(blackFridayPath);
   const colorModeLabel = colorModeChoice ?? 'system';

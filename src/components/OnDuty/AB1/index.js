@@ -1,7 +1,8 @@
 import React from 'react';
 import clsx from 'clsx';
+import { LogoCopy } from '../Logo';
 import TrayItem from './TrayItem';
-import { AXIS_X, DESK_Y, disk, limb, VIEW_BOX } from './geometry';
+import { AXIS_X, DESK_Y, disk, diskShade, limb, VIEW_BOX } from './geometry';
 import styles from './styles.module.css';
 
 const HEAD_RX = 82;
@@ -9,7 +10,8 @@ const HEAD_RY = 18;
 const headDisk = (top, bottom) => disk(AXIS_X, HEAD_RX, HEAD_RY, top, bottom);
 
 const CAP = headDisk(112, 150);
-const VISOR = headDisk(153, 210);
+// Set into the graphite of the head, which frames it on a dark wall.
+const VISOR = disk(AXIS_X, HEAD_RX - 3, HEAD_RY - 0.7, 153, 209);
 const JAW = headDisk(213, 244);
 // The shoulders are the round starts of the arms, so that the outline stays smooth
 // in every pose.
@@ -56,7 +58,7 @@ function Head() {
           </g>
         </g>
         <path className={styles.reflection} d="M262 140h34l-44 100h-34zM306 140h10l-44 100h-10z" />
-        <path className={styles.visorEdge} d={`M234 153A${HEAD_RX} ${HEAD_RY} 0 0 0 398 153`} />
+        <path className={styles.visorEdge} d={`M${AXIS_X - HEAD_RX + 3} 153a${HEAD_RX - 3} ${HEAD_RY - 0.7} 0 0 0 ${2 * HEAD_RX - 6} 0`} />
       </g>
 
       <path className={styles.shell} d={CAP} />
@@ -75,7 +77,10 @@ function Head() {
 
       {/* Signal lamp: dark while nothing happens. */}
       <g>
-        <circle className={styles.alarm} cx={AXIS_X} cy="96" r="13" />
+        <g className={styles.glow}>
+          <circle cx={AXIS_X} cy="97" r="31" />
+          <circle cx={AXIS_X} cy="97" r="21" />
+        </g>
         <path className={styles.metalDark} d="M298 111v-5h36v5a18 5 0 0 1-36 0z" />
         <ellipse className={styles.metal} cx={AXIS_X} cy="106" rx="18" ry="5" />
         <path className={styles.lens} d="M305 105v-9a11 9 0 0 1 22 0v9a11 3.2 0 0 1-22 0z" />
@@ -110,12 +115,13 @@ function Torso() {
 function Badge() {
   return (
     <g className={styles.badge}>
-      <path className={styles.lanyard} d="M288 283l28 94 28-94" />
-      <rect className={styles.metalLight} x="309" y="372" width="14" height="9" rx="2" />
-      <path className={styles.paper} d="M289 392h54v50a4 4 0 0 1-4 4h-46a4 4 0 0 1-4-4z" />
-      <path className={styles.shell} d="M289 384a4 4 0 0 1 4-4h46a4 4 0 0 1 4 4v9h-54z" />
-      <image href="/img/navbar/logo-icon.svg" x="301" y="399" width="30" height="26.2" />
-      <text className={styles.badgeText} x={AXIS_X} y="439">Autobase</text>
+      <path className={styles.lanyard} d="M288 283l28 82 28-82" />
+      <path className={styles.badgeCard} d="M288 384h56v47a5 5 0 0 1-5 5h-46a5 5 0 0 1-5-5z" />
+      <path className={styles.badgeStrip} d="M293 369h46a5 5 0 0 1 5 5v11h-56v-11a5 5 0 0 1 5-5z" />
+      <rect className={styles.badgeSlot} x="307" y="374" width="18" height="6" rx="3" />
+      <rect className={styles.badgeClip} x="311" y="361" width="10" height="17" rx="2" />
+      <LogoCopy x={302} y={391} width={28} />
+      <text className={styles.badgeText} x={AXIS_X} y="429">Autobase</text>
     </g>
   );
 }
@@ -123,22 +129,18 @@ function Badge() {
 const sleeveTo = (side, elbow) => limb(SHOULDERS[side], elbow, SHOULDERS.radius, 22);
 
 // Upper arm of the jacket: rolled up to the elbow, with a reflective band. The
-// light comes from the left, so the right arm is one tone darker.
-function Sleeve({ side, elbow }) {
+// light comes from the left, so the right arm is one tone darker, and the left one
+// only has a shaded side, and a shadow on the chest, once it is raised.
+function Sleeve({ side, elbow, isRaised = false }) {
   const sleeve = sleeveTo(side, elbow);
   const isShaded = side === 'right';
   return (
     <g>
-      {!isShaded && (
-        <g clipPath="url(#ab1-torso)">
-          <path className={styles.contact} d={sleeve.outline} transform="translate(5 4)" />
-        </g>
-      )}
+      {isRaised && <path className={styles.shadeSoft} clipPath="url(#ab1-torso)" d={sleeve.wedge(-1.45)} />}
       <path className={isShaded ? styles.shellShade : styles.shell} d={sleeve.outline} />
-      <path className={isShaded ? styles.shellDeep : styles.shellShade} d={sleeve.shade(-0.45)} />
       <path className={isShaded ? styles.stripeShade : styles.stripe} d={sleeve.ring(0.52, 0.66)} />
-      <path className={isShaded ? styles.stripeDeep : styles.stripeShade} d={sleeve.ring(0.52, 0.66, -0.45, -1)} />
-      <path className={styles.shellDeep} d={sleeve.ring(0.9, 1.01, 1.08, -1.08)} />
+      {(isShaded || isRaised) && <path className={styles.shade} d={sleeve.wedge(-0.3)} />}
+      <path className={styles.shellDeep} d={sleeve.ring(0.9, 1.01, 1.08)} />
     </g>
   );
 }
@@ -177,7 +179,7 @@ function BackArm() {
       <Forearm elbow={[431, 415]} wrist={[356, 446]} />
       <path className={styles.shellDeep} d={sleeve.outline} />
       <path className={styles.stripeDeep} d={sleeve.ring(0.52, 0.66)} />
-      <path className={styles.shellDeep} d={sleeve.ring(0.9, 1.01, 1.08, -1.08)} />
+      <path className={styles.shellDeep} d={sleeve.ring(0.9, 1.01, 1.08)} />
     </g>
   );
 }
@@ -185,10 +187,11 @@ function BackArm() {
 function ServingArm({ item }) {
   return (
     <g>
-      <path className={styles.metalLight} d="M78 334h46l-11 17H92z" />
-      <path className={styles.metalDark} d="M92 351h21l-3 8H96z" />
-      <Forearm elbow={[180, 392]} wrist={[106, 356]} />
-      <Sleeve side="left" elbow={[184, 390]} />
+      <path className={styles.metalLight} d="M76 333h48l-13 18H89z" />
+      <Forearm elbow={[180, 392]} wrist={[108, 358]} />
+      <circle className={styles.metalDark} cx="100" cy="354" r="12.5" />
+      <circle className={styles.metalLight} cx="100" cy="354" r="5" />
+      <Sleeve side="left" elbow={[184, 390]} isRaised />
       <g className={styles.tray}>
         <path className={styles.trayRim} d="M14 322v4a86 11 0 0 0 172 0v-4z" />
         <ellipse className={styles.trayTop} cx="100" cy="322" rx="86" ry="11" />
@@ -236,6 +239,8 @@ export default function AB1({ item, isAway, mood, svgRef }) {
   );
 }
 
+const MUG = [133, 23, 5];
+
 // Things that stay on the desk in front of AB-1.
 export function DeskItems({ isLaptopOpen }) {
   return (
@@ -247,18 +252,25 @@ export function DeskItems({ isLaptopOpen }) {
       focusable="false"
     >
       <g transform="translate(22 0)">
-        <path className={styles.shadow} d="M107 507h52l7 6h-66z" />
-        <path className={styles.steam} d="M126 446c-6-8 6-12 0-22M140 444c-6-8 6-12 0-24" />
-        <path className={styles.mugHandle} d="M114 470h-6a9 9 0 0 0-9 9v3a9 9 0 0 0 9 9h6" />
-        <path className={styles.mug} d="M110 458h46v44a8 8 0 0 1-8 8h-30a8 8 0 0 1-8-8z" />
-        <path className={styles.mugShade} d="M145 458h11v44a8 8 0 0 1-8 8h-5z" />
+        <ellipse className={styles.shadow} cx="133" cy="508" rx="28" ry="5" />
+        <path className={styles.steam} d="M126 444c-6-8 6-12 0-22M140 442c-6-8 6-12 0-24" />
+        <path className={styles.mugHandle} d="M113 470h-5a9 9 0 0 0-9 9v3a9 9 0 0 0 9 9h5" />
+        <path className={styles.mug} d={disk(...MUG, 459, 502)} />
+        <path className={styles.mugShade} d={diskShade(...MUG, 459, 502, 0.45)} />
+        <ellipse className={styles.mugRim} cx="133" cy="459" rx="23" ry="5" />
+        <ellipse className={styles.coffee} cx="133" cy="459.6" rx="19.5" ry="3.4" />
       </g>
       <g>
-        <path className={styles.shadow} d="M192 508h248l10 7H182z" />
+        <path className={styles.shadow} d="M196 508h240l10 7H186z" />
         <g className={styles.laptopLid}>
-          <path className={styles.laptopEdge} d="M205 361a11 11 0 0 1 11-11h200a11 11 0 0 1 11 11l-5 139H210z" />
-          <path className={styles.laptopBack} d="M207 362a10 10 0 0 1 10-10h198a10 10 0 0 1 10 10l-5 138H212z" />
-          <image href="/img/navbar/logo-icon.svg" x="284" y="396" width="64" height="56" />
+          <path className={styles.metalLight} d="M205 361a11 11 0 0 1 11-11h200a11 11 0 0 1 11 11l-5 139H210z" />
+          <path className={styles.metalDark} d="M207 362a10 10 0 0 1 10-10h198a10 10 0 0 1 10 10l-5 138H212z" />
+          <LogoCopy x={284} y={396} width={64} />
+        </g>
+        {/* The lid seen edge on, once it is down. */}
+        <g className={styles.laptopShut}>
+          <rect className={styles.metalDark} x="202" y="493.5" width="228" height="8" rx="3" />
+          <path className={styles.metalLight} d="M202 496.5a3 3 0 0 1 3-3h222a3 3 0 0 1 3 3v-1.4H202z" />
         </g>
         <path className={styles.laptopBase} d="M198 499h236v5a6 6 0 0 1-6 6H204a6 6 0 0 1-6-6z" />
         <path className={styles.laptopLip} d="M290 499h52v2a3 3 0 0 1-3 3h-46a3 3 0 0 1-3-3z" />

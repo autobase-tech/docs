@@ -1,6 +1,11 @@
 .filters { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: clamp(12px, 2.2svh, 20px); }
+/* Keeps both choices on one line. */
+@media (min-width: 901px) and (max-width: 1000px) {
+  .filters { gap: 10px 14px; }
+  .filters [role='group'] button { min-width: 0; padding: 0 10px; font-size: 13px; }
+}
 
-.result { margin: clamp(14px, 2.6svh, 32px) 0 0; font-size: clamp(15px, min(1.25vw, 2.2svh), 18px); line-height: 1.5; text-wrap: pretty; }
+.result { margin: clamp(14px, 2.6svh, 32px) 0 0; font-size: clamp(15px, min(1.25vw, 2.2svh), 18px); line-height: 1.5; text-wrap: balance; }
 .result strong {
   display: block;
   margin-left: -0.03em;
@@ -11,7 +16,12 @@
 }
 .result span { color: var(--ink-soft); }
 
-.receipt { --managed: #7a838d; --row: clamp(28px, 6svh - 11px, 46px); margin-top: clamp(12px, 2.6svh, 32px); }
+.receipt {
+  --managed: #7a838d;
+  --row: clamp(28px, 6svh - 11px, 46px);
+  margin-top: clamp(12px, 2.6svh, 32px);
+  container-type: inline-size;
+}
 :global(html[data-theme='dark']) .receipt { --managed: #6f7a86; }
 .receipt dl { margin: 0; }
 .caption {
@@ -61,6 +71,11 @@
 .line[data-line='difference'] .track span::after { content: none; }
 .line[data-line='difference'] dt,
 .line[data-line='difference'] .amount { font-weight: 700; }
+
+@container (max-width: 600px) {
+  .line { grid-template-columns: max-content minmax(0, 1fr) 3.9em; font-size: 14px; }
+  .amount { font-size: 15px; }
+}
 
 @media (max-width: 600px) {
   .line {

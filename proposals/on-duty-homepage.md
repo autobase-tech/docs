@@ -1,6 +1,6 @@
 # "Always on duty" homepage
 
-The experimental homepage at /on-duty. The code is in `src/components/OnDuty`.
+The homepage of autobase.tech. The code is in `src/components/OnDuty`. The previous homepage moved to /platform, and /on-duty, the address of the prototype, redirects to the homepage.
 
 ## Planned
 

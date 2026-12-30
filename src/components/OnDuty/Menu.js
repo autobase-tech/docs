@@ -15,6 +15,7 @@ const groups = [
     links: [
       { label: 'Start free', to: START_PATH },
       { label: 'Live demo', href: DEMO_URL },
+      { label: 'Platform', to: '/platform' },
       { label: 'Pricing', to: '/pricing' },
       { label: 'Cost calculator', to: '/pricing#infrastructure-heading' },
       { label: 'Support', to: '/docs/support' },
@@ -81,7 +82,7 @@ export default function Menu({ id, isOpen, onClose }) {
         <p>Copyright © 2019 - 2026. All rights reserved.</p>
         <p>
           Payments are processed by NovaBridge Tech OÜ, which acts as the authorized payment and billing partner for Autobase.
-          Reg. nr 17390133 · Võru tn 11, Lasnamäe linnaosa, Tallinn 13612, Harjumaa, Estonia
+          Reg.&nbsp;nr&nbsp;17390133&nbsp;·&nbsp;Võru&nbsp;tn&nbsp;11, Lasnamäe linnaosa, Tallinn&nbsp;13612, Harjumaa, Estonia
         </p>
       </div>
     </div>

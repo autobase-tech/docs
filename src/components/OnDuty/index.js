@@ -7,13 +7,14 @@ import ExternalArrow from './ExternalArrow';
 import Header from './Header';
 import { boards } from './boards';
 import {
-  DEFAULT_HEADLINE, DEMO_URL, DESCRIPTION, FREE_NOTE, HEADLINES, RECOVERY_LINE, SMALL_TALK, START_PATH, TOPICS,
+  DEMO_URL, DESCRIPTION, FREE_NOTE, HEADLINE, RECOVERY_LINE, SIGNATURE_LINE, SMALL_TALK, START_PATH, TOPICS,
 } from './content';
 import useGaze from './useGaze';
 import useReducedMotion from './useReducedMotion';
 import useService from './useService';
 import styles from './styles.module.css';
 
+const GREETING_DELAY_MS = 2600;
 const LINE_MS = 7000;
 const NIGHT_ENDS_AT = 6;
 // Below this width the page scrolls. Keep in step with styles.module.css.
@@ -21,17 +22,6 @@ const NARROW_SCREEN = '(max-width: 900px)';
 const CALM = { count: 0, mood: 'calm' };
 
 const drawerId = (topic) => `drawer-${topic}`;
-
-function useHeadline() {
-  const [name, setName] = useState(DEFAULT_HEADLINE);
-
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get('headline');
-    if (Object.hasOwn(HEADLINES, requested ?? '')) setName(requested);
-  }, []);
-
-  return HEADLINES[name];
-}
 
 // What AB-1 is saying. Small talk fades; a line about the open board stays.
 function useSpeech() {
@@ -55,6 +45,30 @@ function scrollIfNarrow(top, isMotionReduced) {
   window.scrollTo({ top, behavior: isMotionReduced ? 'auto' : 'smooth' });
 }
 
+// AB-1 speaks first, once, unless the visitor is already busy. A tab opened in the
+// background waits until somebody looks at it.
+function useGreeting(greet, isBusy) {
+  const isOver = useRef(false);
+
+  useEffect(() => {
+    if (isBusy) isOver.current = true;
+    if (isOver.current) return undefined;
+
+    let timer;
+    const start = () => {
+      window.clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(greet, GREETING_DELAY_MS);
+    };
+
+    start();
+    document.addEventListener('visibilitychange', start);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', start);
+    };
+  }, [greet, isBusy]);
+}
+
 // Leave the tab for a while, and AB-1 reports on what you missed.
 function useWelcomeBack(say) {
   useEffect(() => {
@@ -68,7 +82,7 @@ function useWelcomeBack(say) {
       leftAt = null;
       if (minutes === 0) return;
       const absence = minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h`;
-      say(`You were gone ${absence}. Nothing happened.`, { isBrief: true });
+      say(`Gone ${absence}. ${SIGNATURE_LINE}`, { isBrief: true });
     };
 
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -77,14 +91,15 @@ function useWelcomeBack(say) {
 }
 
 export default function OnDuty() {
-  const headline = useHeadline();
   const isMotionReduced = useReducedMotion();
   const { requested, shown, isAway, request, present } = useService(isMotionReduced);
   const [incident, setIncident] = useState(CALM);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [line, say] = useSpeech();
   const { robotRef, lookAt, lookAtElement, lookAway } = useGaze();
   useWelcomeBack(say);
   const smallTalkRef = useRef(0);
+  const reportedIncidentsRef = useRef(0);
   const boardTitleRefs = useRef({});
   const shouldFocusBoard = useRef(false);
   const isMotionReducedRef = useRef(isMotionReduced);
@@ -96,20 +111,31 @@ export default function OnDuty() {
     request(topic);
   }, [request, say]);
 
+  const putAway = useCallback(() => {
+    request(null);
+    say(incident.count > reportedIncidentsRef.current ? SIGNATURE_LINE : null, { isBrief: true });
+    reportedIncidentsRef.current = incident.count;
+    scrollIfNarrow(0, isMotionReducedRef.current);
+  }, [incident.count, request, say]);
+
   const close = useCallback(() => {
     if (requested === null) return;
     document.getElementById(drawerId(requested))?.focus({ preventScroll: true });
-    request(null);
-    say(incident.count > 0 ? 'Handled. Nobody noticed.' : null, { isBrief: true });
-    scrollIfNarrow(0, isMotionReducedRef.current);
-  }, [incident.count, request, requested, say]);
+    putAway();
+  }, [putAway, requested]);
 
-  // Links such as /on-duty#savings open the matching drawer. Without the hash the
+  // The logo leads to this very page, so nothing would happen by itself.
+  const goHome = () => {
+    setIsMenuOpen(false);
+    if (requested !== null) putAway();
+  };
+
+  // Links such as /#savings open the matching drawer. Without the hash the
   // desk is clear again.
   useEffect(() => {
     const openFromHash = () => {
       const hash = window.location.hash.slice(1);
-      const topic = TOPICS.find((entry) => entry.hash === hash);
+      const topic = TOPICS.find((entry) => entry.hash === hash || (hash && entry.formerHash === hash));
       if (!topic && hash) return;
       if (!topic) say(null);
       present(topic?.id ?? null);
@@ -153,14 +179,15 @@ export default function OnDuty() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [close, requested]);
 
-  const chat = () => {
+  const chat = useCallback(() => {
     const now = new Date();
     const lines = now.getHours() < NIGHT_ENDS_AT
       ? [`It’s ${now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. Go to sleep. I’ve got this.`, ...SMALL_TALK]
       : SMALL_TALK;
     say(lines[smallTalkRef.current % lines.length], { isBrief: true });
     smallTalkRef.current += 1;
-  };
+  }, [say]);
+  useGreeting(chat, isMenuOpen || requested !== null || line !== null);
 
   const incidents = useMemo(() => ({
     onFailure: () => {
@@ -178,16 +205,23 @@ export default function OnDuty() {
     <div
       className={styles.page}
       data-open={requested !== null || undefined}
+      data-menu={isMenuOpen || undefined}
     >
-      <Header incident={incident} isBoardOpen={requested !== null} />
+      <Header
+        incident={incident}
+        isBoardOpen={requested !== null}
+        isMenuOpen={isMenuOpen}
+        onMenuChange={setIsMenuOpen}
+        onHome={goHome}
+      />
 
       <main className={styles.room} onPointerMove={(event) => {
         if (shown !== null && event.pointerType === 'mouse') lookAt(event.clientX, event.clientY);
       }}>
         <section className={styles.copy} aria-labelledby="on-duty-title">
           <h1 id="on-duty-title" className={styles.headline}>
-            <span>{headline.first}</span>{' '}
-            <span className={styles.reply}>{headline.second}</span>
+            <span>{HEADLINE.first}</span>{' '}
+            <span className={styles.reply}>{HEADLINE.second}</span>
           </h1>
           <p className={styles.description}>
             {DESCRIPTION.map((sentence) => <span key={sentence}>{sentence} </span>)}

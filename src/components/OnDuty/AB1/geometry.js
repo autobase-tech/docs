@@ -14,8 +14,8 @@ export const AXIS_X = 316;
 const round = (value) => Math.round(value * 10) / 10;
 
 // One disk of a database cylinder seen from slightly above: straight sides and
-// an elliptical front edge. The head, the nodes in the cluster diagram and the
-// models on the tray are all built from it.
+// an elliptical front edge. The head, the mug, the nodes in the cluster diagram and
+// the models on the tray are all built from it.
 export function disk(cx, rx, ry, top, bottom) {
   const left = cx - rx;
   const right = cx + rx;
@@ -31,9 +31,9 @@ export function diskShade(cx, rx, ry, top, bottom, cut = 0.55) {
   return `M${x} ${top + drop}V${bottom + drop}A${rx} ${ry} 0 0 0 ${right} ${bottom}V${top}A${rx} ${ry} 0 0 1 ${x} ${top + drop}Z`;
 }
 
-// A tapered arm segment: round at the start, cut straight at the end. `shade` and
-// `ring` return shapes that follow it, so shading and stripes stay aligned in any
-// pose. Sides run from 1 (lit) to -1 (shaded).
+// A tapered arm segment: round at the start, cut straight at the end. The other
+// shapes follow it, so shading and stripes stay aligned in any pose. Sides run from
+// 1 (lit) to -1 (shaded); beyond that is outside the arm.
 export function limb(start, end, startRadius, endRadius) {
   const [dx, dy] = [end[0] - start[0], end[1] - start[1]];
   const length = Math.hypot(dx, dy);
@@ -52,9 +52,10 @@ export function limb(start, end, startRadius, endRadius) {
 
   return {
     outline: `M${at(0, 1)}L${at(1, 1)}L${at(1, -1)}L${at(0, -1)}A${startRadius} ${startRadius} 0 0 0 ${at(0, 1)}Z`,
+    // An even strip of shade, as on a tube.
     shade: (from) => `M${at(1, from)}L${onCap(from)}A${startRadius} ${startRadius} 0 0 1 ${at(0, -1)}L${at(1, -1)}Z`,
-    ring: (from, to, sideFrom = 1, sideTo = -1) => (
-      `M${at(from, sideFrom)}L${at(to, sideFrom)}L${at(to, sideTo)}L${at(from, sideTo)}Z`
-    ),
+    // Shade that grows from a point at the start: on the arm up to -1, next to it beyond.
+    wedge: (to, end = 1) => `M${at(0, -1)}L${at(end, to)}L${at(end, -1)}Z`,
+    ring: (from, to, side = 1) => `M${at(from, side)}L${at(to, side)}L${at(to, -side)}L${at(from, -side)}Z`,
   };
 }

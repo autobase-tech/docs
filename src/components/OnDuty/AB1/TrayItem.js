@@ -23,8 +23,8 @@ function DatabaseNode() {
 function Calculator() {
   return (
     <g>
-      <path className={styles.paper} d="M82 250V196q0-9 9-9h34q-8 2-8 11v52z" />
-      <path className={styles.paperShade} d="M125 187q9 0 9 10h-17q0-10 8-10z" />
+      <path className={styles.sheet} d="M82 250V196q0-9 9-9h34q-8 2-8 11v52z" />
+      <path className={styles.sheetBack} d="M125 187q9 0 9 10h-17q0-10 8-10z" />
       <path className={styles.paperInk} d="M89 204h18M89 212h22M89 220h14M89 228h22M89 236h18" />
       <path className={styles.metalDark} d="M66 252a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v70a5 5 0 0 1-5 5H71a5 5 0 0 1-5-5z" />
       <path className={styles.metal} d="M66 252a7 7 0 0 1 7-7h46v82H71a5 5 0 0 1-5-5z" />
@@ -66,14 +66,14 @@ function References() {
   return (
     <g>
       <path className={styles.shellDeep} d="M48 250h34l8 9h62l-3 66H51z" />
-      <path className={styles.paper} d="M56 240h84v80H56z" transform="rotate(-3 98 280)" />
-      <path className={styles.paper} d="M58 246h84v76H58z" transform="rotate(2 100 284)" />
+      <path className={styles.sheetBack} d="M56 240h84v80H56z" transform="rotate(-3 98 280)" />
+      <path className={styles.sheet} d="M58 246h84v76H58z" transform="rotate(2 100 284)" />
       <path className={styles.paperInk} d="M66 256h40M66 263h54" />
       <path className={styles.shell} d="M46 268h108l-4 57H50z" />
       <path className={styles.shellShade} d="M124 268h30l-4 57h-26z" />
-      <rect className={styles.paper} x="64" y="282" width="46" height="24" rx="2" />
+      <rect className={styles.label} x="64" y="282" width="46" height="24" rx="2" />
       <path className={styles.paperInk} d="M71 291h32M71 298h20" />
-      <circle className={styles.metalDark} cx="131" cy="296" r="10" />
+      <circle className={styles.sealDisk} cx="131" cy="296" r="10" />
       <path className={styles.seal} d="M126.5 296l3.2 3.4 6-6.6" />
     </g>
   );

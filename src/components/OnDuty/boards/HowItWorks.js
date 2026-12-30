@@ -1,4 +1,5 @@
 import React, { useEffect, useReducer } from 'react';
+import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import { DEMO_URL, RECOVERY_LINE } from '../content';
 import ExternalArrow from '../ExternalArrow';
@@ -17,6 +18,9 @@ const streamBetween = (source, node) => `M${columnOf(source)} 0V10H${columnOf(no
 const Following = ({ verb, source }) => (
   <><span className={shared.nowrap}>{verb}</span> <span className={shared.nowrap}>{source}</span></>
 );
+
+// "node-1" stays in one piece at the end of a line.
+const keepNames = (text) => text.replace(/node-/g, 'node-\u2060');
 
 const roles = {
   primary: () => 'Primary',
@@ -124,7 +128,7 @@ export default function HowItWorks({ isOpen, incidents }) {
           {isFailingOver ? 'Failing over…' : `Pull the plug on ${order[0]}`}
         </button>
         <p role="status">
-          {summary}
+          {keepNames(summary)}
           {failovers > 0 && !isFailingOver && <span className={styles.quote}> “{RECOVERY_LINE}”</span>}
         </p>
       </div>
@@ -142,7 +146,7 @@ export default function HowItWorks({ isOpen, incidents }) {
         ))}
       </ol>
 
-      <p className={shared.note}>
+      <p className={clsx(shared.note, styles.note)}>
         Illustrative simulation, sped up.{' '}
         <a href={DEMO_URL} target="_blank" rel="noopener noreferrer">Open the live demo<ExternalArrow /></a>
         <Link to="/docs/overview/architecture">Read the architecture</Link>

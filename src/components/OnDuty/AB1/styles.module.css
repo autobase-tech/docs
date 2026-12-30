@@ -1,4 +1,6 @@
 /* ─── Palette ─────────────────────────────────────────────────────── */
+/* Nothing here has an outline, so whatever stands against the wall has to differ from
+   it: white things turn silver by day, graphite gets lighter by night. */
 .robot,
 .deskItems {
   --shell: #e94e1b;
@@ -11,12 +13,36 @@
   --metal-dark: #1b2127;
   --glass: #0b0f13;
   --iris: #fff3ec;
-  --paper: #ffffff;
-  --paper-shade: #d5dae0;
+  --lamp: #ffb12e;
+  --lamp-glow: #ff9a1f;
+  --print: #1b2127;
+  --silver: #dde2e8;
+  --silver-shade: #b3bcc6;
+  --silver-deep: #8d98a3;
+  --china: #d3d9e0;
+  --china-shade: #a9b3bd;
+  --china-rim: #eef1f4;
+  --sheet-front: #e4e8ed;
+  --sheet-back: #ccd3da;
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+:global(html[data-theme='dark']) :is(.robot, .deskItems) {
+  --metal: #48535f;
+  --metal-light: #76838f;
+  --metal-dark: #2b343d;
+  --glass: #05070a;
+  --silver: #eef1f4;
+  --silver-shade: #bcc4cc;
+  --silver-deep: #98a2ac;
+  --china: #f1f4f6;
+  --china-shade: #c6cdd5;
+  --china-rim: #ffffff;
+  --sheet-front: #ffffff;
+  --sheet-back: #d5dae0;
 }
 
 .shell { fill: var(--shell); }
@@ -29,37 +55,41 @@
 .metalDark { fill: var(--metal-dark); }
 .glass { fill: var(--glass); }
 .iris { fill: var(--iris); }
-.paper { fill: var(--paper); }
-.paperShade { fill: var(--paper-shade); }
+.shade { fill: #1b0a04; opacity: 0.24; }
+.shadeSoft { fill: #1b0a04; opacity: 0.18; }
 
 .groove { fill: none; stroke: var(--shell-shade); stroke-width: 2; }
 .slot { stroke: var(--shell-deep); stroke-width: 4; stroke-linecap: round; }
 .seam { stroke: var(--shell-deep); stroke-width: 2.5; }
-.stripe { fill: #eef1f4; }
-.stripeShade { fill: #bcc4cc; }
-.stripeDeep { fill: #98a2ac; }
-.contact { fill: var(--shell-deep); opacity: 0.5; }
-.lanyard { fill: none; stroke: var(--metal-dark); stroke-width: 5; stroke-linejoin: round; }
+.stripe { fill: var(--silver); }
+.stripeShade { fill: var(--silver-shade); }
+.stripeDeep { fill: var(--silver-deep); }
 .reflection { fill: #ffffff; opacity: 0.07; }
 .visorEdge { fill: none; stroke: #ffffff; stroke-opacity: 0.16; stroke-width: 3; }
 .lens { fill: var(--metal-light); transition: fill 160ms; }
 .lensGlint { fill: none; stroke: #ffffff; stroke-opacity: 0.5; stroke-width: 2; stroke-linecap: round; }
-.alarm { fill: var(--iris); opacity: 0; transform-origin: 316px 96px; }
+.glow { fill: var(--lamp-glow); fill-opacity: 0.26; opacity: 0; transition: opacity 300ms; }
 
 .decal {
   font-family: 'Quantico', sans-serif;
   font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  fill: var(--metal-dark);
+  fill: var(--print);
 }
 
+/* ─── Badge ───────────────────────────────────────────────────────── */
+.lanyard { fill: none; stroke: var(--print); stroke-width: 5; stroke-linejoin: round; }
+.badgeCard { fill: #ffffff; }
+.badgeStrip { fill: var(--print); }
+.badgeSlot { fill: var(--shell); }
+.badgeClip { fill: #aab3bd; }
 .badgeText {
   font-family: 'Quantico', sans-serif;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   text-anchor: middle;
-  fill: var(--metal-dark);
+  fill: var(--print);
 }
 
 /* ─── Tray and models ─────────────────────────────────────────────── */
@@ -72,24 +102,28 @@
 .nodeShell { fill: var(--node); }
 .nodeTop { fill: var(--node-top); }
 .nodeShade { fill: var(--node-shade); }
-.paperInk { fill: none; stroke: #9aa4ae; stroke-width: 2.5; }
+.sheet { fill: var(--sheet-front); }
+.sheetBack { fill: var(--sheet-back); }
+.label { fill: #ffffff; }
+.paperInk { fill: none; stroke: #8f99a4; stroke-width: 2.5; }
 .digits { fill: none; stroke: var(--iris); stroke-width: 1.8; stroke-linecap: square; }
 .key { fill: var(--metal-light); }
-.globe { fill: #e3e7eb; }
-.globeShade { fill: #bcc4cc; }
-.globeGrid { fill: none; stroke: var(--metal-light); stroke-width: 2; }
+.globe { fill: var(--silver); }
+.globeShade { fill: var(--silver-shade); }
+.globeGrid { fill: none; stroke: #55606c; stroke-width: 2; }
 .globeStand { fill: none; stroke: #7c8793; stroke-width: 5; stroke-linecap: round; }
+.sealDisk { fill: var(--print); }
 .seal { fill: none; stroke: #ffffff; stroke-width: 2.5; }
 
 /* ─── Desk items ──────────────────────────────────────────────────── */
-.shadow { fill: #000000; opacity: 0.18; }
-.laptopEdge { fill: var(--metal-light); }
-.laptopBack { fill: var(--metal-dark); }
+.shadow { fill: #000000; opacity: 0.2; }
 .laptopBase { fill: #aab3bd; }
 .laptopLip { fill: #79848f; }
-.mug { fill: #f4f6f8; }
-.mugShade { fill: #cfd5db; }
-.mugHandle { fill: none; stroke: #dfe4e9; stroke-width: 7; }
+.mug { fill: var(--china); }
+.mugShade { fill: var(--china-shade); }
+.mugHandle { fill: none; stroke: var(--china-shade); stroke-width: 7; }
+.mugRim { fill: var(--china-rim); }
+.coffee { fill: #3a2117; }
 .steam { fill: none; stroke: #9aa4ae; stroke-width: 2.5; stroke-linecap: round; }
 
 /* ─── Eyes and head: --gaze-x and --gaze-y run from -1 to 1 ───────── */
@@ -117,8 +151,9 @@
 .breath { animation: breathe 6s ease-in-out infinite; }
 .blink { animation: blink 6.4s linear infinite; }
 .robot:not([data-serving]):not([data-attentive]) .reading { animation: read 11s ease-in-out infinite; }
-.armLeft { animation: typeLeft 13s linear infinite; }
-.armRight { animation: typeRight 13s linear infinite; }
+/* The hands are behind the lid: what shows is the elbows. */
+.armLeft { transform-origin: 240px 328px; animation: typeLeft 13s linear infinite; }
+.armRight { transform-origin: 392px 328px; animation: typeRight 13s linear infinite; }
 .steam { animation: steam 7s ease-in-out infinite; }
 
 @keyframes breathe {
@@ -141,14 +176,14 @@
 
 @keyframes typeLeft {
   0%, 5%, 8%, 11.5%, 15%, 18%, 60%, 63%, 67%, 100% { transform: none; }
-  6.4%, 13%, 61.4% { transform: translateY(-5px); }
-  9.8%, 16.4%, 65% { transform: translateY(-3px); }
+  6.4%, 13%, 61.4% { transform: rotate(2.6deg); }
+  9.8%, 16.4%, 65% { transform: rotate(1.5deg); }
 }
 
 @keyframes typeRight {
   0%, 6.5%, 9.6%, 13%, 16.6%, 19.6%, 61.5%, 65%, 69%, 100% { transform: none; }
-  8%, 14.8%, 63.2% { transform: translateY(-4px); }
-  11.2%, 18%, 67% { transform: translateY(-6px); }
+  8%, 14.8%, 63.2% { transform: rotate(-2deg); }
+  11.2%, 18%, 67% { transform: rotate(-3deg); }
 }
 
 @keyframes steam {
@@ -167,19 +202,18 @@
 .head { transition: transform 560ms cubic-bezier(0.2, 1.5, 0.4, 1) 60ms; }
 .robot[data-away] .head { transform: translateY(16px); transition: transform 240ms ease-in; }
 
-.laptopLid {
-  transform-origin: 316px 500px;
-  transition: transform 380ms cubic-bezier(0.3, 0.9, 0.3, 1) 220ms;
-}
+.laptopLid { transform-origin: 316px 500px; }
 
+/* Folded flat, the lid would be a sliver with a row of orange crumbs: a drawing of its
+   edge takes over. */
+.laptopLid { transition: transform 380ms cubic-bezier(0.3, 0.9, 0.3, 1) 220ms, opacity 0s 220ms; }
+.laptopShut { opacity: 0; transition: opacity 0s 240ms; }
 .deskItems[data-laptop='closed'] .laptopLid {
+  opacity: 0;
   transform: scaleY(0.025);
-  transition: transform 200ms cubic-bezier(0.6, 0, 0.9, 0.6);
+  transition: transform 200ms cubic-bezier(0.6, 0, 0.9, 0.6), opacity 0s 190ms;
 }
-
-/* Seen edge on, the logo would be a row of orange crumbs. */
-.laptopLid image { transition: opacity 120ms 260ms; }
-.deskItems[data-laptop='closed'] .laptopLid image { opacity: 0; transition: opacity 80ms 110ms; }
+.deskItems[data-laptop='closed'] .laptopShut { opacity: 1; transition: opacity 0s 170ms; }
 
 .badge { transform-origin: 316px 283px; animation: swing 1.5s ease-out both; }
 .tray { animation: settle 700ms ease-out both; }
@@ -200,16 +234,15 @@
 }
 
 /* ─── Incident: the disks spin and the lamp comes on ──────────────── */
-.robot[data-mood='alert'] .lens { fill: var(--iris); }
-.robot[data-mood='alert'] .alarm { animation: alarm 900ms ease-out infinite; }
+.robot[data-mood='alert'] .lens { fill: var(--lamp); }
+.robot[data-mood='alert'] .glow { opacity: 1; animation: glow 700ms ease-in-out infinite alternate; }
 .robot[data-mood='alert'] .spin { animation: spin 1.1s infinite; }
 .robot[data-mood='alert'] .spinBack { animation: spinBack 1.5s infinite; }
 /* Listed next to `blink`, so that both eyes stay in step afterwards. */
 .robot[data-mood='handled'] .winking .blink { animation: blink 6.4s linear infinite, wink 900ms ease-out 250ms; }
 
-@keyframes alarm {
-  0% { opacity: 0.55; transform: none; }
-  100% { opacity: 0; transform: scale(3.1); }
+@keyframes glow {
+  0% { opacity: 0.3; }
 }
 
 /* A label on a turning cylinder: fast in the middle, slow near the edges. */
