@@ -10,7 +10,7 @@ function statusText({ count, mood }) {
   return `${count} incident${count === 1 ? '' : 's'} handled. 0 needed you.`;
 }
 
-export default function Header({ incident, isBoardOpen, motion, onMotionChange }) {
+export default function Header({ incident, isBoardOpen }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuId = useId();
   const rootRef = useRef(null);
@@ -70,13 +70,7 @@ export default function Header({ incident, isBoardOpen, motion, onMotionChange }
         </button>
       </nav>
 
-      <Menu
-        id={menuId}
-        isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
-        motion={motion}
-        onMotionChange={onMotionChange}
-      />
+      <Menu id={menuId} isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </header>
   );
 }

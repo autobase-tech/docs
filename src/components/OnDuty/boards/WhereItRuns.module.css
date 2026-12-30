@@ -56,19 +56,18 @@
 .perimeter dd { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.35; }
 .perimeter dd,
 .place span { animation: relabel 240ms ease-out; }
-.perimeter small { display: block; color: var(--ink-soft); font-size: 14px; font-weight: 400; }
 @keyframes relabel { from { opacity: 0; transform: translateY(5px); } }
 
 .perimeter .machines { --node-size: 44px; display: flex; gap: 10px; margin-top: 8px; animation: none; }
 
 @container (min-width: 360px) {
-  .cluster { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
-  .cluster dt,
-  .cluster dd { grid-column: 1; }
+  /* The outer rows take up the slack, so the label stays close to its value. */
+  .cluster { display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 1fr) auto; column-gap: 16px; }
+  .cluster dt { grid-area: 2 / 1; }
+  .cluster dd { grid-area: 3 / 1; }
   .perimeter .machines {
     --node-size: clamp(44px, 4vw, 60px);
-    grid-row: 1 / span 2;
-    grid-column: 2;
+    grid-area: 1 / 2 / span 4;
     align-items: center;
     margin: 0;
   }

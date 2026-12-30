@@ -576,27 +576,15 @@
   .drawer[aria-expanded='true'] .drawerPull { background: Highlight; }
 }
 
-/* ─── Motion off: by system setting or from the menu ──────────────── */
-/* The first rule covers the time before scripts run. After that data-motion
-   is always set, and the visitor can overrule the system setting. */
+/* ─── Reduced motion, by system setting ───────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .page:not([data-motion='on']) *,
-  .page:not([data-motion='on']) *::before,
-  .page:not([data-motion='on']) *::after {
+  .page *,
+  .page *::before,
+  .page *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-}
-
-.page[data-motion='off'] *,
-.page[data-motion='off'] *::before,
-.page[data-motion='off'] *::after {
-  animation-duration: 0.01ms !important;
-  animation-delay: 0s !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  transition-delay: 0s !important;
 }

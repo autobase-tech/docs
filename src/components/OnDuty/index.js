@@ -10,7 +10,7 @@ import {
   DEFAULT_HEADLINE, DEMO_URL, DESCRIPTION, FREE_NOTE, HEADLINES, RECOVERY_LINE, SMALL_TALK, START_PATH, TOPICS,
 } from './content';
 import useGaze from './useGaze';
-import useMotionPreference from './useMotionPreference';
+import useReducedMotion from './useReducedMotion';
 import useService from './useService';
 import styles from './styles.module.css';
 
@@ -50,9 +50,9 @@ function useSpeech() {
   return [line?.text ?? null, say];
 }
 
-function scrollIfNarrow(top, motion) {
+function scrollIfNarrow(top, isMotionReduced) {
   if (!window.matchMedia(NARROW_SCREEN).matches) return;
-  window.scrollTo({ top, behavior: motion === 'off' ? 'auto' : 'smooth' });
+  window.scrollTo({ top, behavior: isMotionReduced ? 'auto' : 'smooth' });
 }
 
 // Leave the tab for a while, and AB-1 reports on what you missed.
@@ -78,9 +78,8 @@ function useWelcomeBack(say) {
 
 export default function OnDuty() {
   const headline = useHeadline();
-  const [motion, setMotion] = useMotionPreference();
-  const isMotionOff = motion === 'off';
-  const { requested, shown, isAway, request, present } = useService(isMotionOff);
+  const isMotionReduced = useReducedMotion();
+  const { requested, shown, isAway, request, present } = useService(isMotionReduced);
   const [incident, setIncident] = useState(CALM);
   const [line, say] = useSpeech();
   const { robotRef, lookAt, lookAtElement, lookAway } = useGaze();
@@ -88,8 +87,8 @@ export default function OnDuty() {
   const smallTalkRef = useRef(0);
   const boardTitleRefs = useRef({});
   const shouldFocusBoard = useRef(false);
-  const motionRef = useRef(motion);
-  motionRef.current = motion;
+  const isMotionReducedRef = useRef(isMotionReduced);
+  isMotionReducedRef.current = isMotionReduced;
 
   const open = useCallback((topic) => {
     shouldFocusBoard.current = true;
@@ -102,7 +101,7 @@ export default function OnDuty() {
     document.getElementById(drawerId(requested))?.focus({ preventScroll: true });
     request(null);
     say(incident.count > 0 ? 'Handled. Nobody noticed.' : null, { isBrief: true });
-    scrollIfNarrow(0, motionRef.current);
+    scrollIfNarrow(0, isMotionReducedRef.current);
   }, [incident.count, request, requested, say]);
 
   // Links such as /on-duty#savings open the matching drawer. Without the hash the
@@ -138,7 +137,7 @@ export default function OnDuty() {
     // AB-1 at the top of the screen, the board right below the desk. The first
     // tenth of the drawing is empty.
     const drawing = robotRef.current.getBoundingClientRect();
-    scrollIfNarrow(window.scrollY + drawing.top + drawing.height / 10, motionRef.current);
+    scrollIfNarrow(window.scrollY + drawing.top + drawing.height / 10, isMotionReducedRef.current);
     if (shouldFocusBoard.current) {
       shouldFocusBoard.current = false;
       boardTitleRefs.current[shown]?.focus({ preventScroll: true });
@@ -179,14 +178,8 @@ export default function OnDuty() {
     <div
       className={styles.page}
       data-open={requested !== null || undefined}
-      data-motion={motion}
     >
-      <Header
-        incident={incident}
-        isBoardOpen={requested !== null}
-        motion={motion}
-        onMotionChange={setMotion}
-      />
+      <Header incident={incident} isBoardOpen={requested !== null} />
 
       <main className={styles.room} onPointerMove={(event) => {
         if (shown !== null && event.pointerType === 'mouse') lookAt(event.clientX, event.clientY);

@@ -109,10 +109,7 @@ export default function WhereItRuns() {
             </div>
             <div className={styles.cluster}>
               <dt>Cluster</dt>
-              <dd key={machines}>
-                {machines}
-                <small>One primary, two replicas</small>
-              </dd>
+              <dd key={machines}>{machines}</dd>
               <dd className={styles.machines} aria-hidden="true">
                 <Machine state="primary" /><Machine /><Machine />
               </dd>

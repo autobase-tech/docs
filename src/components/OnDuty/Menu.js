@@ -17,6 +17,7 @@ const groups = [
       { label: 'Live demo', href: DEMO_URL },
       { label: 'Pricing', to: '/pricing' },
       { label: 'Cost calculator', to: '/pricing#infrastructure-heading' },
+      { label: 'Support', to: '/docs/support' },
     ],
   },
   {
@@ -27,14 +28,12 @@ const groups = [
       { label: 'Deployment', to: '/docs/category/deployment' },
       { label: 'Management', to: '/docs/category/management' },
       { label: 'Monitoring', to: '/docs/monitoring' },
-      { label: 'Extensions', to: '/docs/extensions/list' },
     ],
   },
   {
-    title: 'People',
+    title: 'Contact',
     links: [
       { label: 'Talk to us', href: talkToUsUrl },
-      { label: 'Support', to: '/docs/support' },
       { label: 'GitHub', href: GITHUB_REPO_URL },
       { label: 'Telegram', href: 'https://t.me/pavel_kovcheg' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/company/autobasetech/' },
@@ -49,10 +48,6 @@ const shifts = [
   { label: 'Day', value: 'light' },
   { label: 'Night', value: 'dark' },
 ];
-const motions = [
-  { label: 'On', value: 'on' },
-  { label: 'Off', value: 'off' },
-];
 
 function MenuLink({ link, onNavigate }) {
   if (link.to) return <Link to={link.to} onClick={onNavigate}>{link.label}</Link>;
@@ -64,7 +59,7 @@ function MenuLink({ link, onNavigate }) {
   );
 }
 
-export default function Menu({ id, isOpen, onClose, motion, onMotionChange }) {
+export default function Menu({ id, isOpen, onClose }) {
   const { colorModeChoice, setColorMode } = useColorMode();
 
   return (
@@ -83,7 +78,6 @@ export default function Menu({ id, isOpen, onClose, motion, onMotionChange }) {
       </nav>
       <div className={styles.menuAside}>
         <Choice label="Shift" options={shifts} value={colorModeChoice} onChange={setColorMode} />
-        <Choice label="Motion" options={motions} value={motion} onChange={onMotionChange} />
         <p>Copyright © 2019 - 2026. All rights reserved.</p>
         <p>
           Payments are processed by NovaBridge Tech OÜ, which acts as the authorized payment and billing partner for Autobase.
