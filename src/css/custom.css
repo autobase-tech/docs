@@ -200,7 +200,7 @@ html:has(.landingPage) {
 @media (min-width: 901px) {
   html:has(.sitePage) {
     --text: 16px;
-    --gutter: max(5.5vw, (100vw - 1160px) / 2);
+    --gutter: max(5.5vw, (100vw - 1320px) / 2);
   }
 }
 
