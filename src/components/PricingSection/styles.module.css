@@ -1,453 +1,112 @@
-/* ─── Section ────────────────────────────────────────────────────── */
-.section {
-  max-width: var(--landing-content-width, 1200px);
-  margin: 0 auto;
-  padding: 64px var(--landing-gutter, 80px) 24px;
-  color: var(--color-text);
+.section { --choice-text: calc(0.875 * var(--text)); padding: clamp(12px, 3svh, 40px) var(--gutter) 0; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-top: clamp(20px, 4svh, 48px);
+  font-size: var(--text);
 }
 
-/* ─── Hero block ─────────────────────────────────────────────────── */
-.hero {
+/* ─── Plans ───────────────────────────────────────────────────────── */
+.plans {
+  --between: 36px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--between);
+  margin: clamp(18px, 3svh, 34px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+
+.plan {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-bottom: 16px;
-  margin-bottom: 24px;
-}
-
-.heading {
-  font-family: var(--font-base);
-  font-size: var(--fs-h2);
-  font-weight: var(--fw-black);
-  color: var(--color-text);
+  min-width: 0;
   margin: 0;
-  line-height: 1;
-  text-transform: uppercase;
+  padding: clamp(18px, 3svh, 30px) 0 clamp(20px, 3.4svh, 34px);
+}
+/* The line stands in the middle of the gap, so all columns are equally wide. */
+.plan + .plan::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--between) / -2);
+  border-left: 1px solid var(--line);
 }
 
-.subtitle {
-  max-width: 720px;
-  font-family: var(--font-base);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-regular);
-  color: var(--color-text-muted);
-  margin: 0;
-}
+.plan h2 { margin: 0; font-size: 21px; line-height: 1.2; letter-spacing: -0.02em; }
 
-.orange { color: var(--color-accent-text); }
-
-/* ─── Value highlights ──────────────────────────────────────────── */
-.valueStrip {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 32px;
-  border: 1px solid var(--color-border);
-}
-
-.valueItem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 92px;
-  padding: 18px 22px;
-  border-right: 1px solid var(--color-border);
-}
-
-.valueItem:last-child { border-right: 0; }
-
-.valueNumber {
-  color: var(--color-primary);
-  font-family: var(--font-base);
-  font-size: var(--fs-body-lg);
-  font-weight: var(--fw-bold);
-  line-height: 1;
-}
-
-.valueLabel {
-  color: var(--color-text-muted);
-  font-family: var(--font-base);
-  font-size: 13px;
-  font-weight: var(--fw-regular);
-  line-height: 1.35;
-}
-
-/* ─── Billing switcher ───────────────────────────────────────────── */
-.switcherWrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 32px;
-}
-
-.billingLabel {
-  font-family: var(--font-base);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-regular);
-  color: var(--color-text-muted);
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.switcher {
-  display: inline-grid;
-  grid-template-columns: repeat(2, 1fr);
-  border: 1px solid var(--color-border);
-}
-
-.switchBtn {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 0;
-  border-right: 1px solid var(--color-border);
-  background: transparent;
-  font-family: var(--font-base);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-regular);
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: none;
-}
-
-.switchBtn:last-child {
-  border-right: 0;
-}
-
-.switchBtn:hover {
-  color: var(--color-text);
-  background: var(--color-surface);
-}
-
-.switchBtnActive,
-.switchBtnActive:hover {
-  background: var(--landing-accent-fill);
-  color: var(--landing-on-accent);
-}
-
-/* ─── Cards row ──────────────────────────────────────────────────── */
-.cardsRow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  border: 1px solid var(--color-border);
-  margin-bottom: 40px;
-}
-
-/* ─── Card ───────────────────────────────────────────────────────── */
-.card {
-  display: flex;
-  flex-direction: column;
-  min-height: 560px;
-  background: var(--color-bg);
-  border-right: 1px solid var(--color-border);
-  cursor: default;
-}
-
-.card:last-child {
-  border-right: 0;
-}
-
-.card:hover {
-  background: var(--color-surface);
-}
-
-.cardPremium {
-  background:
-    linear-gradient(to right, var(--color-primary), var(--color-primary)) no-repeat 0 0 / 100% 2px,
-    var(--color-bg);
-}
-
-.cardPremium:hover {
-  background:
-    linear-gradient(to right, var(--color-primary), var(--color-primary)) no-repeat 0 0 / 100% 2px,
-    var(--color-surface);
-}
-
-/* ─── Card header ────────────────────────────────────────────────── */
-.cardHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 0 24px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.planId {
-  font-family: var(--font-base);
-  font-size: 13px;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-}
-
-.popularBadge {
-  font-family: var(--font-base);
-  font-size: 12px;
-  font-weight: var(--fw-bold);
-  color: var(--color-accent-text);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* ─── Card body ──────────────────────────────────────────────────── */
-.cardBody {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 28px 24px 24px;
-  gap: 22px;
-}
-
-.planName {
-  font-family: var(--font-base);
-  font-size: var(--fs-body-lg);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-  margin: 0;
+.price { margin-top: clamp(10px, 2svh, 22px); color: var(--ink-soft); font-size: calc(0.9375 * var(--text)); line-height: 1.5; }
+.price p { margin: 0; }
+.price .amount {
+  margin-left: -0.03em;
+  color: var(--ink);
+  font-size: clamp(38px, 3.8vw, 50px);
+  font-weight: 600;
   line-height: 1.1;
+  letter-spacing: -0.045em;
 }
+.amount s { color: var(--ink-soft); font-size: 0.5em; letter-spacing: -0.02em; }
 
-/* ─── Price block ────────────────────────────────────────────────── */
-.priceBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 84px;
-}
-
-.price {
-  font-family: var(--font-base);
-  font-size: clamp(28px, 3.2vw, 42px);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-  margin: 0;
-  line-height: 1;
-}
-
-.currency {
-  color: var(--color-primary);
-  margin-right: 2px;
-}
-
-.offerLink {
-  align-self: flex-start;
-  color: var(--color-text);
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.billing,
-.freeDesc {
-  font-family: var(--font-base);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-regular);
-  color: var(--color-text-muted);
-  margin: 0;
-  line-height: 1.5;
-}
-
-/* ─── Feature list ───────────────────────────────────────────────── */
-.featureList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.features {
   flex: 1;
+  margin: clamp(14px, 2.4svh, 28px) 0 clamp(18px, 3svh, 32px);
+  padding: 0;
+  font-size: calc(0.9375 * var(--text));
+  line-height: 1.4;
+  list-style: none;
 }
-
-.featureItem {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  gap: 10px;
-  align-items: baseline;
-  font-family: var(--font-base);
-  font-size: clamp(13px, 1vw, 16px);
-  font-weight: var(--fw-regular);
-  color: var(--color-text);
-  line-height: 1.45;
+.features li {
+  margin: 0;
+  padding: clamp(8px, 1.3svh, 13px) 0;
+  border-top: 1px dashed var(--line);
+  text-wrap: pretty;
 }
+.features [data-missing] { color: var(--ink-soft); }
 
-.checkIcon {
-  color: var(--color-text-muted);
-  font-size: 14px;
-  line-height: 1;
-}
+.plan > a { justify-content: center; }
 
-/* ─── CTA ────────────────────────────────────────────────────────── */
-.ctaWrap {
-  margin-top: auto;
-  padding-top: 12px;
-}
-
-.cta {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 24px;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 48px;
-  padding: 8px 12px;
-  border: 1px solid var(--color-border);
-  background: transparent;
-  color: var(--color-text) !important;
-  font-family: var(--font-base);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  text-decoration: none !important;
-  text-transform: uppercase;
-  transition: none;
-}
-
-.cta:hover {
-  border-color: var(--color-primary);
-  background: var(--color-surface);
-  color: var(--color-text) !important;
-}
-
-.ctaPrompt {
-  grid-column: 1;
-  justify-self: start;
-  color: var(--color-primary);
-  font-family: monospace;
-  font-weight: 700;
-}
-
-.ctaText {
-  grid-column: 2;
-  justify-self: center;
-  text-align: center;
-}
-
-.calculatorShortcut {
-  align-self: flex-start;
-  color: var(--color-text);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.calculatorShortcut span { color: var(--color-primary); }
-
-/* ─── Notes row ──────────────────────────────────────────────────── */
+/* ─── Small print ─────────────────────────────────────────────────── */
 .notes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--color-border);
-}
-
-.noteItem {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 12px 18px;
-  border-right: 1px solid var(--color-border);
-  font-family: var(--font-base);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-regular);
-  color: var(--color-text-muted);
+  justify-content: space-between;
+  gap: 8px 40px;
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: calc(0.875 * var(--text));
+  line-height: 1.55;
 }
+.notes p { margin: 0; }
+.payment { display: flex; align-items: center; gap: 10px; }
+.notes strong { color: var(--ink); font-weight: 600; }
+.stripeLogo { width: auto; height: 20px; }
+/* The purple of the logo is hard to see on the dark wall. */
+:global(html[data-theme='dark']) .stripeLogo { filter: brightness(0) invert(1); opacity: 0.8; }
 
-.noteItem:last-child {
-  border-right: 0;
-}
+/* Every line of the plans fits its column. */
+@media (min-width: 1101px) { .features { font-size: 14.4px; } }
 
-.notePrompt {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 12px;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.stripeLogo {
-  height: 20px;
-  width: auto;
-  object-fit: contain;
-}
-
-/* ─── Responsive ─────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .section { padding: 56px var(--landing-gutter, 80px); }
-  .cardsRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card:nth-child(2n) { border-right: 0; }
-  .card:nth-child(n+3) { border-top: 1px solid var(--color-border); }
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan:nth-child(odd)::before { display: none; }
+  .plan:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
 
-@media (max-width: 768px) {
-  .section { padding: 24px var(--landing-gutter, 80px) 20px; }
-  .hero {
-    gap: 12px;
-    padding-bottom: 12px;
-    margin-bottom: 20px;
-  }
-  .switcherWrap {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-  .switcher { width: 100%; }
-  .switchBtn { min-height: 44px; }
-  .valueStrip { grid-template-columns: 1fr; }
-  .valueItem {
-    min-height: auto;
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .valueItem:last-child { border-bottom: 0; }
-  .cardHeader {
-    min-height: 46px;
-    padding: 0 20px;
-  }
-  .cardBody {
-    padding: 20px 20px 20px;
-    gap: 14px;
-  }
-  .priceBlock {
-    min-height: 60px;
-    gap: 6px;
-  }
-  .notes { grid-template-columns: 1fr; }
-  .noteItem {
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .noteItem:last-child { border-bottom: 0; }
+@media (max-width: 900px) {
+  .section { padding-top: 20px; }
 }
 
-@media (max-width: 560px) {
-  .section { padding: 20px var(--landing-gutter, 80px); }
-  .hero {
-    gap: 10px;
-    padding-bottom: 10px;
-    margin-bottom: 16px;
-  }
-  .switcherWrap { margin-bottom: 20px; }
-  .cardBody {
-    padding: 18px 18px 18px;
-    gap: 12px;
-  }
-  .priceBlock { min-height: 54px; }
-  .featureList { gap: 8px; }
-  .featureItem { font-size: var(--fs-sm); }
-  .ctaWrap { padding-top: 6px; }
-  .cardsRow { grid-template-columns: 1fr; }
-  .card {
-    min-height: auto;
-    border-right: 0;
-    border-top: 1px solid var(--color-border);
-  }
-  .card:first-child { border-top: 0; }
+@media (max-width: 600px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .plan { padding: 24px 0 28px; }
+  .plan + .plan::before { display: none; }
+  .plan + .plan { border-top: 1px solid var(--line); }
 }

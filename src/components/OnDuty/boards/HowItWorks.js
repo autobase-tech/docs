@@ -1,8 +1,9 @@
 import React, { useEffect, useReducer } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import { DEMO_URL, RECOVERY_LINE } from '../content';
-import ExternalArrow from '../ExternalArrow';
+import { RECOVERY_LINE } from '../content';
+import { DEMO_URL } from '../../Site/links';
+import ExternalArrow from '../../Site/ExternalArrow';
 import Machine from './Machine';
 import { describeCluster, HEALTHY_CLUSTER, nextState, NODES, STEPS } from './failover.mjs';
 import shared from './shared.module.css';

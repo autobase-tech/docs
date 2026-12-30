@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import Choice from '../Site/Choice';
+import Title from '../Site/Title';
+import actions from '../Site/actions.module.css';
 import { AUTOBASE_PLANS } from '../../autobasePlans.mjs';
 import { INFRASTRUCTURE_COSTS } from '../../infrastructureCosts.mjs';
 import {
@@ -11,6 +14,11 @@ import {
   readNumber,
 } from './costModel.mjs';
 import styles from './styles.module.css';
+
+const MODES = [
+  { label: 'Managed', value: 'managed', controls: 'calculator-managed' },
+  { label: 'Self-managed', value: 'self-managed', controls: 'calculator-self-managed' },
+];
 
 const MANAGED_SERVICE_NAMES = {
   AWS: 'Amazon RDS for PostgreSQL',
@@ -84,14 +92,14 @@ function ManagedResult({ currentBill, infrastructure, plan }) {
   return (
     <>
       <p className={styles.impact}>
-        {monthlySavings === 0 ? 'Same annual cost' : usd.format(Math.abs(monthlySavings) * MONTHS_PER_YEAR) + ' ' + direction + ' per year'}
-        {monthlySavings !== 0 && savingsShare !== null && (
-          <span>{percent.format(Math.abs(savingsShare))} {monthlySavings > 0 ? 'lower' : 'higher'}</span>
+        {monthlySavings === 0 ? <strong>Same annual cost</strong> : (
+          <>
+            <strong>{usd.format(Math.abs(monthlySavings) * MONTHS_PER_YEAR)}</strong> {direction} per year
+            {savingsShare !== null && <> · {percent.format(Math.abs(savingsShare))} {monthlySavings > 0 ? 'lower' : 'higher'}</>}
+            <span>{usd.format(Math.abs(monthlySavings))} {direction} per month</span>
+          </>
         )}
       </p>
-      {monthlySavings !== 0 && (
-        <p className={styles.detail}>{usd.format(Math.abs(monthlySavings))} {direction} per month</p>
-      )}
       <EstimateTable label="Cost" groups={[
         { name: 'Today', rows: [{ label: 'Managed PostgreSQL', monthly: currentBill }] },
         {
@@ -247,14 +255,16 @@ function SelfManagedCalculator({ sources }) {
         <div className={styles.estimate} aria-live="polite">
           {estimate ? (
             <>
-              <p className={styles.impact}>{usd.format(annualNetValue)} per year</p>
-              <p className={styles.detail}>
-                {estimate.hoursFreed === 0
-                  ? 'Same team hours'
-                  : decimal.format(Math.abs(estimate.annualHoursFreed)) + (estimate.hoursFreed > 0 ? ' engineering hours freed per year' : ' more engineering hours per year')}
-                {estimate.hoursFreed !== 0 && (
-                  <> · {decimal.format(Math.abs(estimate.hoursFreed))} h/mo</>
-                )}
+              <p className={styles.impact}>
+                <strong>{usd.format(annualNetValue)}</strong> per year
+                <span>
+                  {estimate.hoursFreed === 0
+                    ? 'Same team hours'
+                    : decimal.format(Math.abs(estimate.annualHoursFreed)) + (estimate.hoursFreed > 0 ? ' engineering hours freed per year' : ' more engineering hours per year')}
+                  {estimate.hoursFreed !== 0 && (
+                    <> · {decimal.format(Math.abs(estimate.hoursFreed))} h/mo</>
+                  )}
+                </span>
               </p>
               <EstimateTable label="Estimate" groups={[{
                 rows: [
@@ -276,21 +286,14 @@ function SelfManagedCalculator({ sources }) {
 export default function PostgresCostCalculator() {
   const economics = useBaseUrl('/Autobase_PostgreSQL_Stack_and_Economics.pdf');
   const [mode, setMode] = useState('managed');
-  const sources = <p className={styles.sources}><a href={economics}>Infrastructure and engineering assumptions (PDF)</a></p>;
+  const sources = <p className={styles.sources}><a className={actions.link} href={economics}>Infrastructure and engineering assumptions (PDF)</a></p>;
 
   return (
     <section className={styles.section} aria-labelledby="infrastructure-heading">
-      <h2 id="infrastructure-heading">Cost calculator</h2>
+      <Title id="infrastructure-heading" first="Your numbers." second="My math." />
       <div className={styles.header}>
-        <span id="calculator-mode-label">How do you run PostgreSQL today?</span>
-        <div className={styles.mode} role="group" aria-labelledby="calculator-mode-label">
-          <button type="button" aria-pressed={mode === 'managed'} aria-controls="calculator-managed" onClick={() => setMode('managed')}>
-            Managed
-          </button>
-          <button type="button" aria-pressed={mode === 'self-managed'} aria-controls="calculator-self-managed" onClick={() => setMode('self-managed')}>
-            Self-managed
-          </button>
-        </div>
+        <span aria-hidden="true">How do you run PostgreSQL today?</span>
+        <Choice label="How do you run PostgreSQL today?" isLabelHidden options={MODES} value={mode} onChange={setMode} />
       </div>
       <div id="calculator-managed" hidden={mode !== 'managed'}><ManagedCalculator sources={sources} /></div>
       <div id="calculator-self-managed" hidden={mode !== 'self-managed'}><SelfManagedCalculator sources={sources} /></div>

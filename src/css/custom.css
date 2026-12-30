@@ -141,157 +141,129 @@ html.docs-wrapper[data-theme='light'] .theme-doc-toc-desktop {
   background-color: #F9FAFB;
 }
 
-/* Shared grid for the marketing pages, header, and footer. */
+/* ─── Site pages: the homepage, /platform, /pricing and /black-friday ─────────── */
+/* On <html>, because the header and the footer are outside of .landingPage. */
 html:has(.landingPage) {
-  --landing-content-width: 1320px;
-  --landing-gutter: 80px;
-  --landing-accent: #e94e1b;
-  --landing-accent-fill: #e94e1b;
-  --landing-on-accent: #111111;
+  --font-human: 'Zalando Sans SemiExpanded', sans-serif;
+  --font-machine: 'Quantico', sans-serif;
+
+  --wall: #f9fafb;
+  --ink: #111111;
+  --ink-soft: #555b62;
+  --line: #cfd3d8;
+  --line-strong: #9aa2ab;
+  --accent: #e94e1b;
+  --accent-text: #bd3b12;
+  --on-accent: #111111;
+  --sheet: #ffffff;
+  --sheet-soft: #f3f5f7;
+  --edge-shade: rgb(17 24 32 / 0.16);
+
+  --desk-top: #2f3841;
+  --desk-front: #161b20;
+  --drawer: #20272e;
+  --drawer-hover: #2a323b;
+  --drawer-inside: #07090b;
+  --drawer-line: #313b45;
+  --drawer-ink: #f4f6f8;
+  --drawer-pull: #0b0f13;
+
+  /* Interface text: links, buttons, small print. */
+  --text: clamp(16px, min(0.95vw, 1.6svh), 20px);
+
+  --bar: 0px;
+  --header-h: clamp(68px, 9.6svh, 88px);
+  --drawers-h: clamp(92px, 14.5svh, 136px);
+  /* The desk is as wide on every page as on the homepage. */
+  --desk-gutter: max(24px, min(5.5vw, 112px), calc((100vw - 1960px) / 2));
+  --gutter: var(--desk-gutter);
+
+  /* AB-1's scene: as high as the first screen of the homepage allows, and the same on
+     every page. `--u` is the size of one unit of the drawing, so HTML can be lined up
+     with the SVG. The lowest 32 units are the far edge of the desk. */
+  --scene-h: min(100svh - var(--bar) - var(--header-h) - var(--drawers-h) - 8px, 43vw, 960px);
+  --u: calc(var(--scene-h) / 532);
+  --desk-edge: calc(32 * var(--u));
+
+  --ifm-background-color: var(--wall);
+  --ifm-background-surface-color: var(--wall);
+  --ifm-font-color-base: var(--ink);
+  --ifm-heading-color: var(--ink);
+  --ifm-heading-font-family: var(--font-human);
+  --ifm-heading-font-weight: 600;
+  --ifm-link-color: var(--ink);
+  --ifm-link-hover-color: var(--accent-text);
+}
+
+/* The homepage fills the screen. The other pages are for reading: one column, and type
+   that does not grow with the screen. Only AB-1 and its desk keep their size. */
+@media (min-width: 901px) {
+  html:has(.sitePage) {
+    --text: 16px;
+    --gutter: max(5.5vw, (100vw - 1160px) / 2);
+  }
 }
 
 html[data-theme='dark']:has(.landingPage) {
-  --landing-accent: #e94e1b;
+  --ifm-background-color: var(--wall) !important;
+
+  --wall: #0d1114;
+  --ink: #f9fafb;
+  --ink-soft: #a2abb5;
+  --line: #323941;
+  --line-strong: #5b6570;
+  --accent-text: #ff7a48;
+  --sheet: #14191e;
+  --sheet-soft: #1b2127;
+  --edge-shade: rgb(0 0 0 / 0.6);
+
+  --desk-top: #262e36;
+  --desk-front: #12171b;
+  --drawer: #1a2026;
+  --drawer-hover: #242c34;
+  --drawer-line: #2c353e;
 }
 
-@media (max-width: 1100px) {
-  html:has(.landingPage) { --landing-gutter: 48px; }
-}
+html:has(.landingPage):has(.theme-announcement-bar) { --bar: 30px; }
 
-@media (max-width: 768px) {
-  html:has(.landingPage) { --landing-gutter: 24px; }
-}
+@media (max-width: 900px) {
+  html:has(.landingPage) {
+    --text: 16px;
+    --header-h: 74px;
+    --drawers-h: clamp(100px, 12svh, 130px);
+    --desk-gutter: clamp(20px, 5vw, 48px);
 
-@media (max-width: 480px) {
-  html:has(.landingPage) { --landing-gutter: 16px; }
-}
-
-html:has(.landingPage) :is(a, button, input, select, textarea, [role='button']):focus-visible {
-  outline: 2px solid var(--landing-accent);
-  outline-offset: 4px;
-}
-
-.landingPage {
-  --ifm-background-color: #F9FAFB !important;
-  --ifm-background-surface-color: #F9FAFB !important;
-  --ifm-font-color-base: #000000;
-  --ifm-heading-color: #000000;
-  --ifm-color-primary: #0366d6;
-  --ifm-color-primary-dark: #024aaa;
-  --ifm-color-primary-darker: #023e8a;
-  --ifm-color-primary-darkest: #002e6e;
-  --ifm-color-primary-light: #2b8cd8;
-  --ifm-color-primary-lighter: #69b0e3;
-  --ifm-color-primary-lightest: #a8d1ef;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-
-  --font-base: 'Quantico', sans-serif;
-  --fw-light: 400;
-  --fw-regular: 400;
-  --fw-medium: 400;
-  --fw-semibold: 600;
-  --fw-bold: 700;
-  --fw-black: 700;
-
-  --fs-hero: clamp(48px, 6vw, 86px);
-  --fs-h2: clamp(32px, 4vw, 58px);
-  --fs-h3: clamp(22px, 2.8vw, 38px);
-  --fs-navbar: clamp(18px, 2.2vw, 33px);
-  --fs-body-lg: clamp(18px, 2vw, 29px);
-  --fs-body: clamp(16px, 1.7vw, 24px);
-  --fs-btn: clamp(14px, 1.4vw, 22px);
-  --fs-sm: clamp(13px, 1.2vw, 19px);
-
-  --color-primary: var(--landing-accent);
-  /* Small accent text: the brand orange is too light for it on a light page. */
-  --color-accent-text: #bd3b12;
-  --color-primary-alt: #fc6902;
-  --color-gradient-end: #be987d;
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-muted: #c7c7c7;
-  --color-bg: #F9FAFB;
-  --color-bg-alt: #f5f5f5;
-  --color-surface: #ffffff;
-  --color-text: #111111;
-  --color-text-muted: #555555;
-  --color-border: #cfd3d8;
-  --color-diagram-line: #8f8f8f;
-  --color-diagram-border: #b7b7b7;
-  --shadow-pixel: rgba(0, 0, 0, 0.05);
-  --shadow-pixel-hover: rgba(0, 0, 0, 0.1);
-
-  --section-pt: 64px;
-  --section-pb: 64px;
-
-  background-color: var(--color-bg);
-  color: #111111;
-  font-family: var(--font-base);
+    /* AB-1 gets what the copy of the homepage leaves of the screen. The first 50 units
+       of the drawing are empty and overlap the copy. */
+    --home-title: min(13vw, max(38px, 6.6svh), 76px);
+    --home-lead: clamp(15px, 4.35vw, 21px);
+    --home-gaps: 6.6svh;
+    --home-copy: calc(3.06 * var(--home-title) + 2.9 * var(--home-lead) + var(--home-gaps) + 88px);
+    --scene-h: clamp(236px, (100svh - var(--bar) - var(--header-h) - var(--drawers-h) - var(--home-copy)) * 1.1, min(85vw, 560px));
+  }
 }
 
 html:has(.landingPage),
-html:has(.landingPage) body,
-html:has(.landingPage) #__docusaurus,
-html:has(.landingPage) .main-wrapper {
-  background-color: #F9FAFB;
+html:has(.landingPage) :is(body, #__docusaurus, .main-wrapper) { background-color: var(--wall); }
+
+.landingPage { color: var(--ink); font-family: var(--font-human); }
+
+html:has(.landingPage) :is(a, button, input, select, textarea, [role='button']):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-[data-theme='dark'] .landingPage {
-  --ifm-background-color: #0D1114 !important;
-  --ifm-background-surface-color: #0D1114 !important;
-  --ifm-font-color-base: #f9fafb;
-  --ifm-heading-color: #f9fafb;
-  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
-
-  --color-bg: #0D1114;
-  --color-bg-alt: #0D1114;
-  --color-accent-text: var(--color-primary);
-  --color-surface: #14191E;
-  --color-text: #f9fafb;
-  --color-text-muted: #9ca3af;
-  --color-border: #323941;
-  --color-black: #f9fafb;
-  --color-muted: #6b7280;
-  --color-diagram-line: #6f7782;
-  --color-diagram-border: #4b5563;
-  --shadow-pixel: rgba(255, 255, 255, 0.06);
-  --shadow-pixel-hover: rgba(255, 255, 255, 0.11);
-
-  background-color: var(--color-bg);
-  color: var(--color-text);
-}
-
-html[data-theme='dark']:has(.landingPage),
-html[data-theme='dark']:has(.landingPage) body,
-html[data-theme='dark']:has(.landingPage) #__docusaurus,
-html[data-theme='dark']:has(.landingPage) .main-wrapper {
-  background-color: #0D1114;
-}
-
-html[data-theme='dark']:has(.landingPage) .navbar,
-html[data-theme='dark']:has(.landingPage) .footer {
-  --color-bg: #0D1114;
-  --color-surface: #14191E;
-  background-color: #0D1114;
-}
-
-.landingPage h1,
-.landingPage h2,
-.landingPage h3,
-.landingPage h4,
-.landingPage h5,
-.landingPage h6 {
-  font-family: var(--font-base);
-  font-weight: 700;
-}
-
-.landingPage p {
-  font-family: var(--font-base);
-}
-
-/* In-page links from the audience section land a little above the section. */
-.landingPage section[id] {
-  scroll-margin-top: 24px;
+/* Reduced motion, by system setting. Animations jump to their end. Transitions are off:
+   a very short duration would give one to every property of every element. */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landingPage) *,
+  html:has(.landingPage) *::before,
+  html:has(.landingPage) *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
 }
 
 .landing-sr-only {
@@ -306,27 +278,7 @@ html[data-theme='dark']:has(.landingPage) .footer {
   border: 0 !important;
 }
 
-.landingPage main {
-  background-color: var(--color-bg);
-}
-
-[data-theme='dark'] .landingPage main {
-  background-color: #0D1114;
-}
-
-@media (max-width: 900px) {
-  .landingPage {
-    --section-pt: 48px;
-    --section-pb: 48px;
-  }
-}
-
 @media (max-width: 768px) {
-  .landingPage {
-    --section-pt: 36px;
-    --section-pb: 36px;
-  }
-
   html:has(.landingPage),
   body:has(.landingPage) {
     /* `hidden` makes the other axis compute to `auto`, creating a nested
@@ -345,7 +297,7 @@ html[data-theme='dark']:has(.landingPage) .footer {
   }
 }
 
-/* Logo text styles */
+/* ─── Navbar of the documentation ────────────────────────────────────────────── */
 .navbar__title {
   font-weight: 400;
   font-size: 1.4rem;
@@ -364,58 +316,6 @@ html[data-theme='dark']:has(.landingPage) .footer {
     padding-left: 1rem;
     padding-right: 1rem;
   }
-}
-
-/* Landing page transparent navbar */
-.navbar.navbar--transparent {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(48px) saturate(200%) brightness(1.08);
-  -webkit-backdrop-filter: blur(48px) saturate(200%) brightness(1.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),   /* specular top highlight */
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),  /* subtle bottom rim */
-    0 8px 32px rgba(0, 0, 0, 0.06);
-  transition:
-    background 0.4s ease,
-    box-shadow 0.4s ease,
-    border-color 0.4s ease,
-    backdrop-filter 0.4s ease;
-}
-
-.navbar.navbar--transparent::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.10) 0%,
-    rgba(255, 255, 255, 0.03) 55%,
-    rgba(255, 255, 255, 0.00) 100%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.navbar.navbar--transparent.navbar--scrolled {
-  background: rgba(255, 255, 255, 0.12);
-  border-bottom-color: rgba(255, 255, 255, 0.20);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 8px 40px rgba(0, 0, 0, 0.10);
-}
-
-@media (max-width: 768px) {
-  .navbar.navbar--transparent,
-  .navbar.navbar--transparent.navbar--scrolled {
-    backdrop-filter: blur(32px) saturate(180%) brightness(1.06);
-    -webkit-backdrop-filter: blur(32px) saturate(180%) brightness(1.06);
-  }
-}
-
-.navbar.navbar--transparent :is(.navbar__item, .navbar__link, .navbar__brand) {
-  transition: color 0.2s ease;
 }
 
 /* Match the standard document spacing when a tab section follows an image. */

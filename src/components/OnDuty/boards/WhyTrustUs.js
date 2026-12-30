@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import ThemedImage from '@theme/ThemedImage';
 import { formatStars, GITHUB_REPO_URL, useGithubStars } from '@site/src/githubStars';
 import { pinnedLogos, trustedLogos } from '@site/src/trustedLogos';
-import ExternalArrow from '../ExternalArrow';
+import ExternalArrow from '../../Site/ExternalArrow';
 import shared from './shared.module.css';
 import styles from './WhyTrustUs.module.css';
 

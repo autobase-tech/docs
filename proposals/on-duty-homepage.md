@@ -1,6 +1,8 @@
 # "Always on duty" homepage
 
-The homepage of autobase.tech. The code is in `src/components/OnDuty`. The previous homepage moved to /platform, and /on-duty, the address of the prototype, redirects to the homepage.
+The homepage of autobase.tech. The code is in `src/components/OnDuty`, the character in `src/components/AB1`. /on-duty, the address of the prototype, redirects to the homepage.
+
+/platform, /pricing and /black-friday share the look of the homepage: header, menu, footer, titles and buttons are in `src/components/Site`, and their colors and fonts are in the "Site pages" block of `src/css/custom.css`. /platform describes the product and does not repeat the homepage.
 
 ## Planned
 

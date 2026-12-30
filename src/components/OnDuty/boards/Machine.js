@@ -1,5 +1,5 @@
 import React from 'react';
-import { disk, diskShade } from '../AB1/geometry';
+import { disk, diskShade } from '../../AB1/geometry';
 import styles from './Machine.module.css';
 
 // A database node. Like AB-1's head, it is a cylinder of three disks with two

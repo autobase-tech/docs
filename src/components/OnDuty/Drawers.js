@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import drawers from '../Site/drawers.module.css';
 import styles from './styles.module.css';
 
 export default function Drawers({ topics, openTopic, getId, onSelect, onNotice, onIgnore }) {
@@ -9,21 +10,21 @@ export default function Drawers({ topics, openTopic, getId, onSelect, onNotice, 
   const handleKeyDown = (event) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const drawers = [...rootRef.current.querySelectorAll('button')];
-    const index = drawers.indexOf(document.activeElement);
-    drawers[(index + step + drawers.length) % drawers.length].focus();
+    const buttons = [...rootRef.current.querySelectorAll('button')];
+    const index = buttons.indexOf(document.activeElement);
+    buttons[(index + step + buttons.length) % buttons.length].focus();
     event.preventDefault();
   };
 
   return (
     <div className={styles.desk}>
-      <div ref={rootRef} className={styles.drawers} role="group" aria-label="Ask AB-1">
+      <div ref={rootRef} className={drawers.drawers} role="group" aria-label="Ask AB-1">
         {topics.map((topic) => (
           <button
             key={topic.id}
             id={getId(topic.id)}
             type="button"
-            className={styles.drawer}
+            className={drawers.drawer}
             aria-expanded={openTopic === topic.id}
             aria-controls={topic.hash}
             onClick={() => onSelect(topic.id)}
@@ -33,9 +34,9 @@ export default function Drawers({ topics, openTopic, getId, onSelect, onNotice, 
             onFocus={(event) => onNotice?.(event.currentTarget)}
             onBlur={() => onIgnore?.()}
           >
-            <span className={styles.drawerFace}>
-              <span className={styles.drawerLabel}>{topic.label}</span>
-              <span className={styles.drawerPull} aria-hidden="true" />
+            <span className={drawers.drawerFace}>
+              <span className={drawers.drawerLabel}>{topic.label}</span>
+              <span className={drawers.drawerPull} aria-hidden="true" />
             </span>
           </button>
         ))}

@@ -1,0 +1,55 @@
+/* AB-1 has the size and the place that it has on the homepage. `--u` is one unit of the
+   drawing. Its lowest 32 units lie on the edge of the desk, which the footer draws. */
+.scene {
+  display: grid;
+  /* The first 100 units of the drawing are empty. The copy may use them. */
+  grid-template-columns: minmax(0, 1fr) calc(420 * var(--u));
+  align-items: center;
+  margin-top: clamp(40px, 8svh, 88px);
+  padding: 0 var(--desk-gutter) 0 var(--gutter);
+}
+
+.copy { padding-bottom: calc(40 * var(--u)); }
+/* Larger than other titles, to hold its own next to AB-1. */
+@media (min-width: 901px) { .scene .copy h2 { font-size: clamp(36px, min(4.4vw, 7.6svh), 60px); } }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 3.4svh, 34px); }
+
+.engineer {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  width: calc(520 * var(--u));
+  height: var(--scene-h);
+  margin-bottom: calc(-1 * var(--desk-edge));
+  pointer-events: none;
+}
+.onDesk { position: absolute; inset: 0; }
+
+.speech {
+  position: absolute;
+  bottom: calc(470 * var(--u));
+  left: calc(316 * var(--u));
+  width: max-content;
+  max-width: calc(330 * var(--u));
+  margin: 0;
+  transform: translateX(-50%);
+  font: 400 clamp(14px, calc(15 * var(--u)), 24px)/1.4 var(--font-machine);
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .scene { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 88px; padding-inline: var(--gutter); }
+  .copy { padding: 0; }
+  .engineer { justify-self: center; }
+  /* Next to the head, as on the homepage: above it, the line would touch the buttons. */
+  .speech {
+    right: calc(311 * var(--u));
+    bottom: calc(362 * var(--u));
+    left: auto;
+    max-width: calc(50vw - 37 * var(--u) - var(--gutter) - 14px);
+    transform: none;
+    font-size: clamp(14px, calc(22 * var(--u)), 18px);
+    text-align: right;
+  }
+}

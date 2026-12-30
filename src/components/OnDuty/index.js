@@ -1,16 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
-import AB1, { DeskItems } from './AB1';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
+import AB1, { DeskItems } from '../AB1';
+import useGaze from '../AB1/useGaze';
+import ExternalArrow from '../Site/ExternalArrow';
+import Header from '../Site/Header';
+import actions from '../Site/actions.module.css';
+import { DEMO_URL, START_PATH } from '../Site/links';
+import useReducedMotion from '../Site/useReducedMotion';
 import Board from './Board';
 import Drawers from './Drawers';
-import ExternalArrow from './ExternalArrow';
-import Header from './Header';
 import { boards } from './boards';
-import {
-  DEMO_URL, DESCRIPTION, FREE_NOTE, HEADLINE, RECOVERY_LINE, SIGNATURE_LINE, SMALL_TALK, START_PATH, TOPICS,
-} from './content';
-import useGaze from './useGaze';
-import useReducedMotion from './useReducedMotion';
+import { DESCRIPTION, FREE_NOTE, HEADLINE, RECOVERY_LINE, SIGNATURE_LINE, SMALL_TALK, TOPICS } from './content';
 import useService from './useService';
 import styles from './styles.module.css';
 
@@ -22,6 +23,12 @@ const NARROW_SCREEN = '(max-width: 900px)';
 const CALM = { count: 0, mood: 'calm' };
 
 const drawerId = (topic) => `drawer-${topic}`;
+
+function statusText({ count, mood }) {
+  if (mood === 'alert') return 'Incident in progress. AB-1 is on it.';
+  if (count === 0) return undefined;
+  return `${count} incident${count === 1 ? '' : 's'} handled. 0 needed you.`;
+}
 
 // What AB-1 is saying. Small talk fades; a line about the open board stays.
 function useSpeech() {
@@ -91,6 +98,10 @@ function useWelcomeBack(say) {
 }
 
 export default function OnDuty() {
+  // The footer of the other pages links to the boards.
+  const { collectAnchor } = useBrokenLinks();
+  TOPICS.forEach(({ hash }) => collectAnchor(hash));
+
   const isMotionReduced = useReducedMotion();
   const { requested, shown, isAway, request, present } = useService(isMotionReduced);
   const [incident, setIncident] = useState(CALM);
@@ -208,8 +219,9 @@ export default function OnDuty() {
       data-menu={isMenuOpen || undefined}
     >
       <Header
-        incident={incident}
-        isBoardOpen={requested !== null}
+        status={statusText(incident)}
+        mood={incident.mood}
+        hasStart={requested !== null || isMenuOpen}
         isMenuOpen={isMenuOpen}
         onMenuChange={setIsMenuOpen}
         onHome={goHome}
@@ -227,8 +239,8 @@ export default function OnDuty() {
             {DESCRIPTION.map((sentence) => <span key={sentence}>{sentence} </span>)}
           </p>
           <div className={styles.actions}>
-            <Link to={START_PATH} className={styles.primaryAction}>Start free</Link>
-            <a href={DEMO_URL} className={styles.secondaryAction} target="_blank" rel="noopener noreferrer">
+            <Link to={START_PATH} className={actions.primary}>Start free</Link>
+            <a href={DEMO_URL} className={actions.secondary} target="_blank" rel="noopener noreferrer">
               Open live demo<ExternalArrow />
             </a>
           </div>

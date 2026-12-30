@@ -1,0 +1,75 @@
+/* The front of AB-1's desk. On the homepage a drawer is a button that opens a board,
+   on the other pages a link to it. */
+.drawers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  height: 100%;
+  padding: 10px var(--gutter) 22px;
+}
+
+/* The button is the hole in the desk; the face slides out of it. */
+.drawer {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: var(--drawer-inside);
+  cursor: pointer;
+}
+.drawer:hover { text-decoration: none; }
+
+.drawerFace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5svh, 14px);
+  height: 100%;
+  padding: 0 12px;
+  background: var(--drawer);
+  box-shadow: inset 0 0 0 1px var(--drawer-line);
+  color: var(--drawer-ink);
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 160ms;
+}
+/* Not on touch screens, where hover would stick to the last drawer tapped. */
+@media (hover: hover) {
+  .drawer:hover .drawerFace { background: var(--drawer-hover); transform: translateY(5px); }
+  .drawer:hover .drawerPull { background: var(--accent); }
+}
+.drawer[aria-expanded='true'] .drawerFace { background: var(--drawer-hover); transform: translateY(13px); }
+
+.drawerLabel {
+  font: 500 clamp(16px, 1.45vw, 22px)/1.25 var(--font-human);
+  letter-spacing: -0.01em;
+}
+
+.drawerPull {
+  order: -1;
+  width: 64px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--drawer-pull);
+  box-shadow: 0 1px 0 var(--drawer-line);
+  transition: background-color 160ms;
+}
+.drawer[aria-expanded='true'] .drawerPull { background: var(--accent); }
+
+:global(html:has(.landingPage)) .drawer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .drawers { gap: 6px; padding: 8px max(calc(var(--gutter) - 8px), 12px) 16px; }
+  .drawerFace { gap: 10px; padding: 12px 4px; }
+  .drawerLabel { font-size: clamp(13px, 2.2vw, 17px); text-align: center; text-wrap: balance; }
+  .drawerPull { width: 32px; height: 5px; }
+}
+
+/* Two lines in every drawer, not just in those with a longer label, so that the pulls
+   stay level. */
+@media (max-width: 440px) { .drawerLabel { max-width: 5.5em; } }
+
+/* ─── High contrast: fills are gone, so edges have to do the work ──── */
+@media (forced-colors: active) {
+  .drawerFace { border: 1px solid ButtonText; }
+  .drawerPull { background: ButtonText; }
+  .drawer[aria-expanded='true'] .drawerPull { background: Highlight; }
+}

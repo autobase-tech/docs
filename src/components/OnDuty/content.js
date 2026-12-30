@@ -1,8 +1,5 @@
 import { AUTOBASE_PLANS } from '@site/src/autobasePlans.mjs';
 
-export const DEMO_URL = 'https://demo.autobase.tech';
-export const START_PATH = '/docs#getting-started';
-
 // `second` is spoken by AB-1, in the accent color.
 export const HEADLINE = { first: 'Don’t hire another\u00a0DBA.', second: 'Install one.' };
 

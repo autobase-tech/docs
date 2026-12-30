@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Link from '@docusaurus/Link';
 import { compareManagedBills, estimatePlan, MONTHS_PER_YEAR } from '@site/src/components/PostgresCostCalculator/costModel.mjs';
 import { INFRASTRUCTURE_COSTS } from '@site/src/infrastructureCosts.mjs';
-import Choice from '../Choice';
+import Choice from '../../Site/Choice';
 import shared from './shared.module.css';
 import styles from './Savings.module.css';
 
