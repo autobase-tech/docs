@@ -12,7 +12,8 @@ export const STEPS = [
 export const NODES = ['node-1', 'node-2', 'node-3'];
 
 // `order` lists the primary, the replica that takes over next and the other
-// replica. `step` is an index in STEPS, or null while nothing is wrong.
+// replica. `step` is an index in STEPS, or null while nothing is wrong. `failovers`
+// counts the ones since the board was opened.
 export const HEALTHY_CLUSTER = { order: NODES, step: null, failovers: 0 };
 
 function recover({ order: [failed, winner, other], failovers }) {
@@ -23,9 +24,9 @@ export function nextState(state, action) {
   const isFailingOver = state.step !== null;
 
   if (action === 'fail') return isFailingOver ? state : { ...state, step: 0 };
+  if (action === 'settle') return { ...(isFailingOver ? recover(state) : state), failovers: 0 };
   if (!isFailingOver) return state;
-  if (action === 'advance' && state.step < STEPS.length - 1) return { ...state, step: state.step + 1 };
-  return recover(state);
+  return state.step < STEPS.length - 1 ? { ...state, step: state.step + 1 } : recover(state);
 }
 
 // Who does what right now: the role of every node, where the application is

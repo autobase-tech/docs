@@ -35,13 +35,13 @@ export default function WhyTrustUs({ isRequested }) {
 
   return (
     <>
-      <p className={shared.lead}>Don’t take our word for it. Ask around.</p>
-
       <h3 className={styles.heading}>Trusted by teams running Autobase in production</h3>
       <ul className={styles.logos}>
-        {[...pinnedLogos, ...trustedLogos].map(({ name, img, darkImg, square, scale }) => (
+        {[...pinnedLogos, ...trustedLogos].map(({ name, img, darkImg, href, square, scale }) => (
           <li key={name} data-square={square || undefined} style={scale && { '--logo-scale': scale }}>
-            <ThemedImage alt={name} sources={{ light: img, dark: darkImg ?? img }} loading={isWanted ? 'eager' : 'lazy'} decoding="async" />
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              <ThemedImage alt={name} sources={{ light: img, dark: darkImg ?? img }} loading={isWanted ? 'eager' : 'lazy'} decoding="async" />
+            </a>
           </li>
         ))}
       </ul>
@@ -63,6 +63,15 @@ export default function WhyTrustUs({ isRequested }) {
         <Reference kind="From a user" href="https://docs.codefloe.com/infrastructure/database/" link="Read their story">
           CodeFloe chose self-hosted Postgres with Autobase over a managed service to keep costs under control.
         </Reference>
+        <li>
+          <span className={styles.kind}>In their words</span>
+          <p>
+            “At edclub, we’ve been thrilled with the Autobase project. Vitaliy’s dedication to delivering a robust,
+            scalable solution has been instrumental to our infrastructure, and we’re proud to support the continued
+            development of this valuable open-source initiative.”{' '}
+            <span className={styles.author}>Ramtin Kiany, edclub</span>
+          </p>
+        </li>
       </ul>
     </>
   );

@@ -1,28 +1,21 @@
 import React from 'react';
-import { disk } from './geometry';
+import { disk, diskShade } from './geometry';
 import styles from './styles.module.css';
 
 // Every model stands on the tray: centred on x = 100, base at y = 324.
 
-function MiniNode({ x, y, isPrimary }) {
-  return (
-    <g>
-      <path className={isPrimary ? styles.shell : styles.metal} d={disk(x, 21, 5.5, y - 44, y - 5)} />
-      <path className={styles.glass} d={disk(x, 21, 5.5, y - 31, y - 19)} />
-      <path className={isPrimary ? styles.shellShade : styles.metalDark} d={`M${x + 11} ${y - 44}v44a21 5.5 0 0 0 10-5v-39z`} opacity="0.55" />
-      <ellipse className={isPrimary ? styles.shellTop : styles.metalLight} cx={x} cy={y - 44} rx="21" ry="5.5" />
-      <path className={styles.iris} d={`M${x - 10} ${y - 22}h5v5h-5zM${x + 4} ${y - 22}h5v5h-5z`} />
-    </g>
-  );
-}
+// A single node: the board next to it already shows the whole cluster.
+// Grey like a replica there, because orange stands for the primary.
+const NODE = [100, 38, 8];
 
-function Cluster() {
+function DatabaseNode() {
   return (
-    <g>
-      <path className={styles.modelLink} d="M100 276v-38H52v36M100 238h48v36" />
-      <MiniNode x={52} y={318} />
-      <MiniNode x={148} y={318} />
-      <MiniNode x={100} y={325} isPrimary />
+    <g className={styles.node}>
+      <path className={styles.nodeShell} d={disk(...NODE, 239, 316)} />
+      <path className={styles.nodeShade} d={diskShade(...NODE, 239, 316)} />
+      <path className={styles.glass} d={disk(...NODE, 262, 289)} />
+      <ellipse className={styles.nodeTop} cx="100" cy="239" rx="38" ry="8" />
+      <path className={styles.iris} d="M81 277h11v11H81zM108 277h11v11h-11z" />
     </g>
   );
 }
@@ -87,7 +80,7 @@ function References() {
 }
 
 const items = {
-  how: Cluster,
+  how: DatabaseNode,
   savings: Calculator,
   where: Globe,
   trust: References,

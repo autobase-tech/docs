@@ -7,8 +7,6 @@ export const START_PATH = '/docs#getting-started';
 export const HEADLINES = {
   nothing: { first: 'Nothing happened.', second: 'You’re welcome.' },
   dba: { first: 'Don’t hire another DBA.', second: 'Install one.' },
-  scale: { first: 'Scale your database.', second: 'Not your team.' },
-  rules: { first: 'Your data.', second: 'Your rules.' },
 };
 export const DEFAULT_HEADLINE = 'nothing';
 
@@ -20,12 +18,12 @@ export const FREE_NOTE = `Free for your first ${NUMBER_WORDS[freeClusters] ?? fr
 
 // The drawers, in order. `line` is what AB-1 says when it hands the answer over,
 // `title` is the heading of the board when it differs from the drawer: plain text
-// or a pair like the headlines above.
+// or a pair of sentences, the second one in the accent color.
 export const TOPICS = [
-  { id: 'how', hash: 'how-it-works', label: 'How it works', line: 'One cluster. Break it if you like.' },
-  { id: 'savings', hash: 'savings', label: 'Show savings', title: 'Savings', line: 'I kept the receipts.' },
-  { id: 'where', hash: 'where-it-runs', label: 'Where it runs', title: HEADLINES.rules, line: 'Wherever you say.' },
-  { id: 'trust', hash: 'why-trust-us', label: 'Why trust us?', line: 'My references.' },
+  { id: 'how', hash: 'how-it-works', label: 'How it works', title: { first: 'It breaks.', second: 'I fix it.' }, line: 'One cluster. Break it if you like.' },
+  { id: 'where', hash: 'where-it-runs', label: 'Where it runs', title: { first: 'Your data.', second: 'Your rules.' }, line: 'Wherever you say.' },
+  { id: 'savings', hash: 'savings', label: 'Show savings', title: { first: 'Same Postgres.', second: 'Smaller bill.' }, line: 'I kept the receipts.' },
+  { id: 'trust', hash: 'why-trust-us', label: 'Why trust us?', title: { first: 'Don’t trust us.', second: 'Check.' }, line: 'My references.' },
 ];
 
 // Said in turn when the visitor taps AB-1.

@@ -46,23 +46,32 @@
 .lensGlint { fill: none; stroke: #ffffff; stroke-opacity: 0.5; stroke-width: 2; stroke-linecap: round; }
 .alarm { fill: var(--iris); opacity: 0; transform-origin: 316px 96px; }
 
-.decal,
-.badgeText,
-.mugText {
+.decal {
   font-family: 'Quantico', sans-serif;
+  font-size: 17px;
   font-weight: 700;
+  letter-spacing: 0.04em;
   fill: var(--metal-dark);
 }
 
-.decal { font-size: 17px; letter-spacing: 0.04em; }
-.badgeText { font-size: 14px; text-anchor: middle; }
-.mugText { font-size: 13px; text-anchor: middle; }
+.badgeText {
+  font-family: 'Quantico', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--metal-dark);
+}
 
 /* ─── Tray and models ─────────────────────────────────────────────── */
 .trayTop { fill: #e3e7eb; }
 .trayWell { fill: #cfd5db; }
 .trayRim { fill: #9aa4ae; }
-.modelLink { fill: none; stroke: #7c8793; stroke-width: 2.5; }
+/* The greys of a replica in boards/Machine.module.css. */
+.node { --node: #3a444e; --node-top: #55606c; --node-shade: #262d34; }
+:global(html[data-theme='dark']) .node { --node: #5b6773; --node-top: #84909c; --node-shade: #434d57; }
+.nodeShell { fill: var(--node); }
+.nodeTop { fill: var(--node-top); }
+.nodeShade { fill: var(--node-shade); }
 .paperInk { fill: none; stroke: #9aa4ae; stroke-width: 2.5; }
 .digits { fill: none; stroke: var(--iris); stroke-width: 1.8; stroke-linecap: square; }
 .key { fill: var(--metal-light); }

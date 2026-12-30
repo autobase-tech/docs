@@ -5,7 +5,10 @@ import Machine from './Machine';
 import shared from './shared.module.css';
 import styles from './WhereItRuns.module.css';
 
-const OWN_SERVERS = {
+const OWN_MACHINES = {
+  name: 'Your own machines',
+  place: 'Your own infrastructure',
+  machines: 'Bare metal or VMs',
   entry: 'HAProxy or a virtual IP',
   backups: 'Your S3 storage or a backup server',
   guide: '/docs/deployment/your-own-machines',
@@ -59,21 +62,19 @@ const DESTINATIONS = [
     backups: 'Spaces Object Storage',
     guide: '/docs/deployment/digitalocean',
   },
-  { ...OWN_SERVERS, name: 'Virtual machines', place: 'Your own network', machines: 'Linux virtual machines' },
-  { ...OWN_SERVERS, name: 'Bare metal', place: 'Your own data center', machines: 'Physical Linux servers' },
+  OWN_MACHINES,
 ];
 
-const ownIcons = {
-  'Virtual machines': 'M3 3h13v13H3zM8 19v2h13V8h-2',
-  'Bare metal': 'M3 4h18v7H3zM3 13h18v7H3zM7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6',
-};
-
-function Icon({ destination: { name, icon, nightIcon = icon } }) {
+function Icon({ destination: { icon, nightIcon = icon } }) {
   if (icon) {
     const sources = { light: `/img/icons/${icon}.svg`, dark: `/img/icons/${nightIcon}.svg` };
     return <ThemedImage sources={sources} alt="" width={24} height={24} />;
   }
-  return <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true" focusable="false"><path d={ownIcons[name]} /></svg>;
+  return (
+    <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true" focusable="false">
+      <path d="M3 4h18v7H3zM3 13h18v7H3zM7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6" />
+    </svg>
+  );
 }
 
 export default function WhereItRuns() {
@@ -125,8 +126,8 @@ export default function WhereItRuns() {
       </div>
 
       <p className={shared.note}>
-        The Autobase Console that runs all this is hosted by you too, with Docker Compose.{' '}
-        <Link to={guide}>Deploy on {guide === OWN_SERVERS.guide ? 'your own machines' : name}</Link>
+        The Autobase Console that runs all this is hosted by you too.{' '}
+        <Link to={guide}>Deploy on {name === OWN_MACHINES.name ? 'your own machines' : name}</Link>
       </p>
     </>
   );

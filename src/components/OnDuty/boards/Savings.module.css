@@ -15,16 +15,12 @@
 :global(html[data-theme='dark']) .receipt { --managed: #6f7a86; }
 .receipt dl { margin: 0; }
 .caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
   margin: 0;
   padding-bottom: 6px;
   color: var(--ink-soft);
   font: 400 13px/1.4 var(--font-machine);
-  text-wrap: pretty;
+  text-align: right;
 }
-.caption span:last-child { flex: none; }
 
 .line {
   display: grid;
@@ -67,7 +63,6 @@
 .line[data-line='difference'] .amount { font-weight: 700; }
 
 @media (max-width: 600px) {
-  .caption { align-items: flex-end; }
   .line {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px 12px;

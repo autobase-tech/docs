@@ -114,10 +114,8 @@ function Badge() {
       <rect className={styles.metalLight} x="309" y="372" width="14" height="9" rx="2" />
       <path className={styles.paper} d="M289 392h54v50a4 4 0 0 1-4 4h-46a4 4 0 0 1-4-4z" />
       <path className={styles.shell} d="M289 384a4 4 0 0 1 4-4h46a4 4 0 0 1 4 4v9h-54z" />
-      <path className={styles.metalDark} d={disk(AXIS_X, 11, 3, 403, 419)} />
-      <ellipse className={styles.metalLight} cx={AXIS_X} cy="403" rx="11" ry="3" />
-      <path className={styles.iris} d="M309.5 412h4v3h-4zM318.5 412h4v3h-4z" />
-      <text className={styles.badgeText} x={AXIS_X} y="439">AB-1</text>
+      <image href="/img/navbar/logo-icon.svg" x="301" y="399" width="30" height="26.2" />
+      <text className={styles.badgeText} x={AXIS_X} y="439">Autobase</text>
     </g>
   );
 }
@@ -248,13 +246,12 @@ export function DeskItems({ isLaptopOpen }) {
       aria-hidden="true"
       focusable="false"
     >
-      <g>
+      <g transform="translate(22 0)">
         <path className={styles.shadow} d="M107 507h52l7 6h-66z" />
         <path className={styles.steam} d="M126 446c-6-8 6-12 0-22M140 444c-6-8 6-12 0-24" />
         <path className={styles.mugHandle} d="M114 470h-6a9 9 0 0 0-9 9v3a9 9 0 0 0 9 9h6" />
         <path className={styles.mug} d="M110 458h46v44a8 8 0 0 1-8 8h-30a8 8 0 0 1-8-8z" />
         <path className={styles.mugShade} d="M145 458h11v44a8 8 0 0 1-8 8h-5z" />
-        <text className={styles.mugText} x="128" y="490">YOU</text>
       </g>
       <g>
         <path className={styles.shadow} d="M192 508h248l10 7H182z" />

@@ -31,6 +31,7 @@ export default function HowItWorks({ isOpen, incidents }) {
   const { step, order, failovers } = state;
   const { nodes, appTarget, summary } = describeCluster(state);
   const isFailingOver = step !== null;
+  const isQuiet = !isFailingOver && failovers === 0;
   const newPrimary = NODES.find((name) => nodes[name].role === 'primary');
   const replicas = NODES.filter((name) => nodes[name].role === 'replica');
   const streaming = replicas.flatMap((name) => [name, nodes[name].source]);
@@ -44,11 +45,13 @@ export default function HowItWorks({ isOpen, incidents }) {
     return () => window.clearTimeout(timer);
   }, [isOpen, step, incidents]);
 
-  // If the board closes halfway, AB-1 finishes the job without an audience.
+  // If the board closes halfway, AB-1 finishes the job without an audience. The board
+  // itself catches up when it opens again, so nothing jumps while it sinks.
   useEffect(() => {
-    if (isOpen) return;
-    dispatch('settle');
-    incidents.onReset();
+    if (isOpen) dispatch('settle');
+  }, [isOpen]);
+  useEffect(() => {
+    if (!isOpen) incidents.onReset();
   }, [isOpen, incidents]);
 
   const pullThePlug = () => {
@@ -60,7 +63,7 @@ export default function HowItWorks({ isOpen, incidents }) {
   return (
     <>
       <p className={shared.lead}>
-        One primary, two replicas. If the primary dies, a replica takes over and your app reconnects.
+        If the primary dies, a replica takes over and your app reconnects.
       </p>
 
       <div className={styles.cluster}>
@@ -126,7 +129,7 @@ export default function HowItWorks({ isOpen, incidents }) {
         </p>
       </div>
 
-      <ol className={styles.steps} aria-label="What happens in a failover">
+      <ol className={styles.steps} data-quiet={isQuiet || undefined} aria-label="What happens in a failover">
         {STEPS.map(({ id, label, ms }, index) => (
           <li
             key={id}

@@ -56,5 +56,13 @@ test('settling finishes a failover at once and leaves a healthy cluster alone', 
   const settled = nextState(nextState(HEALTHY_CLUSTER, 'fail'), 'settle');
   assert.deepEqual(roles(settled), ['replica', 'primary', 'replica']);
   assert.equal(settled.step, null);
-  assert.equal(nextState(HEALTHY_CLUSTER, 'settle'), HEALTHY_CLUSTER);
+  assert.deepEqual(nextState(HEALTHY_CLUSTER, 'settle'), HEALTHY_CLUSTER);
+});
+
+test('settling after a recovery keeps the new primary and goes back to quiet', () => {
+  const recovered = runFailover(HEALTHY_CLUSTER).at(-1);
+  const settled = nextState(recovered, 'settle');
+  assert.deepEqual(settled.order, recovered.order);
+  assert.equal(settled.failovers, 0);
+  assert.match(describeCluster(settled).summary, /^All quiet\. Every change on node-2 /);
 });

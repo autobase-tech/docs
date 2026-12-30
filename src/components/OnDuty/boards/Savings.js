@@ -13,19 +13,16 @@ const PROVIDERS = {
     label: 'AWS',
     service: 'Amazon RDS for PostgreSQL',
     machines: 'Your EC2 instances and disks',
-    assumptions: 'On-Demand in us-east-1, 730 hours a month. RDS Multi-AZ with two readable standbys against three EC2 nodes.',
   },
   GCP: {
     label: 'Google Cloud',
     service: 'Cloud SQL for PostgreSQL',
     machines: 'Your VM instances and disks',
-    assumptions: 'On-demand in us-central1, 730 hours a month. Cloud SQL bills four nodes because its standby serves failover only. Autobase runs on three.',
   },
   Azure: {
     label: 'Azure',
     service: 'Azure Database for PostgreSQL',
     machines: 'Your virtual machines and disks',
-    assumptions: 'Pay-as-you-go in East US, 730 hours a month. Same VM type on both sides, Premium SSD for the managed service and Standard SSD for Autobase.',
   },
 };
 const providerOptions = Object.entries(PROVIDERS).map(([value, { label }]) => ({ value, label }));
@@ -44,7 +41,7 @@ export default function Savings() {
   const [provider, setProvider] = useState('AWS');
   const [size, setSize] = useState('small');
 
-  const { service, machines, assumptions } = PROVIDERS[provider];
+  const { service, machines } = PROVIDERS[provider];
   const example = INFRASTRUCTURE_COSTS[size].providers.find(({ name }) => name === provider);
   const plan = estimatePlan(1);
   const { autobaseBill, monthlySavings, savingsShare } = compareManagedBills({
@@ -85,10 +82,7 @@ export default function Savings() {
       </p>
 
       <div className={styles.receipt}>
-        <p className={styles.caption}>
-          <span>One primary and two replicas, each with {keepUnits(example.label)}</span>
-          <span>per month</span>
-        </p>
+        <p className={styles.caption}>per month</p>
         <dl>
           {lines.map(({ id, label, from, amount }) => (
             <div key={id} className={styles.line} data-line={id}>
@@ -103,7 +97,8 @@ export default function Savings() {
       </div>
 
       <p className={shared.note}>
-        {assumptions} Compute and storage only: backup and network charges are excluded.{' '}
+        One primary and two replicas, each with {keepUnits(example.label)}. Compute and storage only.
+        <br />
         <Link to="/pricing#infrastructure-heading">Open the full calculator</Link>
       </p>
     </>

@@ -34,8 +34,9 @@
   --scene-h: min(100svh - var(--bar) - var(--header-h) - var(--drawers-h) - 8px, 43vw, 960px);
   --u: calc(var(--scene-h) / 532);
 
-  /* With a board open the view pans until AB-1 stands near the right edge. */
-  --pan: calc(min(var(--gutter), 160px) + 56 * var(--u) - 8px);
+  /* With a board open AB-1 stands this far to the right, next to its laptop. The
+     limit keeps the board from covering the mug. */
+  --aside: min(min(var(--gutter), 160px) + 56 * var(--u) - 8px, 112 * var(--u));
 
   position: relative;
   display: grid;
@@ -259,6 +260,15 @@
 .secondaryAction:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
 
 .freeNote { margin: 14px 0 0; color: var(--ink-soft); font-size: 15px; }
+.freeNote a {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+}
+.freeNote a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
 
 /* ─── Scene ───────────────────────────────────────────────────────── */
 .scene {
@@ -269,10 +279,14 @@
   width: calc(520 * var(--u));
   height: var(--scene-h);
   margin-right: var(--gutter);
-  /* The way back starts when AB-1 and the board are nearly out of sight. */
-  transition: transform 640ms cubic-bezier(0.45, 0, 0.1, 1) 180ms;
 }
-.page[data-open] .scene { transform: translateX(var(--pan)); transition-delay: 0s; }
+
+/* The laptop stays where it is. The way back starts when AB-1 and the board are
+   nearly out of sight. */
+.behindDesk,
+.speech { transition: translate 640ms cubic-bezier(0.45, 0, 0.1, 1) 180ms; }
+.page[data-open] .behindDesk,
+.page[data-open] .speech { translate: var(--aside); transition-delay: 0s; }
 
 .behindDesk,
 .onDesk { position: absolute; inset: 0; pointer-events: none; }
@@ -387,7 +401,7 @@
 
 .board {
   position: absolute;
-  right: calc(var(--gutter) - var(--pan) + 522 * var(--u));
+  right: calc(var(--gutter) - var(--aside) + 522 * var(--u));
   bottom: 0;
   left: var(--gutter);
   max-width: 1160px;
@@ -455,7 +469,7 @@
     --drawers-h: clamp(100px, 12svh, 130px);
     --gutter: clamp(20px, 5vw, 48px);
     --scene-h: min(85vw, max(41svh, 260px), 560px);
-    --pan: 0px;
+    --aside: min(50vw - 204 * var(--u) - 8px, 120 * var(--u));
     grid-template-rows: var(--header-h) auto;
     height: auto;
     min-height: 0;

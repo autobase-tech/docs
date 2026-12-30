@@ -205,7 +205,7 @@ export default function OnDuty() {
               Open live demo<ExternalArrow />
             </a>
           </div>
-          <p className={styles.freeNote}>{FREE_NOTE}</p>
+          <p className={styles.freeNote}>{FREE_NOTE} <Link to="/pricing">See plans</Link></p>
         </section>
 
         <div className={styles.scene}>
