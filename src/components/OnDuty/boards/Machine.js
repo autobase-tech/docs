@@ -16,7 +16,7 @@ const MISSING = { slot: 3, server: 2, installed: 1, copying: 1 };
 // `state` is the role of a node in the stories of HowItWorks.
 export default function Machine({ state = 'replica' }) {
   const missing = MISSING[state] ?? 0;
-  const isBusy = state === 'copying' || state === 'loading';
+  const isBusy = ['copying', 'loading', 'saving'].includes(state);
 
   return (
     <svg className={styles.machine} viewBox="0 0 96 88" data-state={state} aria-hidden="true" focusable="false">

@@ -20,6 +20,17 @@ function DatabaseNode() {
   );
 }
 
+// A pile of databases, from the bottom up. AB-1 hands out the top ones first.
+const PILE = [[58, 324], [100, 324], [142, 324], [79, 286], [121, 286], [100, 248]];
+
+function Pile({ left = PILE.length }) {
+  return PILE.map(([x, y], index) => (
+    <g key={`${x} ${y}`} className={styles.item} data-gone={index >= left || undefined}>
+      <g transform={`translate(${x - 50} ${y - 162}) scale(0.5)`}><DatabaseNode /></g>
+    </g>
+  ));
+}
+
 // The dropped table, caught.
 function Table() {
   return (
@@ -116,7 +127,9 @@ const items = {
 };
 
 // Things move between the tray and the board next to it: `isGone` is the end at the board.
-export default function TrayItem({ name, isGone }) {
+// Of the pile, `left` things are still on the tray.
+export default function TrayItem({ name, isGone, left }) {
+  if (name === 'overview') return <Pile left={left} />;
   const Item = items[name];
   return <g className={styles.item} data-gone={isGone || undefined}><Item /></g>;
 }

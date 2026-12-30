@@ -261,6 +261,7 @@ export default function OnDuty() {
               service={shown}
               item={shownSheet?.id}
               isTrayEmpty={cue.isTrayEmpty}
+              itemsLeft={cue.itemsLeft}
               isAway={isAway}
               mood={mood}
             />

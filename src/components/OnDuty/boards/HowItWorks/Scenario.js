@@ -10,7 +10,8 @@ import styles from './Scenario.module.css';
 const keepNames = (text) => text.replace(/node-/g, 'node-\u2060');
 
 // Plays one of the stories: its drawing, one button, what is happening right now and, once
-// there is something to follow, the steps. `Drawing` draws what the story describes.
+// there is something to follow, the steps, if the story names them. `Drawing` draws what the
+// story describes. An action without a type is one that is going on.
 export default function Scenario({ id, story, Drawing, isShown, isOpen, onCue }) {
   const { lead, guide, stepsLabel, steps, initialState, nextState, describe } = story;
   const [state, dispatch] = useReducer(nextState, initialState);
@@ -30,10 +31,10 @@ export default function Scenario({ id, story, Drawing, isShown, isOpen, onCue })
     if (!isShown) dispatch({ type: 'settle' });
   }, [isShown]);
 
-  const { line, mood, status, incidents, isTrayEmpty } = cue;
+  const { line, mood, status, incidents, isTrayEmpty, itemsLeft } = cue;
   useEffect(() => {
-    onCue(id, { line, mood, status, incidents, isTrayEmpty });
-  }, [onCue, id, line, mood, status, incidents, isTrayEmpty]);
+    onCue(id, { line, mood, status, incidents, isTrayEmpty, itemsLeft });
+  }, [onCue, id, line, mood, status, incidents, isTrayEmpty, itemsLeft]);
 
   return (
     <div className={styles.scenario} style={isRunning ? { '--step': `${steps[step].ms}ms` } : undefined}>
@@ -45,7 +46,7 @@ export default function Scenario({ id, story, Drawing, isShown, isOpen, onCue })
         <button
           type="button"
           className={shared.action}
-          aria-disabled={isRunning}
+          aria-disabled={!action.type}
           onClick={() => dispatch({ type: action.type })}
         >
           {action.label}
@@ -56,17 +57,19 @@ export default function Scenario({ id, story, Drawing, isShown, isOpen, onCue })
         </p>
       </div>
 
-      <ol className={styles.steps} data-quiet={(!isRunning && isFresh) || undefined} aria-label={stepsLabel}>
-        {steps.map(({ id: stepId, label }, index) => (
-          <li
-            key={stepId}
-            data-state={(isRunning ? index < step : !isFresh) ? 'done' : undefined}
-            aria-current={index === step ? 'step' : undefined}
-          >
-            {label}
-          </li>
-        ))}
-      </ol>
+      {stepsLabel && (
+        <ol className={styles.steps} data-quiet={(!isRunning && isFresh) || undefined} aria-label={stepsLabel}>
+          {steps.map(({ id: stepId, label }, index) => (
+            <li
+              key={stepId}
+              data-state={(isRunning ? index < step : !isFresh) ? 'done' : undefined}
+              aria-current={index === step ? 'step' : undefined}
+            >
+              {label}
+            </li>
+          ))}
+        </ol>
+      )}
 
       <p className={clsx(shared.note, styles.note)}>
         Illustrative simulation, sped up.{' '}

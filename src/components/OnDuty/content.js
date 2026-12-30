@@ -7,7 +7,7 @@ export const HEADLINE = { first: ['Don’t hire', 'another\u00a0DBA.'], second: 
 const freeClusters = AUTOBASE_PLANS.find((plan) => plan.price === 0).maxClusters;
 const NUMBER_WORDS = { 2: 'two', 3: 'three', 4: 'four', 5: 'five' };
 
-export const DESCRIPTION = ['PostgreSQL on your own infrastructure.', 'Automated. Reliable. Yours.'];
+export const DESCRIPTION = ['Autobase for PostgreSQL', 'Managed experience. Self-hosted freedom.'];
 export const FREE_NOTE = `Free for your first ${NUMBER_WORDS[freeClusters] ?? freeClusters} clusters.`;
 
 // The drawers, in order. A drawer holds one sheet, or several `sheets` with a tab each.
@@ -20,7 +20,8 @@ const DRAWERS = [
     hash: 'how-it-works',
     label: 'How it works',
     sheets: [
-      { id: 'failover', hash: 'how-it-works', formerHash: 'automation', label: 'Failover', title: { first: 'It breaks.', second: 'I fix it.' }, line: 'One cluster. Break it if you like.' },
+      { id: 'overview', hash: 'how-it-works', formerHash: 'automation', label: 'Overview', title: { first: 'Many databases.', second: 'One of me.' }, line: 'I brought a few.' },
+      { id: 'failover', hash: 'failover', label: 'Failover', title: { first: 'It breaks.', second: 'I fix it.' }, line: 'One cluster. Break it if you like.' },
       { id: 'backups', hash: 'backups', label: 'Backups', title: { first: 'You drop it.', second: 'I catch it.' }, line: 'Go on. Everybody does it once.' },
       { id: 'upgrades', hash: 'upgrades', label: 'Upgrades', title: { first: 'You say when.', second: 'I do the rest.' }, line: 'A delivery for three nodes.' },
       { id: 'scaling', hash: 'scaling', label: 'Scaling', title: { first: 'You grow.', second: 'I make room.' }, line: 'I brought a spare.' },

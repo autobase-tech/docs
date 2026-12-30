@@ -54,6 +54,9 @@
   stroke-width: 7px;
 }
 
+/* Without packets there is nothing to move. */
+.lines:not(:has(.packets)) { animation: none; }
+
 @keyframes travel { to { stroke-dashoffset: -24px; } }
 
 @media (max-width: 900px) {

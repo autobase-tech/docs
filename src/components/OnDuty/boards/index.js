@@ -1,4 +1,4 @@
-import { Backups, Failover, Scaling, Upgrades } from './HowItWorks';
+import { Backups, Failover, Overview, Scaling, Upgrades } from './HowItWorks';
 import Savings from './Savings';
 import WhereItRuns from './WhereItRuns';
 import WhyTrustUs from './WhyTrustUs';
@@ -7,6 +7,7 @@ import WhyTrustUs from './WhyTrustUs';
 // open), `isShown` (it can be seen), `isOpen` (it can be used: AB-1 is not taking it away)
 // and `onCue`, which tells AB-1 what to say and do.
 export const contents = {
+  overview: Overview,
   failover: Failover,
   backups: Backups,
   upgrades: Upgrades,

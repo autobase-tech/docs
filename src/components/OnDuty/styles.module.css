@@ -318,12 +318,17 @@
     max-height: none;
     animation: boardAppear 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .sheet { padding: 24px var(--gutter) 36px; border: 0; }
+  .sheet { flex: 1; align-content: start; padding: 24px var(--gutter) 36px; border: 0; }
+
+  /* The page scrolls, so a sheet may be as high as it needs to be. A folder fills at least
+     the screen: then the row of tabs stays put when a shorter sheet comes on top. */
+  .board:has(.tabs) { min-height: 100lvh; }
+  .panel[hidden] { display: none; }
 
   /* A folder that fills the screen has no room for tabs next to it: they are a row on the
      sheet. */
-  .tabs { gap: min(14px, 3.5vw); margin: 0; padding: 12px var(--gutter) 0; background: var(--sheet); }
-  .tabs button { flex: 1 0 auto; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; font-size: min(15px, 4.2vw); text-align: left; }
+  .tabs { gap: min(14px, 2.7vw); margin: 0; padding: 12px var(--gutter) 0; background: var(--sheet); }
+  .tabs button { flex: 1 0 auto; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; font-size: min(15px, 3.5vw); text-align: left; }
   .tabs button:focus-visible { outline-offset: 2px; }
   .tabs [aria-selected='true'] { border-bottom-color: var(--line-strong); }
   .tabs [aria-selected='true']::before { inset: auto 0 -2px; }
@@ -352,7 +357,7 @@
   .board[hidden] { display: block; position: static; max-width: none; max-height: none; animation: none; }
   .sheet { display: block; padding: 0; border: 0; }
   .panel,
-  .panel[hidden] { visibility: visible; padding: 48px var(--gutter); border-top: 1px solid var(--line); }
+  .panel[hidden] { display: flex; visibility: visible; padding: 48px var(--gutter); border-top: 1px solid var(--line); }
   .tabs,
   .boardClose { display: none; }
 }
