@@ -3,13 +3,14 @@
 .stage { margin-top: clamp(14px, 2.6svh, 28px); }
 
 /* ─── The tabs ────────────────────────────────────────────────────── */
-/* One row. Where it does not fit, it scrolls, up to the edges of the screen. */
+/* One row. Where it does not fit, it scrolls, up to the edges of the screen. The padding above
+   and below is the room for the focus ring, which would be cut off otherwise. */
 .tabs {
   position: relative;
   display: flex;
   gap: 22px;
-  margin: 0 calc(-1 * var(--gutter)) 16px;
-  padding: 0 var(--gutter) 3px;
+  margin: -6px calc(-1 * var(--gutter)) 13px;
+  padding: 6px var(--gutter);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -46,7 +47,6 @@
   transform-origin: 0 0;
   transition: transform 260ms linear;
 }
-.tabs button:focus-visible { outline-offset: -3px; }
 
 /* ─── The browser window ──────────────────────────────────────────── */
 .window { overflow: hidden; border: 1px solid var(--line); border-radius: 10px 10px 0 0; background: var(--sheet); }

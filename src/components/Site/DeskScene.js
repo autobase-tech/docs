@@ -20,7 +20,7 @@ export default function DeskScene({ id, title, line, children }) {
       </div>
       <div className={styles.engineer}>
         <p className={styles.speech}>{line}</p>
-        <AB1 svgRef={robotRef} item={null} isAway={false} mood="calm" />
+        <AB1 svgRef={robotRef} service={null} isAway={false} mood="calm" />
         <div className={styles.onDesk}><DeskItems isLaptopOpen /></div>
       </div>
     </section>

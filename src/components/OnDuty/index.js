@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import AB1, { DeskItems } from '../AB1';
@@ -8,10 +8,10 @@ import Header from '../Site/Header';
 import actions from '../Site/actions.module.css';
 import { DEMO_URL, START_PATH } from '../Site/links';
 import useReducedMotion from '../Site/useReducedMotion';
-import Board from './Board';
+import Board, { getEntryId } from './Board';
 import Drawers from './Drawers';
-import { boards } from './boards';
-import { DESCRIPTION, FREE_NOTE, HEADLINE, RECOVERY_LINE, SIGNATURE_LINE, SMALL_TALK, TOPICS } from './content';
+import { DESCRIPTION, FREE_NOTE, HEADLINE, SMALL_TALK, TOPICS } from './content';
+import { SIGNATURE_LINE } from './lines.mjs';
 import useService from './useService';
 import styles from './styles.module.css';
 
@@ -20,11 +20,11 @@ const LINE_MS = 7000;
 const NIGHT_ENDS_AT = 6;
 // Below this width the page scrolls. Keep in step with styles.module.css.
 const NARROW_SCREEN = '(max-width: 900px)';
-const CALM = { count: 0, mood: 'calm' };
 
 const drawerId = (topic) => `drawer-${topic}`;
+const HASHES = [...new Set(TOPICS.flatMap(({ hash, sheets }) => [hash, ...sheets.map((sheet) => sheet.hash)]))];
 
-function statusText({ count, mood }) {
+function statusText(count, mood) {
   if (mood === 'alert') return 'Incident in progress. AB-1 is on it.';
   if (count === 0) return undefined;
   return `${count} incident${count === 1 ? '' : 's'} handled. 0 needed you.`;
@@ -98,23 +98,36 @@ function useWelcomeBack(say) {
 }
 
 export default function OnDuty() {
-  // The footer of the other pages links to the boards.
+  // Other pages link to the boards.
   const { collectAnchor } = useBrokenLinks();
-  TOPICS.forEach(({ hash }) => collectAnchor(hash));
+  HASHES.forEach(collectAnchor);
 
   const isMotionReduced = useReducedMotion();
   const { requested, shown, isAway, request, present } = useService(isMotionReduced);
-  const [incident, setIncident] = useState(CALM);
+  const [turnedTo, setTurnedTo] = useState(null);
+  const [cues, setCues] = useState({});
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [line, say] = useSpeech();
   const { robotRef, lookAt, lookAtElement, lookAway } = useGaze();
   useWelcomeBack(say);
   const smallTalkRef = useRef(0);
   const reportedIncidentsRef = useRef(0);
-  const boardTitleRefs = useRef({});
   const shouldFocusBoard = useRef(false);
+  const entryIdRef = useRef(null);
   const isMotionReducedRef = useRef(isMotionReduced);
   isMotionReducedRef.current = isMotionReduced;
+
+  // The sheet on top of every drawer: the one behind the tab the visitor turned to, or the first.
+  const sheetOf = ({ sheets }) => sheets.find(({ id }) => id === turnedTo) ?? sheets[0];
+  const shownTopic = TOPICS.find(({ id }) => id === shown);
+  const shownSheet = shownTopic && sheetOf(shownTopic);
+  entryIdRef.current = shownTopic && getEntryId(shownTopic, shownSheet.id);
+
+  // What the sheet asks of AB-1. While AB-1 is below the desk, nobody sees an incident.
+  const cue = cues[shownSheet?.id] ?? {};
+  const mood = (!isAway && cue.mood) || 'calm';
+  const incidentCount = Object.values(cues).reduce((sum, { incidents = 0 }) => sum + incidents, 0);
+  const takeCue = useCallback((sheet, next) => setCues((all) => ({ ...all, [sheet]: next })), []);
 
   const open = useCallback((topic) => {
     shouldFocusBoard.current = true;
@@ -124,10 +137,10 @@ export default function OnDuty() {
 
   const putAway = useCallback(() => {
     request(null);
-    say(incident.count > reportedIncidentsRef.current ? SIGNATURE_LINE : null, { isBrief: true });
-    reportedIncidentsRef.current = incident.count;
+    say(incidentCount > reportedIncidentsRef.current ? SIGNATURE_LINE : null, { isBrief: true });
+    reportedIncidentsRef.current = incidentCount;
     scrollIfNarrow(0, isMotionReducedRef.current);
-  }, [incident.count, request, say]);
+  }, [incidentCount, request, say]);
 
   const close = useCallback(() => {
     if (requested === null) return;
@@ -141,14 +154,16 @@ export default function OnDuty() {
     if (requested !== null) putAway();
   };
 
-  // Links such as /#savings open the matching drawer. Without the hash the
+  // Links such as /#savings or /#backups open the matching drawer. Without the hash the
   // desk is clear again.
   useEffect(() => {
     const openFromHash = () => {
       const hash = window.location.hash.slice(1);
-      const topic = TOPICS.find((entry) => entry.hash === hash || (hash && entry.formerHash === hash));
+      const isWanted = (sheet) => sheet.hash === hash || (hash && sheet.formerHash === hash);
+      const topic = TOPICS.find(({ sheets }) => sheets.some(isWanted));
       if (!topic && hash) return;
-      if (!topic) say(null);
+      if (topic) setTurnedTo(topic.sheets.find(isWanted).id);
+      else say(null);
       present(topic?.id ?? null);
     };
 
@@ -158,28 +173,32 @@ export default function OnDuty() {
   }, [present, say]);
 
   // Keep the address in step without adding history entries.
+  const requestedTopic = TOPICS.find(({ id }) => id === requested);
+  const requestedHash = requestedTopic && sheetOf(requestedTopic).hash;
   useEffect(() => {
-    const topic = TOPICS.find(({ id }) => id === requested);
-    const known = TOPICS.some(({ hash }) => `#${hash}` === window.location.hash);
-    if (!topic && !known) return;
-    const { pathname, search } = window.location;
-    window.history.replaceState(window.history.state, '', `${pathname}${search}${topic ? `#${topic.hash}` : ''}`);
-  }, [requested]);
+    const { pathname, search, hash } = window.location;
+    if (!requestedHash && !HASHES.includes(hash.slice(1))) return;
+    window.history.replaceState(window.history.state, '', `${pathname}${search}${requestedHash ? `#${requestedHash}` : ''}`);
+  }, [requestedHash]);
+
+  const boardLine = shownSheet ? cue.line ?? shownSheet.line : null;
+  useEffect(() => {
+    if (boardLine !== null && !isAway) say(boardLine);
+  }, [boardLine, isAway, say]);
 
   useEffect(() => {
     lookAway();
     if (shown === null) return;
 
-    say(TOPICS.find(({ id }) => id === shown).line);
     // AB-1 at the top of the screen, the board right below the desk. The first
     // tenth of the drawing is empty.
     const drawing = robotRef.current.getBoundingClientRect();
     scrollIfNarrow(window.scrollY + drawing.top + drawing.height / 10, isMotionReducedRef.current);
     if (shouldFocusBoard.current) {
       shouldFocusBoard.current = false;
-      boardTitleRefs.current[shown]?.focus({ preventScroll: true });
+      document.getElementById(entryIdRef.current)?.focus({ preventScroll: true });
     }
-  }, [shown, lookAway, robotRef, say]);
+  }, [shown, lookAway, robotRef]);
 
   useEffect(() => {
     if (requested === null) return undefined;
@@ -200,18 +219,6 @@ export default function OnDuty() {
   }, [say]);
   useGreeting(chat, isMenuOpen || requested !== null || line !== null);
 
-  const incidents = useMemo(() => ({
-    onFailure: () => {
-      setIncident(({ count }) => ({ count: count + 1, mood: 'alert' }));
-      say('Noticed.');
-    },
-    onRecovery: () => {
-      setIncident(({ count }) => ({ count, mood: 'handled' }));
-      say(RECOVERY_LINE);
-    },
-    onReset: () => setIncident(({ count }) => ({ count, mood: 'calm' })),
-  }), [say]);
-
   return (
     <div
       className={styles.page}
@@ -219,8 +226,8 @@ export default function OnDuty() {
       data-menu={isMenuOpen || undefined}
     >
       <Header
-        status={statusText(incident)}
-        mood={incident.mood}
+        status={(!isAway && cue.status) || statusText(incidentCount, mood)}
+        mood={mood}
         hasStart={requested !== null || isMenuOpen}
         isMenuOpen={isMenuOpen}
         onMenuChange={setIsMenuOpen}
@@ -249,7 +256,14 @@ export default function OnDuty() {
 
         <div className={styles.scene}>
           <div className={styles.behindDesk}>
-            <AB1 svgRef={robotRef} item={shown} isAway={isAway} mood={incident.mood} />
+            <AB1
+              svgRef={robotRef}
+              service={shown}
+              item={shownSheet?.id}
+              isTrayEmpty={cue.isTrayEmpty}
+              isAway={isAway}
+              mood={mood}
+            />
           </div>
           <div className={styles.deskTop} aria-hidden="true" />
           <div className={styles.onDesk}><DeskItems isLaptopOpen={requested === null && !isAway} /></div>
@@ -282,26 +296,19 @@ export default function OnDuty() {
         />
 
         <div className={styles.boards}>
-          {TOPICS.map((topic) => {
-            const Content = boards[topic.id];
-            return (
-              <Board
-                key={topic.id}
-                id={topic.hash}
-                title={topic.title ?? topic.label}
-                titleRef={(element) => { boardTitleRefs.current[topic.id] = element; }}
-                isOpen={shown === topic.id}
-                isLeaving={isAway}
-                onClose={close}
-              >
-                <Content
-                  isRequested={requested === topic.id}
-                  isOpen={shown === topic.id && !isAway}
-                  incidents={incidents}
-                />
-              </Board>
-            );
-          })}
+          {TOPICS.map((topic) => (
+            <Board
+              key={topic.id}
+              topic={topic}
+              openSheet={sheetOf(topic).id}
+              isRequested={requested === topic.id}
+              isShown={shown === topic.id}
+              isLeaving={isAway}
+              onTurn={setTurnedTo}
+              onClose={close}
+              onCue={takeCue}
+            />
+          ))}
         </div>
       </main>
     </div>

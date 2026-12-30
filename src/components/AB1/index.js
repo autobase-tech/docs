@@ -184,7 +184,7 @@ function BackArm() {
   );
 }
 
-function ServingArm({ item }) {
+function ServingArm({ item, isTrayEmpty }) {
   return (
     <g>
       <path className={styles.metalLight} d="M76 333h48l-13 18H89z" />
@@ -192,19 +192,21 @@ function ServingArm({ item }) {
       <circle className={styles.metalDark} cx="100" cy="354" r="12.5" />
       <circle className={styles.metalLight} cx="100" cy="354" r="5" />
       <Sleeve side="left" elbow={[184, 390]} isRaised />
-      <g className={styles.tray}>
+      <g className={styles.tray} data-empty={isTrayEmpty || undefined}>
         <path className={styles.trayRim} d="M14 322v4a86 11 0 0 0 172 0v-4z" />
         <ellipse className={styles.trayTop} cx="100" cy="322" rx="86" ry="11" />
         <ellipse className={styles.trayWell} cx="100" cy="322" rx="70" ry="7.6" />
-        <TrayItem name={item} />
+        <TrayItem key={item} name={item} isGone={isTrayEmpty} />
       </g>
     </g>
   );
 }
 
 // The character itself: everything that disappears when AB-1 ducks below the desk.
-export default function AB1({ item, isAway, mood, svgRef }) {
-  const isServing = item !== null;
+// `service` is the drawer it serves from, or null while it works at the laptop, and `item`
+// the thing on its tray.
+export default function AB1({ service, item, isTrayEmpty, isAway, mood, svgRef }) {
+  const isServing = service !== null;
 
   return (
     <svg
@@ -229,9 +231,9 @@ export default function AB1({ item, isAway, mood, svgRef }) {
           <g className={styles.breath}>
             {isServing && <BackArm />}
             <Torso />
-            {isServing && <Badge key={item} />}
+            {isServing && <Badge key={service} />}
             <Head />
-            {isServing ? <ServingArm item={item} /> : <TypingArms />}
+            {isServing ? <ServingArm item={item} isTrayEmpty={isTrayEmpty} /> : <TypingArms />}
           </g>
         </g>
       </g>

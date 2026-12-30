@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useColorMode } from '@docusaurus/theme-common';
 import actions from '../Site/actions.module.css';
+import Tabs, { tabId } from '../Site/Tabs';
 import Title, { Lead } from '../Site/Title';
 import useReducedMotion from '../Site/useReducedMotion';
 import DocsLink from './DocsLink';
@@ -14,7 +15,8 @@ const ICONS = {
   play: 'M5 3l8 5-8 5z',
   fullscreen: 'M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10',
 };
-const KEY_STEPS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+
+const PANEL_ID = 'tour-panel';
 
 const at = (index) => RECORDINGS[(index + RECORDINGS.length) % RECORDINGS.length];
 
@@ -105,15 +107,6 @@ export default function Tour() {
     tabsRef.current.children[index].style.setProperty('--progress', currentTime / duration);
   };
 
-  const handleTabKeyDown = (event) => {
-    const next = { Home: 0, End: RECORDINGS.length - 1 }[event.key] ?? (event.key in KEY_STEPS ? index + KEY_STEPS[event.key] : null);
-    if (next === null || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    const target = (next + RECORDINGS.length) % RECORDINGS.length;
-    setIndex(target);
-    tabsRef.current.children[target].focus();
-  };
-
   const openFullscreen = () => {
     const video = videoRef.current;
     if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
@@ -126,25 +119,17 @@ export default function Tour() {
       <Lead>Create, configure, upgrade and monitor PostgreSQL clusters on servers you own.</Lead>
 
       <div className={styles.stage}>
-        <div ref={tabsRef} className={styles.tabs} role="tablist" aria-label="Tour of the console">
-          {RECORDINGS.map(({ id, label }, position) => (
-            <button
-              key={id}
-              id={`tour-tab-${id}`}
-              type="button"
-              role="tab"
-              aria-selected={position === index}
-              aria-controls="tour-panel"
-              tabIndex={position === index ? 0 : -1}
-              onClick={() => setIndex(position)}
-              onKeyDown={handleTabKeyDown}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <Tabs
+          listRef={tabsRef}
+          className={styles.tabs}
+          aria-label="Tour of the console"
+          tabs={RECORDINGS}
+          selected={demo.id}
+          onSelect={(id) => setIndex(RECORDINGS.findIndex((recording) => recording.id === id))}
+          getPanelId={() => PANEL_ID}
+        />
 
-        <div id="tour-panel" role="tabpanel" aria-labelledby={`tour-tab-${demo.id}`}>
+        <div id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(demo.id)}>
           <div ref={windowRef} className={styles.window}>
             <div className={styles.bar}>
               <span className={styles.lights} aria-hidden="true"><span /><span /><span /></span>

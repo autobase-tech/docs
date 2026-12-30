@@ -20,6 +20,31 @@ function DatabaseNode() {
   );
 }
 
+// The dropped table, caught.
+function Table() {
+  return (
+    <g transform="rotate(-5 100 290)">
+      <path className={styles.sheet} d="M54 255h92v68H54z" />
+      <path className={styles.metalDark} d="M54 255h92v19H54z" />
+      <text className={styles.tableName} x="61" y="269">orders</text>
+      <path className={styles.tableGrid} d="M54 290.5h92M54 306.5h92M84 274v49M115 274v49" />
+      <path className={styles.paperInk} d="M60 282.500h14M91 282.500h17M122 282.500h13M60 298.500h17M91 298.500h11M122 298.500h16M60 314.500h12M91 314.500h15M122 314.500h14" />
+    </g>
+  );
+}
+
+function Parcel() {
+  return (
+    <g>
+      <path className={styles.sheet} d="M60 324v-61h80v61z" />
+      <path className={styles.sheetBack} d="M60 263l12-13h78l-10 13z" />
+      <path className={styles.parcelSide} d="M140 263l10-13v61l-10 13z" />
+      <path className={styles.shell} d="M93 263l10-13h13l-9 13v15H93z" />
+      <text className={styles.parcelText} x="100" y="307">18.2</text>
+    </g>
+  );
+}
+
 function Calculator() {
   return (
     <g>
@@ -79,14 +104,19 @@ function References() {
   );
 }
 
+// By the sheet it comes with.
 const items = {
-  how: DatabaseNode,
+  failover: DatabaseNode,
+  backups: Table,
+  upgrades: Parcel,
+  scaling: DatabaseNode,
   savings: Calculator,
   where: Globe,
   trust: References,
 };
 
-export default function TrayItem({ name }) {
+// Things move between the tray and the board next to it: `isGone` is the end at the board.
+export default function TrayItem({ name, isGone }) {
   const Item = items[name];
-  return Item ? <Item /> : null;
+  return <g className={styles.item} data-gone={isGone || undefined}><Item /></g>;
 }

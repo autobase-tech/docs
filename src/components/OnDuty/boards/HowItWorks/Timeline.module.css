@@ -1,0 +1,158 @@
+.wire { display: block; width: 0; height: calc(0.5 * var(--lane)); margin: 0 auto; border-left: 2px solid var(--line); }
+
+/* ─── Tables ──────────────────────────────────────────────────────── */
+.tables { display: flex; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.tables li {
+  position: relative;
+  min-width: 118px;
+  margin: 0;
+  padding: clamp(3px, 0.9svh, 8px) 14px;
+  border: 1px solid var(--line-strong);
+  font: 400 14px/1.35 var(--font-machine);
+  text-align: center;
+  transition: border-color 200ms, color 200ms;
+}
+.tables [data-state='gone'],
+.tables [data-state='offline'] { border-style: dashed; color: var(--line-strong); }
+.tables [data-state='back'] { animation: comeBack 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+/* This one has to come back from the tray. */
+.tables [data-state='back']:nth-child(2) { animation-delay: 300ms; }
+@keyframes comeBack { from { opacity: 0; transform: translateY(-8px); } }
+
+/* The dropped table falls out of its frame, towards the tray. */
+.tables [data-state='gone']::after {
+  content: attr(data-name) / '';
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-content: center;
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  animation: fall 400ms cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+@keyframes fall { to { opacity: 0; transform: translate(70px, 64px) rotate(16deg); } }
+
+@container (max-width: 420px) {
+  .tables { gap: 8px; }
+  .tables li { flex: 1; min-width: 0; max-width: 118px; padding: 7px 0; }
+}
+
+/* ─── The day ─────────────────────────────────────────────────────── */
+.day { display: flex; flex-direction: column; justify-content: space-between; }
+
+/* Backups stand on the line, their hours below it, the picked moment above. */
+.timeline {
+  --backup: clamp(38px, 6.6svh, 76px);
+  --below: 28px;
+  position: relative;
+  height: calc(0.92 * var(--backup) + var(--below) + 34px);
+  margin: 0 18px;
+}
+.timeline > svg { position: absolute; bottom: calc(var(--below) - 5px); height: 10px; }
+.future { stroke: var(--line); stroke-dasharray: 5px 5px; stroke-dashoffset: 0; }
+
+.backups { margin: 0; padding: 0; list-style: none; }
+.backups li,
+.mistake {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 13px/18px var(--font-machine);
+  transform: translateX(-50%);
+}
+.backups svg { --node-size: var(--backup); margin-bottom: calc(var(--below) - 21px); }
+.backups [data-source] { color: var(--ink); }
+
+/* A small cross on the line. */
+.mistake::before,
+.mistake::after {
+  content: '';
+  position: absolute;
+  bottom: calc(var(--below) - 1px);
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 2px;
+  background: var(--ink);
+}
+.mistake::before { transform: rotate(45deg); }
+.mistake::after { transform: rotate(-45deg); }
+.mistake:not([data-lost])::before,
+.mistake:not([data-lost])::after { transform: rotate(90deg); background: var(--line-strong); }
+/* The word would run into the hour next to it. */
+@container (max-width: 520px) {
+  .mistake { font-size: 0; }
+}
+
+/* The changes since the backup go in from left to right. */
+.replayed {
+  position: absolute;
+  bottom: calc(var(--below) - 2px);
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+[data-phase='replay'] .replayed { animation: replay var(--step) linear both; }
+[data-phase='start'] .replayed { transform: none; }
+@keyframes replay { to { transform: none; } }
+
+/* ─── Picking a moment ────────────────────────────────────────────── */
+/* The slider is invisible and does the work. Its thumb is as wide as the handle, which is
+   drawn separately, so both are always in the same place. */
+.picker { --thumb: 22px; position: absolute; bottom: 0; height: 100%; }
+.picker input {
+  appearance: none;
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--below) - 22px);
+  left: calc(-0.5 * var(--thumb));
+  width: calc(100% + var(--thumb));
+  height: 44px;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.picker input:disabled { cursor: default; }
+.picker input::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: 44px; }
+.picker input::-moz-range-thumb { width: var(--thumb); height: 44px; border: 0; }
+
+.handle { --fill: var(--sheet); --arrows: var(--accent); position: absolute; bottom: 0; left: calc(var(--at) * 100%); height: 100%; }
+.picker input:is(:hover, :active):enabled + .handle { --fill: var(--accent); --arrows: var(--on-accent); }
+.handle::before {
+  content: '';
+  position: absolute;
+  bottom: var(--below);
+  left: -1px;
+  width: 2px;
+  height: calc(100% - var(--below));
+  background: var(--accent);
+}
+.handle svg { position: absolute; bottom: calc(var(--below) - 11px); left: -11px; width: 22px; height: 22px; }
+.handle path { fill: var(--fill); stroke: var(--accent); stroke-width: 2; }
+.handle path + path { fill: none; stroke: var(--arrows); stroke-width: 1.75; }
+.picker input:focus-visible + .handle svg { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* At the ends of the day the flag stays inside the drawing. */
+.flag {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  padding: 2px 8px;
+  transform: translateX(calc(var(--at) * (2px - 100%)));
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 13px/1.5 var(--font-machine);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .mistake::before,
+  .mistake::after,
+  .handle::before,
+  .replayed { background: CanvasText; }
+  .flag { border: 1px solid CanvasText; }
+}

@@ -4,6 +4,21 @@ The homepage of autobase.tech. The code is in `src/components/OnDuty`, the chara
 
 /platform, /pricing and /black-friday share the look of the homepage: header, menu, footer, titles and buttons are in `src/components/Site`, and their colors and fonts are in the "Site pages" block of `src/css/custom.css`. /platform describes the product and does not repeat the homepage.
 
-## Planned
+## How it works
 
-- [ ] **How it works: show more features.** The drawer only covers failover today. Add examples of other features, such as backups, upgrades, scaling and monitoring, possibly as separate tabs. Upgrades and scaling are automated: for now the user starts them, and Autobase does the work.
+The drawer has four tabs, each with its own address:
+
+| Tab | Address | What the visitor does |
+|---|---|---|
+| Failover | `/#how-it-works` | Pulls the plug on the primary |
+| Backups | `/#backups` | Drops a table and picks the moment to restore |
+| Upgrades | `/#upgrades` | Starts a minor upgrade |
+| Scaling | `/#scaling` | Adds a replica |
+
+A tab is a short story: one drawing, one button and one line that says what is happening. Everything is in `src/components/OnDuty/boards/HowItWorks`. A story is plain data (`failover.mjs`, `backups.mjs`, `upgrades.mjs`, `scaling.mjs`) with a test next to it, `Scenario.js` plays it, and `Cluster.js` or `Timeline.js` draws it.
+
+The stories follow the documentation and do not hide the limits: a restore takes the cluster offline and loses later changes, and an upgrade pauses writes for a few seconds. If the documentation of such a feature changes, check its story too.
+
+To add a tab, write a story and its test, export it from `HowItWorks/index.js` and add it to `boards/index.js` and to `sheets` in `content.js`. What AB-1 brings on the tray is in `src/components/AB1/TrayItem.js`.
+
+Run the tests with `node --test "src/**/*.test.mjs"`.

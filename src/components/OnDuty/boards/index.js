@@ -1,9 +1,17 @@
-import HowItWorks from './HowItWorks';
+import { Backups, Failover, Scaling, Upgrades } from './HowItWorks';
 import Savings from './Savings';
 import WhereItRuns from './WhereItRuns';
 import WhyTrustUs from './WhyTrustUs';
 
-// What AB-1 brings for every topic in content.js. A board gets `isRequested` (its
-// drawer is open), `isOpen` (the visitor can see it) and `incidents`, the callbacks
-// that change AB-1's mood.
-export const boards = { how: HowItWorks, savings: Savings, where: WhereItRuns, trust: WhyTrustUs };
+// What is on every sheet in content.js. The content gets `isRequested` (its drawer is
+// open), `isShown` (it can be seen), `isOpen` (it can be used: AB-1 is not taking it away)
+// and `onCue`, which tells AB-1 what to say and do.
+export const contents = {
+  failover: Failover,
+  backups: Backups,
+  upgrades: Upgrades,
+  scaling: Scaling,
+  where: WhereItRuns,
+  savings: Savings,
+  trust: WhyTrustUs,
+};

@@ -1,0 +1,66 @@
+/* What the drawings share: their size, the box of the application and the lines. */
+.drawing {
+  --lane: clamp(18px, 4.2svh - 7px, 40px);
+  --node-size: clamp(54px, 15svh - 32px, 112px);
+  /* All tabs are equally high, and the drawing takes what is left. */
+  flex: 1 0 auto;
+  margin-top: clamp(8px, 3.4svh - 10px, 24px);
+  container-type: inline-size;
+}
+
+/* ─── Application ─────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.7em;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: clamp(4px, 1svh, 9px) 16px;
+  border: 1px solid var(--accent);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  transition: border-color 200ms;
+}
+.app strong { font-family: var(--font-machine); font-size: 15px; }
+.app span { color: var(--ink-soft); }
+.app[data-waiting] { border-color: var(--line-strong); }
+
+/* ─── Lines ───────────────────────────────────────────────────────── */
+/* The paths inherit the offset, so dots that share a line move as one. */
+.lines {
+  display: block;
+  width: 100%;
+  height: var(--lane);
+  overflow: visible;
+  animation: travel 900ms linear infinite;
+}
+.lines path { fill: none; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.idle { stroke: var(--line); }
+
+.traffic { animation: connect 320ms ease-out; }
+.traffic path { stroke: var(--line-strong); }
+.traffic[data-main] path { stroke: var(--accent); }
+
+/* Not opacity: that would put the lines on a stretched, blurry layer. */
+@keyframes connect { from { stroke-opacity: 0; } }
+
+.lines .packets {
+  stroke-dasharray: 0.1px 23.9px;
+  stroke-linecap: round;
+  stroke-width: 7px;
+}
+
+@keyframes travel { to { stroke-dashoffset: -24px; } }
+
+@media (max-width: 900px) {
+  .drawing { --lane: 26px; --node-size: clamp(64px, 14vw, 104px); margin-top: 20px; }
+}
+/* Two lines for every text, or the drawing would jump whenever one of them wraps. */
+@container (max-width: 420px) {
+  .app { flex-direction: column; align-items: center; padding: 5px 12px 6px; }
+  .app span { font-size: min(14px, 4.1cqw); }
+}

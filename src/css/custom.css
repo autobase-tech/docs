@@ -248,7 +248,8 @@ html:has(.landingPage) :is(body, #__docusaurus, .main-wrapper) { background-colo
 
 .landingPage { color: var(--ink); font-family: var(--font-human); }
 
-html:has(.landingPage) :is(a, button, input, select, textarea, [role='button']):focus-visible {
+/* :where() keeps this weaker than the rules of the components. */
+:where(html:has(.landingPage)) :is(a, button, input, select, textarea, [role='button']):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
