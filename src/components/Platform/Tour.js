@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useColorMode } from '@docusaurus/theme-common';
 import actions from '../Site/actions.module.css';
-import Title from '../Site/Title';
+import Title, { Lead } from '../Site/Title';
 import useReducedMotion from '../Site/useReducedMotion';
 import DocsLink from './DocsLink';
 import { RECORDINGS } from './recordings';
@@ -123,9 +123,7 @@ export default function Tour() {
   return (
     <section className={styles.tour} aria-labelledby="platform-title">
       <Title as="h1" id="platform-title" first="One console." second="Every cluster." />
-      <p className={styles.lead}>
-        Create, configure, upgrade and monitor PostgreSQL clusters on servers you own.
-      </p>
+      <Lead>Create, configure, upgrade and monitor PostgreSQL clusters on servers you own.</Lead>
 
       <div className={styles.stage}>
         <div ref={tabsRef} className={styles.tabs} role="tablist" aria-label="Tour of the console">

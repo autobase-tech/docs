@@ -290,7 +290,7 @@ export default function PostgresCostCalculator() {
 
   return (
     <section className={styles.section} aria-labelledby="infrastructure-heading">
-      <Title id="infrastructure-heading" first="Your numbers." second="My math." />
+      <Title id="infrastructure-heading" first="Cost calculator" />
       <div className={styles.header}>
         <span aria-hidden="true">How do you run PostgreSQL today?</span>
         <Choice label="How do you run PostgreSQL today?" isLabelHidden options={MODES} value={mode} onChange={setMode} />

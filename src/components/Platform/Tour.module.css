@@ -1,13 +1,5 @@
 .tour { padding: clamp(8px, 2svh, 28px) var(--gutter) 0; }
 
-.lead {
-  margin: 10px 0 0;
-  color: var(--ink-soft);
-  font-size: clamp(17px, 1.35vw, 19px);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
 .stage { margin-top: clamp(14px, 2.6svh, 28px); }
 
 /* ─── The tabs ────────────────────────────────────────────────────── */

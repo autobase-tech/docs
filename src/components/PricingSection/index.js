@@ -4,7 +4,7 @@ import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import { blackFridayOffer, useBlackFridayOfferActive } from '@site/src/blackFridayOffer';
 import { AUTOBASE_PLANS, EXTRA_DBA_HOUR_PRICE } from '../../autobasePlans.mjs';
 import Choice from '../Site/Choice';
-import Title from '../Site/Title';
+import Title, { Lead } from '../Site/Title';
 import actions from '../Site/actions.module.css';
 import { START_PATH } from '../Site/links';
 import styles from './styles.module.css';
@@ -54,7 +54,8 @@ export default function PricingSection() {
 
   return (
     <section className={styles.section} aria-labelledby="pricing-title">
-      <Title as="h1" id="pricing-title" isStacked first="You’re not buying a tool." second="You’re buying a system." />
+      <Title as="h1" id="pricing-title" first="Pricing" />
+      <Lead>You’re not buying a tool. <span>You’re buying a system.</span></Lead>
 
       <div className={styles.controls}>
         <Choice label="Billing" options={billingPeriods} value={period} onChange={setPeriod} />

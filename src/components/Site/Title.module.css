@@ -11,6 +11,15 @@
 h1.title { font-size: clamp(36px, min(5vw, 8.4svh), 64px); line-height: 1.04; letter-spacing: -0.045em; }
 h2.title { font-size: clamp(32px, min(3.8vw, 6.8svh), 48px); line-height: 1.06; letter-spacing: -0.04em; }
 
+.lead {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.lead span { display: inline-block; color: var(--accent-text); }
+
 @media (max-width: 900px) {
   h1.title { font-size: clamp(36px, 10vw, 68px); }
   h2.title { font-size: clamp(32px, 8.6vw, 56px); }
