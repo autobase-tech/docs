@@ -291,7 +291,7 @@
   }
   .page:is([data-open], [data-menu]) .copy { visibility: inherit; opacity: 1; transform: none; }
   .headline { font-size: var(--home-title); }
-  .description { margin-top: max(12px, 2svh); font-size: var(--home-lead); }
+  .description { margin-top: max(12px, 2svh); font-size: var(--home-lead); text-wrap: balance; }
   .actions { gap: 10px; margin-top: max(16px, 2.6svh); }
   .freeNote { margin-top: 12px; font-size: min(15px, 4.2vw); }
 

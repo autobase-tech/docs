@@ -236,7 +236,8 @@ html:has(.landingPage):has(.theme-announcement-bar) { --bar: 30px; }
     /* AB-1 gets what the copy of the homepage leaves of the screen. The first 50 units
        of the drawing are empty and overlap the copy. */
     --home-title: min(13vw, max(38px, 6.6svh), 76px);
-    --home-lead: clamp(15px, 4.35vw, 21px);
+    /* The longest line of the description is 21.7em wide and stays in one piece from 360px up. */
+    --home-lead: clamp(14.5px, (100vw - 2 * var(--desk-gutter)) / 21.9, 21px);
     --home-gaps: 6.6svh;
     --home-copy: calc(3.06 * var(--home-title) + 2.9 * var(--home-lead) + var(--home-gaps) + 88px);
     --scene-h: clamp(236px, (100svh - var(--bar) - var(--header-h) - var(--drawers-h) - var(--home-copy)) * 1.1, min(85vw, 560px));
